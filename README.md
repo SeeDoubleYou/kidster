@@ -2,7 +2,7 @@
 
 Een webspel (in het Nederlands) dat Spotify-links kan openen.
 
-Live: https://seedoubleyou.github.io/kidster/
+Live: https://seedoubleyou.dev/kidster/
 
 ## Lokaal draaien
 
