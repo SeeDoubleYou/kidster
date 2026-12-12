@@ -8,7 +8,8 @@
 // (in Development Mode maximaal 5 mensen, allemaal met Premium).
 (function () {
   const CLIENT_ID = '7dc678e550414896b7f142388df033bf';
-  const REDIRECT = location.origin + location.pathname;
+  // Altijd precies speel.html, ook als de pagina zonder .html of met iets erachter is geopend.
+  const REDIRECT = new URL('speel.html', location.origin + location.pathname).href;
   const SCOPES = 'user-modify-playback-state user-read-playback-state';
   const OPSLAG = 'kidster-spotify';
 
