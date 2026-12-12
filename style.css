@@ -1,4 +1,4 @@
-/* Kidster Flying Mic: zelfde stijl als de kaartjes (crème, vier kleuren, ronde hoeken). */
+/* Kidster: zelfde stijl als de kaartjes (crème, vier kleuren, ronde hoeken). */
 :root {
   --roze: #ff4fa0; --blauw: #2d7ff9; --groen: #2fb344; --geel: #f5c400;
   --creme: #fbf7ef; --inkt: #222;
@@ -85,3 +85,12 @@ button { background: var(--groen); border-color: var(--groen); color: #fff; font
 .knop-geel-link { background: var(--geel); color: var(--inkt); box-shadow: 0 4px 0 #c9a100; }
 .knop-geel-link:hover { box-shadow: 0 6px 0 #c9a100; }
 .knop-geel-link:active { box-shadow: 0 2px 0 #c9a100; }
+.klein-intro { font-size: .95rem; color: #555; margin-top: -.6rem; }
+
+.kleur-knop { font: inherit; font-weight: 700; background: #fff; color: var(--inkt); border: 3px solid #e6dfd2; border-radius: 999px; padding: .45rem 1.1rem; cursor: pointer; margin: 0 0 1rem; }
+.kleur-uitkomst { border-radius: 16px; padding: .8rem; margin: 0 0 1rem; line-height: 1.3; }
+.kleur-uitkomst[hidden] { display: none; }
+.kleur-uitkomst b { display: block; font-size: 1.3rem; }
+.kleur-uitkomst.roze { background: #ffd1e6; } .kleur-uitkomst.blauw { background: #d4e8ff; }
+.kleur-uitkomst.groen { background: #d6f5d6; } .kleur-uitkomst.geel { background: #fff2b3; }
+.kleur-uitkomst.zelf { background: #f1e9da; }

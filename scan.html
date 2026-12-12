@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kidster Flying Mic – kaartje scannen</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <title>Kidster – kaartje scannen</title>
+  <link rel="stylesheet" href="style.css?v=8">
   <style>
     .terug { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-bottom: .5rem; }
     .terug a { background: var(--creme); color: var(--inkt); text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
@@ -56,6 +56,8 @@
       <section class="scherm" id="speelt" hidden>
         <div class="grote-kaart"><div>🤔</div></div>
         <p class="uitleg">Weet iedereen het? Doe de opdracht van de kleur en draai dan het kaartje om.</p>
+        <button class="kleur-knop" id="kleur-knop" type="button">🎲 Kies een kleur</button>
+        <div class="kleur-uitkomst" id="kleur" hidden></div>
         <button class="knop knop-geel" id="nogeens">🔁 Nog eens</button>
         <div style="height:.6rem"></div>
         <button class="knop knop-groen" id="volgende">📷 Volgend kaartje</button>
@@ -64,7 +66,7 @@
   </main>
 
   <script src="spotify.js?v=3"></script>
-  <script src="speler.js?v=4"></script>
+  <script src="speler.js?v=5"></script>
   <script src="vendor/jsQR.js"></script>
   <script>
     const $ = (id) => document.getElementById(id);
@@ -136,7 +138,9 @@
       if (bezig) setTimeout(zoek, 150);
     }
 
+    kidsterKleurKnop($('kleur-knop'), $('kleur'));
     function gevonden(id) {
+      kidsterKleurWis($('kleur'));
       stopCamera();
       nummer = id;
       if (navigator.vibrate) navigator.vibrate(80);

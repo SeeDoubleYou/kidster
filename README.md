@@ -1,21 +1,54 @@
-# Kidster Flying Mic
+# Kidster
 
-Muziekquizkaarten voor kinderen (3 tot 10 jaar), te spelen met Hitster Flying Mic. Nederlandstalig.
+Een muziekquiz met 50 Nederlandstalige kinderliedjes, voor kinderen van 3 tot 10 jaar samen met de grote mensen. Raad het liedje en doe de opdracht van de kleur. Je hebt alleen een telefoon met Spotify nodig. Heb je Hitster Flying Mic, dan kun je ook de variant **Grab the Mic** spelen, met de vliegende microfoon.
 
 Live: https://seedoubleyou.dev/kidster/
 
-- `kaarten.html`: printpagina met 50 kaarten (QR-code voor, jaartal/titel/artiest achter, dubbelzijdig).
-- `regels.html`: spelregels, met de kinderversie van de vier kleuren.
-- `kaarten.js`: de liedjes. Elke `spotify`-id is gecontroleerd op open.spotify.com.
-- `speel.html` + `speler.js`: spelen zonder kaartjes. Kiest een willekeurige kaart, laat de telefoon omdraaien (of telt 3 seconden af) en opent dan het liedje in Spotify.
-- `vendor/qrcode.min.js`: qrcode-generator (MIT).
+<p>
+  <img src="docs/screenshots/start.png" width="220" alt="Startpagina">
+  <img src="docs/screenshots/speel-kleur.png" width="220" alt="Liedje geraden, kleur gekozen">
+  <img src="docs/screenshots/speel-onthul.png" width="220" alt="Antwoord onthuld">
+</p>
+
+## Spelen
+
+De kleuren: 🩷 **roze** hoe heet het liedje, 💙 **blauw** wie zingt het, 💚 **groen** één zanger of meer, 💛 **geel** zing, neurie of dans. Elke kaart heeft een leeftijd: 🐣 vanaf 3, ⭐ vanaf 5, ⭐⭐ vanaf 8. De volledige regels staan op [regels.html](https://seedoubleyou.dev/kidster/regels.html).
+
+Er zijn drie manieren om de liedjes te spelen:
+
+| | |
+|---|---|
+| <img src="docs/screenshots/scannen.png" width="200" alt="Kaartje scannen"> | **📷 Kaartje scannen** (`scan.html`). Print de kaartjes en scan de QR-code met de site. Daarna draai je de telefoon om en gaat Spotify open, zonder dat iemand de titel ziet. De QR-codes zijn gewone Spotify-links, dus de camera-app werkt ook (dan zie je wel de titel). |
+| <img src="docs/screenshots/speel-kiezen.png" width="200" alt="Spelen zonder kaartjes"> | **🎲 Spelen zonder kaartjes** (`speel.html`). De telefoon kiest steeds een ander liedje uit de gekozen leeftijden. Na het liedje kies je een kleur met 🎲 en onthul je het antwoord. De stand blijft bewaard, ook als de browser de pagina herlaadt nadat Spotify is geopend. *Start* schudt altijd opnieuw. |
+| <img src="docs/screenshots/speel-draai.png" width="200" alt="Draai je telefoon om"> | **Draai je telefoon om.** Op een telefoon gaat Spotify open zodra hij met het scherm naar beneden ligt (of na 3 seconden). Op een computer gaat Spotify open in een nieuw tabblad. |
+
+**🎧 Spotify Premium koppelen (optioneel).** Op de speelpagina kun je Spotify koppelen. Dan start de site het liedje in je Spotify-app via Spotify Connect en blijft de site zelf in beeld, zonder omdraaien. Dit werkt ook op de scanpagina. Omdat de Spotify-app in Development Mode staat, kunnen maximaal 5 mensen met Premium koppelen. Die voeg je toe in het [Spotify-dashboard](https://developer.spotify.com/dashboard) onder *User Management*. Iedereen anders gebruikt gewoon de Spotify-links.
+
+## Kaarten printen
+
+<img src="docs/screenshots/kaarten-printen.png" width="560" alt="Printpagina">
+
+`kaarten.html` maakt de vellen: QR-code op de voorkant, plaatje, titel, artiest en jaartal op de achterkant. Print dubbelzijdig (omslaan langs de lange kant) op 100%. De kaartmaat is in te stellen, zodat de kaartjes ook in de hoesjes van Hitster passen. Er is ook een kant-en-klare [PDF](kidster-kaarten.pdf).
+
+## Bestanden
+
+- `index.html`, `app.js`, `style.css`: startpagina en gedeelde stijl.
+- `regels.html`: spelregels, met het basisspel, de speelopties en de variant Grab the Mic.
+- `kaarten.js`: de 50 liedjes. Elke `spotify`-id is gecontroleerd op open.spotify.com.
+- `kaarten.html`: printpagina. `kidster-kaarten.pdf` is daar een afdruk van.
+- `speel.html`: spelen zonder kaartjes.
+- `scan.html`: kaartje scannen. Gebruikt de ingebouwde `BarcodeDetector` als de browser die heeft, anders `vendor/jsQR.js`.
+- `speler.js`: het omdraai-scherm, het openen van Spotify en de kleurendobbelsteen.
+- `spotify.js`: optionele Spotify-koppeling (OAuth met PKCE, geen server nodig). De Client ID staat bovenin. De Redirect URI in het dashboard moet `https://seedoubleyou.dev/kidster/speel.html` zijn.
+- `vendor/`: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) en [jsQR](https://github.com/cozmo/jsQR) (Apache 2.0).
+- `docs/screenshots/`: de plaatjes in deze README.
 
 ## Lokaal draaien
 
-Geen build nodig. Start een simpele server in deze map en open `kaarten.html`:
+Geen build nodig. Start een simpele server in deze map en open `http://localhost:3000`:
 
 ```
 npx serve .
 ```
 
-Elke push naar `main` wordt automatisch gepubliceerd via GitHub Pages.
+Camera en Spotify-koppeling werken alleen via `https` of `localhost`. Elke push naar `main` wordt automatisch gepubliceerd via GitHub Pages.

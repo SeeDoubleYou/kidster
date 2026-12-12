@@ -163,4 +163,24 @@
       }, 500));
     });
   };
+
+  // Dobbelsteen voor de kleur (als je zonder vliegende microfoon speelt).
+  const KLEUREN = [
+    ['roze', '🩷 Roze', 'Hoe heet het liedje?'],
+    ['blauw', '💙 Blauw', 'Wie zingt het?'],
+    ['groen', '💚 Groen', 'Eén zanger of meer?'],
+    ['geel', '💛 Geel', 'Zing, neurie of dans!'],
+  ];
+  window.kidsterKleurKnop = function (knop, uitkomst) {
+    knop.addEventListener('click', () => {
+      const worp = 1 + Math.floor(Math.random() * 6);
+      const [cls, naam, opdracht] = worp <= 4 ? KLEUREN[worp - 1] : ['zelf', '🌈 Kies zelf', 'Kies zelf een kleur!'];
+      uitkomst.className = 'kleur-uitkomst ' + cls;
+      uitkomst.innerHTML = '';
+      const b = document.createElement('b'); b.textContent = naam;
+      uitkomst.append(b, document.createTextNode(opdracht));
+      uitkomst.hidden = false;
+    });
+  };
+  window.kidsterKleurWis = function (uitkomst) { uitkomst.hidden = true; };
 })();

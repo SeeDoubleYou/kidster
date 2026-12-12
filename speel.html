@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kidster Flying Mic – spelen zonder kaartjes</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <title>Kidster – spelen zonder kaartjes</title>
+  <link rel="stylesheet" href="style.css?v=8">
   <style>
     .terug { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-bottom: .5rem; }
     .terug a { background: var(--creme); color: var(--inkt); text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
@@ -76,6 +76,8 @@
         <p class="teller" id="teller2"></p>
         <div class="grote-kaart"><div>🤔</div></div>
         <p class="uitleg">Weet iedereen het? Doe de opdracht van de kleur en onthul dan het antwoord.</p>
+        <button class="kleur-knop" id="kleur-knop" type="button">🎲 Kies een kleur</button>
+        <div class="kleur-uitkomst" id="kleur" hidden></div>
         <div class="rij">
           <button class="knop knop-geel" id="nogeens">🔁 Nog eens</button>
           <button class="knop knop-roze" id="onthul">👀 Onthul</button>
@@ -102,7 +104,7 @@
 
   <script src="kaarten.js"></script>
   <script src="spotify.js?v=3"></script>
-  <script src="speler.js?v=4"></script>
+  <script src="speler.js?v=5"></script>
   <script>
     const LEEFTIJD = { 3: '🐣', 5: '⭐', 8: '⭐⭐' };
     const OPSLAG = 'kidster-speel';
@@ -152,7 +154,9 @@
       toonAantal();
     }));
 
+    kidsterKleurKnop($('kleur-knop'), $('kleur'));
     function volgende() {
+      kidsterKleurWis($('kleur'));
       if (!stapel.length) { huidig = null; toon('op'); return; }
       const nr = stapel.shift();
       huidig = KAARTEN.find((k) => k.nr === nr);

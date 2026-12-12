@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kidster Flying Mic – kaarten printen</title>
+  <title>Kidster – kaarten printen</title>
   <style>
     :root { --maat: 6.5cm; }
     * { box-sizing: border-box; }
@@ -85,14 +85,14 @@
     <p>Print op A4, <b>dubbelzijdig, omslaan langs de lange kant</b>, op 100% (niet “passend maken”). Gebruik dik papier (200 gram of meer) en knip langs de stippellijntjes.</p>
     <div class="knoppen">
       <button class="knop" onclick="window.print()">🖨️ Printen</button>
-      <a class="knop knop-roze" href="kidster-flying-mic-kaarten.pdf" download>⬇️ Download PDF</a>
+      <a class="knop knop-roze" href="kidster-kaarten.pdf" download>⬇️ Download PDF</a>
     </div>
     <div class="instellingen">
       <label>Kaartmaat <input id="maat" type="number" min="4" max="9" step="0.1" value="6.5"> cm</label>
       <label><input id="welke-voor" type="checkbox" checked> voorkanten</label>
       <label><input id="welke-achter" type="checkbox" checked> achterkanten</label>
     </div>
-    <p class="uitleg">Meet een gewone Hitster-kaart op en vul die maat in, zodat de kaarten in de hoesjes passen. Geen dubbelzijdige printer? Print eerst alleen de voorkanten, leg de stapel terug en print dan alleen de achterkanten.</p>
+    <p class="uitleg">Speel je Grab the Mic met Hitster Flying Mic? Meet dan een gewone Hitster-kaart op en vul die maat in, zodat de kaarten in de hoesjes passen. Geen dubbelzijdige printer? Print eerst alleen de voorkanten, leg de stapel terug en print dan alleen de achterkanten.</p>
   </section>
   <p class="voorbeeld">Zo zien de vellen eruit 👇</p>
   <div id="vellen"></div>
@@ -123,7 +123,7 @@
       d.append(el('div', 'rand'));
       const b = el('div', 'binnen');
       b.innerHTML = qrSvg(BASIS + k.spotify);
-      b.append(el('div', 'merk', 'KIDSTER'), el('div', 'merk2', 'FLYING MIC'));
+      b.append(el('div', 'merk', 'KIDSTER'), el('div', 'merk2', 'MUZIEKQUIZ'));
       d.append(b, el('div', 'lft', LEEFTIJD[k.leeftijd]), el('div', 'nr', k.nr));
       return d;
     }

@@ -1,6 +1,6 @@
 // De 50 Kidster-kaarten.
 // spotify: track-id (gecontroleerd op open.spotify.com). jaar: jaar van uitkomen; bij Disney het jaar van de film.
-// groep: true als er meer dan één artiest zingt (ook duetten), zoals bij Hitster Flying Mic.
+// groep: true als er meer dan één artiest zingt (ook duetten), voor de groene opdracht.
 // leeftijd: 3 = ook voor 3 jaar, 5 = vanaf 5 jaar, 8 = vanaf 8 jaar.
 const KAARTEN = [
   { nr: 1, plaatje: '🎤', titel: 'Golden', artiest: 'HUNTR/X', jaar: 2025, bron: 'KPop Demon Hunters', groep: true, leeftijd: 5, spotify: '5Cp75TUMrHF6c8xbhdligS' },
