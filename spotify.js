@@ -7,7 +7,7 @@
 // zet de Client ID hieronder en voeg onder "User Management" de mensen toe die mogen koppelen
 // (in Development Mode maximaal 5 mensen, allemaal met Premium).
 (function () {
-  const CLIENT_ID = '';
+  const CLIENT_ID = '7dc678e550414896b7f142388df033bf';
   const REDIRECT = location.origin + location.pathname;
   const SCOPES = 'user-modify-playback-state user-read-playback-state';
   const OPSLAG = 'kidster-spotify';
