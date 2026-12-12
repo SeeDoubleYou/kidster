@@ -6,6 +6,10 @@
   const AFTEL = 3;          // seconden aftellen als omdraaien niet te meten is
   const MAX_WACHT = 4500;   // ms: daarna toch openen (binnen de 5 seconden van de tik)
 
+  // Telefoon of tablet? Alleen die kun je omdraaien; op een computer openen we Spotify in een nieuw tabblad.
+  const MOBIEL = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPad doet zich voor als Mac
+
   function spotifyLink(id) {
     const web = `https://open.spotify.com/track/${id}`;
     if (/Android/i.test(navigator.userAgent)) {
@@ -42,8 +46,20 @@
     return true;
   }
 
-  // kaart: een item uit KAARTEN. opties.terug: wordt aangeroepen als je terugkomt uit Spotify.
+  // kaart: een item uit KAARTEN.
+  // opties.gestart: wordt aangeroepen vlak voordat Spotify opengaat (om de stand te bewaren:
+  //   de browser kan de pagina vergeten terwijl Spotify speelt).
+  // opties.terug: wordt aangeroepen als je terugkomt uit Spotify.
   window.kidsterSpeel = function (kaart, opties = {}) {
+    if (!MOBIEL) {
+      // Computer: meteen in een nieuw tabblad openen, binnen de klik, anders blokkeert de browser het.
+      // ?go=1 vraagt Spotify om meteen af te spelen (werkt niet altijd, dan even op play drukken).
+      if (opties.gestart) opties.gestart();
+      const tab = window.open(`https://open.spotify.com/track/${kaart.spotify}?go=1`, '_blank');
+      if (!tab) location.href = `https://open.spotify.com/track/${kaart.spotify}`;
+      if (opties.terug) opties.terug();
+      return;
+    }
     const scherm = maakScherm();
     const tel = scherm.querySelector('.draai-tel');
     const sub = scherm.querySelector('.draai-sub');
@@ -63,6 +79,7 @@
         if (opties.terug) opties.terug();
       };
       document.addEventListener('visibilitychange', terug);
+      if (opties.gestart) opties.gestart();
       location.href = spotifyLink(kaart.spotify);
       // Ging Spotify niet open (pagina bleef zichtbaar)? Dan na even toch terug naar het spel.
       setTimeout(() => { if (document.visibilityState === 'visible' && scherm.classList.contains('aan')) {

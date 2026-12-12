@@ -10,6 +10,7 @@
     .terug a { background: var(--creme); color: var(--inkt); text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
     h1.klein { font-size: clamp(1.7rem, 7vw, 2.2rem); letter-spacing: .04em; }
     .scherm[hidden] { display: none; }
+    .link-knop { font: inherit; background: none; border: 0; color: #666; text-decoration: underline; cursor: pointer; margin-top: 1rem; }
 
     .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1rem 0 .5rem; }
     .filter { font: inherit; font-weight: 700; border: 3px solid #e6dfd2; background: #fff; color: var(--inkt); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; }
@@ -77,6 +78,7 @@
         <p class="teller" id="teller3"></p>
         <div class="achterkant" id="kaart"></div>
         <button class="knop knop-groen" id="volgende">⏭ Volgend liedje</button>
+        <button class="link-knop" id="andere">🎲 Andere liedjes kiezen</button>
       </section>
 
       <!-- 5. Alles gehad -->
@@ -90,13 +92,14 @@
   </main>
 
   <script src="kaarten.js"></script>
-  <script src="speler.js?v=1"></script>
+  <script src="speler.js?v=2"></script>
   <script>
     const LEEFTIJD = { 3: '🐣', 5: '⭐', 8: '⭐⭐' };
     const OPSLAG = 'kidster-speel';
     const $ = (id) => document.getElementById(id);
     let stapel = [];   // kaartnummers die nog moeten
     let huidig = null;
+    let fase = 'kies'; // kies | klaar | gespeeld | antwoord | op
 
     function gekozenLeeftijden() {
       return [...document.querySelectorAll('.filter')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => +b.dataset.lft);
@@ -106,7 +109,7 @@
       return KAARTEN.filter((k) => l.includes(k.leeftijd));
     }
     function bewaar() {
-      localStorage.setItem(OPSLAG, JSON.stringify({ filters: gekozenLeeftijden(), stapel, huidig: huidig && huidig.nr }));
+      localStorage.setItem(OPSLAG, JSON.stringify({ filters: gekozenLeeftijden(), stapel, huidig: huidig && huidig.nr, fase }));
     }
     function laad() {
       try { return JSON.parse(localStorage.getItem(OPSLAG)) || {}; } catch (_) { return {}; }
@@ -116,7 +119,10 @@
       for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
       return a;
     }
+    const FASE = { kies: 'kies', klaarzetten: 'klaar', geraden: 'gespeeld', antwoord: 'antwoord', op: 'op' };
     function toon(id) {
+      fase = FASE[id];
+      if (id !== 'kies') bewaar();
       ['kies', 'klaarzetten', 'geraden', 'antwoord', 'op'].forEach((s) => { $(s).hidden = s !== id; });
       window.scrollTo(0, 0);
     }
@@ -137,22 +143,26 @@
     }));
 
     function volgende() {
-      if (!stapel.length) { huidig = null; bewaar(); toon('op'); return; }
+      if (!stapel.length) { huidig = null; toon('op'); return; }
       const nr = stapel.shift();
       huidig = KAARTEN.find((k) => k.nr === nr);
-      bewaar();
       teller();
       toon('klaarzetten');
     }
 
     function speelHuidig() {
-      kidsterSpeel(huidig, { terug: () => toon('geraden') });
+      // Eerst bewaren dat dit liedje gespeeld is: komt de pagina na Spotify opnieuw laden,
+      // dan gaan we verder bij "Onthul" in plaats van opnieuw te beginnen.
+      kidsterSpeel(huidig, {
+        gestart: () => { fase = 'gespeeld'; bewaar(); },
+        terug: () => toon('geraden'),
+      });
     }
     $('speel').addEventListener('click', speelHuidig);
     $('nogeens').addEventListener('click', speelHuidig);
 
     function el(tag, cls, tekst) { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; }
-    $('onthul').addEventListener('click', () => {
+    function onthul() {
       const k = huidig, kaart = $('kaart');
       kaart.innerHTML = '';
       kaart.append(el('div', 'hoek links', LEEFTIJD[k.leeftijd]));
@@ -161,7 +171,8 @@
       if (k.bron) kaart.append(el('div', 'bron', k.bron));
       kaart.append(el('div', 'jaar', k.jaar));
       toon('antwoord');
-    });
+    }
+    $('onthul').addEventListener('click', onthul);
     $('volgende').addEventListener('click', volgende);
 
     $('start').addEventListener('click', () => {
@@ -170,7 +181,8 @@
       const geldig = new Set(kaartenVoorFilter().map((k) => k.nr));
       if (zelfdeFilter && Array.isArray(opgeslagen.stapel) && (opgeslagen.stapel.length || opgeslagen.huidig)) {
         stapel = opgeslagen.stapel.filter((n) => geldig.has(n));
-        if (opgeslagen.huidig && geldig.has(opgeslagen.huidig)) stapel.unshift(opgeslagen.huidig); // laatste liedje was nog niet af
+        // Was het laatste liedje nog niet gespeeld? Dan komt het nog een keer. Anders niet: geen herhaling.
+        if (opgeslagen.huidig && geldig.has(opgeslagen.huidig) && (opgeslagen.fase === 'klaar' || !opgeslagen.fase)) stapel.unshift(opgeslagen.huidig);
       } else {
         stapel = schud([...geldig]);
       }
@@ -183,7 +195,23 @@
       document.querySelectorAll('.filter').forEach((b) => b.setAttribute('aria-pressed', vorige.filters.includes(+b.dataset.lft) ? 'true' : 'false'));
     }
     toonAantal();
-    toon('kies');
+
+    // Verder waar we waren (bijvoorbeeld als de browser de pagina opnieuw laadt na Spotify).
+    const verder = vorige.huidig && KAARTEN.find((k) => k.nr === vorige.huidig);
+    if (verder && Array.isArray(vorige.stapel) && ['klaar', 'gespeeld', 'antwoord'].includes(vorige.fase)) {
+      stapel = vorige.stapel;
+      huidig = verder;
+      teller();
+      if (vorige.fase === 'antwoord') onthul();
+      else toon(vorige.fase === 'gespeeld' ? 'geraden' : 'klaarzetten');
+    } else {
+      toon('kies');
+    }
+    $('andere').addEventListener('click', () => { huidig = null; fase = 'kies'; bewaar(); toon('kies'); });
+    // Terug uit Spotify via de terugknop (pagina uit het geheugen van de browser)? Dan ook naar Onthul.
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted && laad().fase === 'gespeeld' && huidig) { document.getElementById('draai-scherm')?.classList.remove('aan'); toon('geraden'); }
+    });
   </script>
 </body>
 </html>
