@@ -1,0 +1,99 @@
+// Kidster-speler: laat een liedje in Spotify spelen zonder dat de kinderen de titel zien.
+// Na een tik: "Draai je telefoon om". Ligt de telefoon met het scherm naar beneden, of zijn
+// 3 seconden voorbij (als de telefoon niet kan voelen dat hij is omgedraaid), dan gaat Spotify open.
+// Dit moet binnen ongeveer 5 seconden na de tik gebeuren, anders staat de telefoon het openen niet toe.
+(function () {
+  const AFTEL = 3;          // seconden aftellen als omdraaien niet te meten is
+  const MAX_WACHT = 4500;   // ms: daarna toch openen (binnen de 5 seconden van de tik)
+
+  function spotifyLink(id) {
+    const web = `https://open.spotify.com/track/${id}`;
+    if (/Android/i.test(navigator.userAgent)) {
+      // Opent direct de Spotify-app; zonder app valt hij terug op de website.
+      return `intent://track/${id}#Intent;scheme=spotify;package=com.spotify.music;S.browser_fallback_url=${encodeURIComponent(web)};end`;
+    }
+    return web;
+  }
+
+  function maakScherm() {
+    let s = document.getElementById('draai-scherm');
+    if (s) return s;
+    s = document.createElement('div');
+    s.id = 'draai-scherm';
+    s.innerHTML = `
+      <div class="draai-binnen">
+        <div class="draai-telefoon" aria-hidden="true">📱</div>
+        <p class="draai-tekst">Draai je telefoon om!</p>
+        <p class="draai-sub">Leg hem met het scherm naar beneden.</p>
+        <div class="draai-tel" aria-live="polite"></div>
+        <button class="draai-stop" type="button">Annuleren</button>
+      </div>`;
+    document.body.append(s);
+    return s;
+  }
+
+  // Vraag (op iPhone) toestemming voor de bewegingssensor. Moet in een tik gebeuren.
+  async function vraagSensor() {
+    const D = window.DeviceOrientationEvent;
+    if (!D) return false;
+    if (typeof D.requestPermission === 'function') {
+      try { return (await D.requestPermission()) === 'granted'; } catch (_) { return false; }
+    }
+    return true;
+  }
+
+  // kaart: een item uit KAARTEN. opties.terug: wordt aangeroepen als je terugkomt uit Spotify.
+  window.kidsterSpeel = function (kaart, opties = {}) {
+    const scherm = maakScherm();
+    const tel = scherm.querySelector('.draai-tel');
+    const sub = scherm.querySelector('.draai-sub');
+    let klaar = false, timers = [], gemeten = false;
+
+    function opruimen() {
+      timers.forEach(clearTimeout); timers = [];
+      window.removeEventListener('deviceorientation', opOrientatie);
+    }
+    function open() {
+      if (klaar) return; klaar = true; opruimen();
+      tel.textContent = '🎵';
+      const terug = () => {
+        if (document.visibilityState !== 'visible') return;
+        document.removeEventListener('visibilitychange', terug);
+        scherm.classList.remove('aan');
+        if (opties.terug) opties.terug();
+      };
+      document.addEventListener('visibilitychange', terug);
+      location.href = spotifyLink(kaart.spotify);
+      // Ging Spotify niet open (pagina bleef zichtbaar)? Dan na even toch terug naar het spel.
+      setTimeout(() => { if (document.visibilityState === 'visible' && scherm.classList.contains('aan')) {
+        sub.textContent = 'Ging Spotify niet open? Tik hieronder op Annuleren en probeer opnieuw.';
+      } }, 4000);
+    }
+    function opOrientatie(e) {
+      if (e.beta == null) return;
+      gemeten = true;
+      if (Math.abs(e.beta) > 150) open(); // scherm naar beneden
+    }
+    function aftellen(n) {
+      if (klaar) return;
+      tel.textContent = n;
+      if (n <= 0) { open(); return; }
+      timers.push(setTimeout(() => aftellen(n - 1), 1000));
+    }
+
+    scherm.querySelector('.draai-stop').onclick = () => { klaar = true; opruimen(); scherm.classList.remove('aan'); if (opties.annuleer) opties.annuleer(); };
+    sub.textContent = 'Leg hem met het scherm naar beneden.';
+    tel.textContent = '';
+    scherm.classList.add('aan');
+
+    vraagSensor().then((mag) => {
+      if (klaar) return;
+      if (mag) window.addEventListener('deviceorientation', opOrientatie);
+      // Geeft de sensor na een halve seconde niets door? Dan gewoon aftellen.
+      timers.push(setTimeout(() => {
+        if (!gemeten) { sub.textContent = 'Spotify gaat zo open…'; aftellen(AFTEL); }
+        else aftellen(Math.floor((MAX_WACHT - 500) / 1000)); // gaat eerder open zodra hij omgedraaid is
+      }, 500));
+    });
+  };
+})();
