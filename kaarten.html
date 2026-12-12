@@ -9,13 +9,26 @@
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, sans-serif; color: #222;
       background: #fbf7ef radial-gradient(#e9e1d2 1.2px, transparent 1.2px) 0 0 / 22px 22px; }
-    .bediening { max-width: 52rem; margin: 0 auto; padding: 1.25rem; }
-    .bediening h1 { margin: 0 0 .5rem; }
-    .bediening label { margin-right: 1rem; white-space: nowrap; }
-    .bediening input[type=number] { width: 4.5rem; font: inherit; }
-    .bediening button { font: inherit; font-weight: 800; padding: .6rem 1.4rem; border: 0; border-radius: 999px; background: #2d7ff9; color: #fff; box-shadow: 0 4px 0 #1b5fc4; cursor: pointer; }
+    .bediening { max-width: 40rem; margin: 1.5rem auto 0; padding: 1.5rem 1.25rem; border-radius: 30px; border: 12px solid transparent;
+      background: linear-gradient(#fff, #fff) padding-box, conic-gradient(#ff4fa0 0 25%, #2d7ff9 0 50%, #2fb344 0 75%, #f5c400 0) border-box;
+      box-shadow: 0 18px 40px #0002; }
+    @media (max-width: 40rem) { .bediening { margin: .75rem; } }
+    .bediening h1 { margin: .8rem 0 .5rem; font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 900; letter-spacing: .04em; line-height: 1.15; }
     .bediening p { line-height: 1.5; }
-    .bediening a { color: #2d7ff9; }
+    .instellingen { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+    .instellingen label { background: #fbf7ef; border-radius: 999px; padding: .4rem .9rem; white-space: nowrap; }
+    .instellingen input[type=number] { width: 4rem; font: inherit; border: 2px solid #e6dfd2; border-radius: 999px; padding: .1rem .5rem; }
+    .knoppen { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 1rem 0; }
+    @media (max-width: 30rem) { .knoppen { grid-template-columns: 1fr; } }
+    .knop { display: block; text-align: center; font: inherit; font-weight: 800; font-size: 1.05rem; padding: .8rem 1rem; border: 0; border-radius: 999px;
+      color: #fff; text-decoration: none; cursor: pointer; background: #2d7ff9; box-shadow: 0 4px 0 #1b5fc4; }
+    .knop-roze { background: #ff4fa0; box-shadow: 0 4px 0 #c9337a; }
+    .knop:active { transform: translateY(2px); }
+    .terug { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .terug a { background: #fbf7ef; color: #222; text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
+    .terug a:hover { background: #f1e9da; }
+    .uitleg { font-size: .9rem; color: #666; }
+    .voorbeeld { text-align: center; font-weight: 800; color: #666; margin: 1.5rem 0 0; }
 
     .vel {
       width: 21cm; height: 29.7cm; margin: 1rem auto; background: #fff;
@@ -58,7 +71,8 @@
     @page { size: A4 portrait; margin: 0; }
     @media print {
       body { background: #fff; }
-      .bediening { display: none; }
+      .bediening, .voorbeeld { display: none; }
+      .vel { zoom: 1 !important; }
       .vel { margin: 0; box-shadow: none; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
@@ -66,18 +80,21 @@
 </head>
 <body>
   <section class="bediening">
-    <p><a href="./">← Kidster Flying Mic</a> · <a href="regels.html">Spelregels</a></p>
-    <h1>🖨️ Kidster Flying Mic: kaarten printen</h1>
-    <p>Print op A4, <b>dubbelzijdig, omslaan langs de lange kant</b>, op 100% (niet “passend maken”). Gebruik het liefst dik papier (200 gram of meer). Knip daarna langs de stippellijntjes.</p>
-    <p>
+    <nav class="terug"><a href="./">🎤 Start</a><a href="regels.html">📖 Spelregels</a></nav>
+    <h1>🖨️ Kaarten printen</h1>
+    <p>Print op A4, <b>dubbelzijdig, omslaan langs de lange kant</b>, op 100% (niet “passend maken”). Gebruik dik papier (200 gram of meer) en knip langs de stippellijntjes.</p>
+    <div class="knoppen">
+      <button class="knop" onclick="window.print()">🖨️ Printen</button>
+      <a class="knop knop-roze" href="kidster-flying-mic-kaarten.pdf" download>⬇️ Download PDF</a>
+    </div>
+    <div class="instellingen">
       <label>Kaartmaat <input id="maat" type="number" min="4" max="9" step="0.1" value="6.5"> cm</label>
       <label><input id="welke-voor" type="checkbox" checked> voorkanten</label>
       <label><input id="welke-achter" type="checkbox" checked> achterkanten</label>
-      <button onclick="window.print()">Printen</button>
-      <a href="kidster-flying-mic-kaarten.pdf" download>of download de PDF</a>
-    </p>
-    <p>Meet een gewone Hitster-kaart op en vul die maat in, zodat de kaarten in de onthullingshoesjes passen. Geen dubbelzijdige printer? Vink eerst alleen de voorkanten aan en print, leg de stapel terug in de printer en print daarna alleen de achterkanten.</p>
+    </div>
+    <p class="uitleg">Meet een gewone Hitster-kaart op en vul die maat in, zodat de kaarten in de hoesjes passen. Geen dubbelzijdige printer? Print eerst alleen de voorkanten, leg de stapel terug en print dan alleen de achterkanten.</p>
   </section>
+  <p class="voorbeeld">Zo zien de vellen eruit 👇</p>
   <div id="vellen"></div>
 
   <script src="vendor/qrcode.min.js"></script>
@@ -153,8 +170,17 @@
       }
     }
 
-    ['maat', 'welke-voor', 'welke-achter'].forEach((id) => document.getElementById(id).addEventListener('input', teken));
+    // Op een smal scherm (telefoon) de A4-vellen verkleind tonen. Bij het printen blijft alles op ware grootte.
+    function pasVellenAan() {
+      const a4px = 21 / 2.54 * 96;
+      const schaal = Math.min(1, (document.documentElement.clientWidth - 24) / a4px);
+      document.querySelectorAll('.vel').forEach((v) => { v.style.zoom = schaal; });
+    }
+
+    ['maat', 'welke-voor', 'welke-achter'].forEach((id) => document.getElementById(id).addEventListener('input', () => { teken(); pasVellenAan(); }));
+    window.addEventListener('resize', pasVellenAan);
     teken();
+    pasVellenAan();
   </script>
 </body>
 </html>

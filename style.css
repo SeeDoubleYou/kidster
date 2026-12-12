@@ -59,3 +59,12 @@ input, button { font: inherit; padding: .7rem 1rem; border-radius: 999px; border
 input { background: var(--creme); color: var(--inkt); }
 button { background: var(--groen); border-color: var(--groen); color: #fff; font-weight: 700; cursor: pointer; }
 #melding { min-height: 1.2em; margin: 0; color: #c0392b; }
+
+@media (max-width: 30rem) {
+  body { padding: 1rem .6rem; place-items: start center; }
+  .kaart-groot { padding: 9px; border-radius: 28px; }
+  .kaart-groot .binnen { padding: 1.4rem 1rem 1.2rem; border-radius: 20px; }
+  .mic { font-size: 2.8rem; }
+  .tegels li { padding: .7rem .4rem; font-size: .9rem; }
+  .zweef span { opacity: .35; }
+}

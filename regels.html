@@ -25,15 +25,18 @@
     .leeftijd { font-size: .95rem; color: #444; }
     ol li, ul li { margin: .35rem 0; }
     .tip { background: #eef; border-radius: 12px; padding: .8rem 1rem; }
-    nav a { color: #2d7ff9; }
+    nav { display: flex; flex-wrap: wrap; gap: .4rem; }
+    nav a { background: #fbf7ef; color: #222; text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
+    nav a:hover { background: #f1e9da; }
+    @media (max-width: 40rem) { body { padding: .75rem .5rem 2rem; } main { padding: 1.2rem 1rem 1.5rem; border-width: 8px; } h1 { font-size: 1.7rem; } }
     @media print { nav { display: none; } body { background: #fff; padding: 0; } main { box-shadow: none; } }
   </style>
 </head>
 <body>
 <main>
-  <nav><a href="./">← Kidster Flying Mic</a> · <a href="kaarten.html">Kaarten printen</a></nav>
-  <h1>🎤 Kidster Flying Mic</h1>
-  <p class="sub">50 kinderkaarten om mee te spelen met Hitster Flying Mic. Voor kinderen van 3 tot 10 jaar, samen met de grote mensen.</p>
+  <nav><a href="./">🎤 Start</a><a href="kaarten.html">🖨️ Kaarten printen</a></nav>
+  <h1>📖 Spelregels</h1>
+  <p class="sub"><b>Kidster Flying Mic</b>: 50 kinderkaarten om mee te spelen met Hitster Flying Mic. Voor kinderen van 3 tot 10 jaar, samen met de grote mensen.</p>
 
   <h2>Wat heb je nodig?</h2>
   <ul>
