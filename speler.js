@@ -54,19 +54,26 @@
   window.kidsterSpeel = function (kaart, opties = {}) {
     const SP = window.kidsterSpotify;
     const gekoppeld = SP && SP.gekoppeld();
-    if (!MOBIEL && gekoppeld) {
-      // Computer met Spotify-koppeling: speel af via Spotify Connect, de site blijft zichtbaar.
+    if (gekoppeld) {
+      // Met Spotify-koppeling: speel meteen af via Spotify Connect. De site blijft zichtbaar en
+      // toont de titel niet, dus omdraaien is niet nodig.
       if (opties.gestart) opties.gestart();
       if (opties.terug) opties.terug();
       SP.speel(kaart.spotify).then((ok) => {
         if (ok) return;
         const scherm = maakScherm();
         scherm.querySelector('.draai-tekst').textContent = 'Spotify speelt niet';
-        scherm.querySelector('.draai-sub').textContent = 'Open Spotify op deze computer en probeer opnieuw, of open het liedje in een nieuw tabblad.';
+        scherm.querySelector('.draai-sub').textContent = MOBIEL
+          ? 'Open de Spotify-app één keer en probeer opnieuw, of tik hieronder (dan zie je wel de titel).'
+          : 'Open Spotify op deze computer en probeer opnieuw, of open het liedje in een nieuw tabblad.';
         scherm.querySelector('.draai-tel').textContent = '';
         const knop = scherm.querySelector('.draai-open');
         knop.hidden = false;
-        knop.onclick = () => { window.open(`https://open.spotify.com/track/${kaart.spotify}?go=1`, '_blank'); scherm.classList.remove('aan'); };
+        knop.onclick = () => {
+          scherm.classList.remove('aan');
+          if (MOBIEL) location.href = spotifyLink(kaart.spotify);
+          else window.open(`https://open.spotify.com/track/${kaart.spotify}?go=1`, '_blank');
+        };
         scherm.querySelector('.draai-stop').onclick = () => scherm.classList.remove('aan');
         scherm.classList.add('aan');
       });

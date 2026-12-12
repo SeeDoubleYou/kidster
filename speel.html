@@ -67,7 +67,7 @@
       <section class="scherm" id="klaarzetten" hidden>
         <p class="teller" id="teller"></p>
         <div class="grote-kaart"><div>🎵</div></div>
-        <p class="uitleg">Druk op de knop en draai je telefoon om. Dan gaat Spotify open, zonder dat iemand de titel ziet.</p>
+        <p class="uitleg" id="uitleg-speel">Druk op de knop en draai je telefoon om. Dan gaat Spotify open, zonder dat iemand de titel ziet.</p>
         <button class="knop knop-groen" id="speel">🎵 Speel liedje</button>
       </section>
 
@@ -102,7 +102,7 @@
 
   <script src="kaarten.js"></script>
   <script src="spotify.js?v=3"></script>
-  <script src="speler.js?v=3"></script>
+  <script src="speler.js?v=4"></script>
   <script>
     const LEEFTIJD = { 3: '🐣', 5: '⭐', 8: '⭐⭐' };
     const OPSLAG = 'kidster-speel';
@@ -188,6 +188,9 @@
     function toonKoppeling() {
       if (!kidsterSpotify.beschikbaar()) return;
       const aan = kidsterSpotify.gekoppeld();
+      $('uitleg-speel').textContent = aan
+        ? 'Druk op de knop. Het liedje speelt via Spotify, de titel blijft geheim.'
+        : 'Druk op de knop en draai je telefoon om. Dan gaat Spotify open, zonder dat iemand de titel ziet.';
       $('koppel').hidden = false;
       $('koppel-tekst').textContent = aan
         ? '✅ Spotify is gekoppeld: liedjes spelen af terwijl deze pagina in beeld blijft.'
