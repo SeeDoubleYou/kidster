@@ -68,3 +68,6 @@ button { background: var(--groen); border-color: var(--groen); color: #fff; font
   .tegels li { padding: .7rem .4rem; font-size: .9rem; }
   .zweef span { opacity: .35; }
 }
+.knop-groen { background: var(--groen); box-shadow: 0 4px 0 #23883a; }
+.knop-groen:hover { box-shadow: 0 6px 0 #23883a; }
+.knop-roze { background: var(--roze); box-shadow: 0 4px 0 #c9337a; }

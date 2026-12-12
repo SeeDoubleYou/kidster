@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kidster Flying Mic – spelen zonder kaartjes</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <style>
+    .terug { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-bottom: .5rem; }
+    .terug a { background: var(--creme); color: var(--inkt); text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
+    h1.klein { font-size: clamp(1.7rem, 7vw, 2.2rem); letter-spacing: .04em; }
+    .scherm[hidden] { display: none; }
+
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1rem 0 .5rem; }
+    .filter { font: inherit; font-weight: 700; border: 3px solid #e6dfd2; background: #fff; color: var(--inkt); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; }
+    .filter[aria-pressed="true"] { background: var(--geel); border-color: #d9ad00; }
+    .aantal { color: #666; margin: .3rem 0 1.2rem; }
+    button.knop { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
+    .knop:disabled { opacity: .45; cursor: default; transform: none; }
+    .knop-groen { background: var(--groen); box-shadow: 0 4px 0 #23883a; }
+    .knop-geel { background: var(--geel); color: var(--inkt); box-shadow: 0 4px 0 #c9a100; }
+
+    .teller { font-weight: 800; color: #666; margin: 0 0 .8rem; }
+    .luister { position: relative; width: 11rem; height: 11rem; margin: 0 auto 1rem; }
+    .luister svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .luister circle { fill: none; stroke-width: 10; }
+    .luister .baan { stroke: #f1e9da; }
+    .luister .voortgang { stroke: var(--blauw); stroke-linecap: round; transition: stroke-dashoffset .25s linear; }
+    .luister .midden { position: absolute; inset: 0; display: grid; place-items: center; font-size: 4rem; }
+    .balkjes { display: flex; gap: 6px; height: 2.2rem; align-items: flex-end; justify-content: center; margin-bottom: .6rem; }
+    .balkjes span { width: 10px; border-radius: 5px; background: var(--roze); animation: dans 0.9s ease-in-out infinite; }
+    .balkjes span:nth-child(2) { background: var(--blauw); animation-delay: -.3s; }
+    .balkjes span:nth-child(3) { background: var(--groen); animation-delay: -.6s; }
+    .balkjes span:nth-child(4) { background: var(--geel); animation-delay: -.45s; }
+    .balkjes span:nth-child(5) { background: var(--roze); animation-delay: -.15s; }
+    @keyframes dans { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+    .gepauzeerd .balkjes span { animation-play-state: paused; }
+    .status { font-weight: 800; font-size: 1.2rem; margin: 0 0 1rem; min-height: 1.5em; }
+    .rij { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: .6rem; }
+
+    .achterkant { background: var(--creme); border-radius: 20px; padding: 1.2rem 1rem; margin-bottom: 1rem; position: relative; }
+    .achterkant .plaatje { font-size: 5rem; line-height: 1; }
+    .achterkant .titel { font-weight: 900; font-size: 1.5rem; margin-top: .4rem; }
+    .achterkant .artiest { font-size: 1.1rem; }
+    .achterkant .bron { color: #666; font-size: .95rem; }
+    .achterkant .hoek { position: absolute; top: .8rem; font-size: 1.2rem; }
+    .achterkant .links { left: 1rem; } .achterkant .rechts { right: 1rem; }
+    .achterkant .jaar { font-weight: 800; color: #666; margin-top: .3rem; }
+    .spotify { display: inline-block; margin-top: .6rem; color: #1a8a3f; font-weight: 700; }
+    .fout { color: #c0392b; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <main class="kaart-groot">
+    <div class="binnen">
+      <nav class="terug"><a href="./">🎤 Start</a><a href="regels.html">📖 Spelregels</a></nav>
+
+      <!-- 1. Kiezen -->
+      <section class="scherm" id="kies">
+        <h1 class="klein">🎲 Spelen zonder kaartjes</h1>
+        <p class="intro">Je hoort steeds een stukje van een liedje, telkens een ander. Kies welke liedjes meedoen:</p>
+        <div class="filters">
+          <button class="filter" data-lft="3" aria-pressed="true">🐣 vanaf 3</button>
+          <button class="filter" data-lft="5" aria-pressed="true">⭐ vanaf 5</button>
+          <button class="filter" data-lft="8" aria-pressed="true">⭐⭐ vanaf 8</button>
+        </div>
+        <p class="aantal" id="aantal"></p>
+        <button class="knop knop-groen" id="start">▶ Start</button>
+        <p class="fout" id="fout-kies"></p>
+      </section>
+
+      <!-- 2. Luisteren -->
+      <section class="scherm" id="speel" hidden>
+        <p class="teller" id="teller"></p>
+        <div class="luister">
+          <svg viewBox="0 0 120 120"><circle class="baan" cx="60" cy="60" r="52"/><circle class="voortgang" id="ring" cx="60" cy="60" r="52"/></svg>
+          <div class="midden">🎧</div>
+        </div>
+        <div class="balkjes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="status" id="status">Luister goed!</p>
+        <div class="rij">
+          <button class="knop knop-geel" id="pauze">⏸ Pauze</button>
+          <button class="knop knop-roze" id="onthul">👀 Onthul</button>
+        </div>
+        <p class="fout" id="fout-speel"></p>
+      </section>
+
+      <!-- 3. Onthullen -->
+      <section class="scherm" id="antwoord" hidden>
+        <p class="teller" id="teller2"></p>
+        <div class="achterkant" id="kaart"></div>
+        <div class="rij">
+          <button class="knop knop-geel" id="nogeens">🔁 Nog eens</button>
+          <button class="knop knop-groen" id="volgende">⏭ Volgende</button>
+        </div>
+      </section>
+
+      <!-- 4. Klaar -->
+      <section class="scherm" id="klaar" hidden>
+        <div class="mic">🎉</div>
+        <h1 class="klein">Alle liedjes gehad!</h1>
+        <p class="intro">Goed geluisterd. Nog een keer?</p>
+        <button class="knop knop-groen" id="opnieuw">🔀 Opnieuw schudden</button>
+      </section>
+    </div>
+  </main>
+
+  <audio id="speler" preload="auto"></audio>
+  <script src="kaarten.js"></script>
+  <script>
+    const LEEFTIJD = { 3: '🐣', 5: '⭐', 8: '⭐⭐' };
+    const OPSLAG = 'kidster-speel';
+    const $ = (id) => document.getElementById(id);
+    const speler = $('speler');
+    const ring = $('ring');
+    const OMTREK = 2 * Math.PI * 52;
+    ring.style.strokeDasharray = OMTREK;
+
+    let previews = {};       // itunes-id -> preview-url
+    let stapel = [];         // nummers van kaarten die nog moeten
+    let huidig = null;
+
+    // ---------- opslag (geen herhaling, ook niet na herladen) ----------
+    function bewaar() {
+      localStorage.setItem(OPSLAG, JSON.stringify({ filters: gekozenLeeftijden(), stapel }));
+    }
+    function laad() {
+      try { return JSON.parse(localStorage.getItem(OPSLAG)) || {}; } catch (_) { return {}; }
+    }
+
+    // ---------- filters ----------
+    function gekozenLeeftijden() {
+      return [...document.querySelectorAll('.filter')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => +b.dataset.lft);
+    }
+    function kaartenVoorFilter() {
+      const l = gekozenLeeftijden();
+      return KAARTEN.filter((k) => l.includes(k.leeftijd) && k.itunes);
+    }
+    function toonAantal() {
+      const n = kaartenVoorFilter().length;
+      $('aantal').textContent = n ? `${n} liedjes doen mee` : 'Kies minstens één groep';
+      $('start').disabled = n === 0;
+    }
+    document.querySelectorAll('.filter').forEach((b) => b.addEventListener('click', () => {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      toonAantal();
+    }));
+
+    function schud(lijst) {
+      const a = lijst.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+
+    // ---------- iTunes-fragmenten ophalen (30 seconden, zonder titel in beeld) ----------
+    function haalPreviews() {
+      return new Promise((resolve, reject) => {
+        const ids = KAARTEN.map((k) => k.itunes).filter(Boolean).join(',');
+        const cb = 'kidsterCb' + Date.now();
+        const s = document.createElement('script');
+        const klok = setTimeout(() => reject(new Error('timeout')), 10000);
+        window[cb] = (data) => {
+          clearTimeout(klok);
+          data.results.forEach((r) => { if (r.previewUrl) previews[r.trackId] = r.previewUrl; });
+          delete window[cb]; s.remove(); resolve();
+        };
+        s.onerror = () => { clearTimeout(klok); reject(new Error('laden mislukt')); };
+        s.src = `https://itunes.apple.com/lookup?id=${ids}&country=NL&entity=song&callback=${cb}`;
+        document.head.append(s);
+      });
+    }
+
+    // ---------- schermen ----------
+    function toon(id) {
+      ['kies', 'speel', 'antwoord', 'klaar'].forEach((s) => { $(s).hidden = s !== id; });
+    }
+    function tellerTekst() {
+      const totaal = kaartenVoorFilter().length;
+      return `Liedje ${totaal - stapel.length} van ${totaal}`;
+    }
+
+    async function volgende() {
+      speler.pause();
+      if (!stapel.length) { toon('klaar'); bewaar(); return; }
+      const nr = stapel.shift();
+      bewaar();
+      huidig = KAARTEN.find((k) => k.nr === nr);
+      $('teller').textContent = tellerTekst();
+      $('status').textContent = 'Luister goed!';
+      $('fout-speel').textContent = '';
+      $('pauze').textContent = '⏸ Pauze';
+      document.body.classList.remove('gepauzeerd');
+      ring.style.strokeDashoffset = OMTREK;
+      toon('speel');
+      speel();
+    }
+
+    function speel() {
+      const url = previews[huidig.itunes];
+      if (!url) { $('fout-speel').textContent = 'Dit liedje kan niet afspelen. Druk op Onthul of ga door.'; return; }
+      speler.src = url;
+      speler.currentTime = 0;
+      speler.play().catch(() => {
+        $('status').textContent = 'Tik op ▶ om te luisteren';
+        $('pauze').textContent = '▶ Speel';
+        document.body.classList.add('gepauzeerd');
+      });
+    }
+
+    speler.addEventListener('timeupdate', () => {
+      const d = speler.duration || 30;
+      ring.style.strokeDashoffset = OMTREK * (1 - Math.min(1, speler.currentTime / d));
+    });
+    speler.addEventListener('ended', () => {
+      $('status').textContent = 'Weet je het? Druk op Onthul!';
+      $('pauze').textContent = '🔁 Nog eens';
+      document.body.classList.add('gepauzeerd');
+    });
+    speler.addEventListener('error', () => { if (huidig) $('fout-speel').textContent = 'Afspelen lukt niet. Druk op Onthul of ga door.'; });
+
+    $('pauze').addEventListener('click', () => {
+      if (speler.ended) { speler.currentTime = 0; }
+      if (speler.paused) {
+        speler.play(); $('pauze').textContent = '⏸ Pauze'; $('status').textContent = 'Luister goed!';
+        document.body.classList.remove('gepauzeerd');
+      } else {
+        speler.pause(); $('pauze').textContent = '▶ Verder'; $('status').textContent = 'Even pauze';
+        document.body.classList.add('gepauzeerd');
+      }
+    });
+
+    function el(tag, cls, tekst) { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; }
+
+    $('onthul').addEventListener('click', () => {
+      const k = huidig;
+      const kaart = $('kaart');
+      kaart.innerHTML = '';
+      kaart.append(el('div', 'hoek links', LEEFTIJD[k.leeftijd]));
+      if (k.groep) kaart.append(el('div', 'hoek rechts', '👥'));
+      kaart.append(el('div', 'plaatje', k.plaatje), el('div', 'titel', k.titel), el('div', 'artiest', k.artiest));
+      if (k.bron) kaart.append(el('div', 'bron', k.bron));
+      kaart.append(el('div', 'jaar', k.jaar));
+      const a = el('a', 'spotify', '🎵 Hele liedje op Spotify');
+      a.href = `https://open.spotify.com/track/${k.spotify}`; a.target = '_blank'; a.rel = 'noopener';
+      kaart.append(document.createElement('br'), a);
+      $('teller2').textContent = tellerTekst();
+      toon('antwoord');
+    });
+
+    $('nogeens').addEventListener('click', () => {
+      toon('speel'); speler.currentTime = 0; speler.play();
+      $('pauze').textContent = '⏸ Pauze'; $('status').textContent = 'Luister goed!';
+      document.body.classList.remove('gepauzeerd');
+    });
+    $('volgende').addEventListener('click', volgende);
+
+    $('start').addEventListener('click', async () => {
+      $('start').disabled = true;
+      $('fout-kies').textContent = '';
+      try {
+        if (!Object.keys(previews).length) await (laden = laden.catch(() => haalPreviews()));
+      } catch (_) {
+        $('fout-kies').textContent = 'De liedjes konden niet geladen worden. Check je internet en probeer opnieuw.';
+        $('start').disabled = false; return;
+      }
+      const opgeslagen = laad();
+      const zelfdeFilter = JSON.stringify(opgeslagen.filters) === JSON.stringify(gekozenLeeftijden());
+      const geldig = new Set(kaartenVoorFilter().map((k) => k.nr));
+      stapel = zelfdeFilter && Array.isArray(opgeslagen.stapel) && opgeslagen.stapel.length
+        ? opgeslagen.stapel.filter((n) => geldig.has(n))
+        : schud([...geldig]);
+      $('start').disabled = false;
+      volgende();
+    });
+
+    $('opnieuw').addEventListener('click', () => {
+      stapel = schud(kaartenVoorFilter().map((k) => k.nr));
+      volgende();
+    });
+
+    // Vorige filterkeuze terugzetten
+    const vorige = laad();
+    if (Array.isArray(vorige.filters)) {
+      document.querySelectorAll('.filter').forEach((b) => b.setAttribute('aria-pressed', vorige.filters.includes(+b.dataset.lft) ? 'true' : 'false'));
+    }
+    // Fragmenten meteen ophalen, zodat Start direct kan afspelen (telefoons staan geluid alleen toe direct na een tik).
+    let laden = haalPreviews();
+    toonAantal();
+    toon('kies');
+  </script>
+</body>
+</html>
