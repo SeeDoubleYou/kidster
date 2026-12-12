@@ -27,3 +27,4 @@ input { background: #2a2a2a; color: #fff; }
 button { background: #1db954; color: #000; font-weight: 700; cursor: pointer; }
 button:hover { background: #1ed760; }
 #melding { min-height: 1.5em; color: #f88; }
+h1 .sub-titel { display: block; font-size: 1.4rem; letter-spacing: .2em; text-transform: uppercase; color: #1db954; }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kidster – kaarten printen</title>
+  <title>Kidster Flying Mic – kaarten printen</title>
   <style>
     :root { --maat: 6.5cm; }
     * { box-sizing: border-box; }
@@ -35,8 +35,9 @@
       background: conic-gradient(#ff4fa0 0 25%, #2d7ff9 0 50%, #2fb344 0 75%, #f5c400 0); }
     .voor .binnen { position: absolute; inset: 9%; border-radius: 7%; background: #fff;
       display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .voor svg { width: 66%; height: 66%; }
-    .voor .merk { font-weight: 900; letter-spacing: .12em; font-size: calc(var(--maat) * .075); margin-top: 2%; }
+    .voor svg { width: 60%; height: 60%; }
+    .voor .merk2 { font-weight: 700; letter-spacing: .18em; font-size: calc(var(--maat) * .045); color: #555; }
+    .voor .merk { font-weight: 900; letter-spacing: .12em; font-size: calc(var(--maat) * .07); margin-top: 2%; line-height: 1.1; }
     .voor .nr { position: absolute; right: 13%; bottom: 11%; font-size: calc(var(--maat) * .06); color: #888; }
     .voor .lft { position: absolute; left: 12%; bottom: 10%; font-size: calc(var(--maat) * .08); }
 
@@ -63,8 +64,8 @@
 </head>
 <body>
   <section class="bediening">
-    <p><a href="./">← Kidster</a> · <a href="regels.html">Spelregels</a></p>
-    <h1>🖨️ Kidster-kaarten printen</h1>
+    <p><a href="./">← Kidster Flying Mic</a> · <a href="regels.html">Spelregels</a></p>
+    <h1>🖨️ Kidster Flying Mic: kaarten printen</h1>
     <p>Print op A4, <b>dubbelzijdig, omslaan langs de lange kant</b>, op 100% (niet “passend maken”). Gebruik het liefst dik papier (200 gram of meer). Knip daarna langs de stippellijntjes.</p>
     <p>
       <label>Kaartmaat <input id="maat" type="number" min="4" max="9" step="0.1" value="6.5"> cm</label>
@@ -102,7 +103,7 @@
       d.append(el('div', 'rand'));
       const b = el('div', 'binnen');
       b.innerHTML = qrSvg(BASIS + k.spotify);
-      b.append(el('div', 'merk', 'KIDSTER'));
+      b.append(el('div', 'merk', 'KIDSTER'), el('div', 'merk2', 'FLYING MIC'));
       d.append(b, el('div', 'lft', LEEFTIJD[k.leeftijd]), el('div', 'nr', k.nr));
       return d;
     }

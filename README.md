@@ -1,4 +1,4 @@
-# Kidster
+# Kidster Flying Mic
 
 Muziekquizkaarten voor kinderen (3 tot 10 jaar), te spelen met Hitster Flying Mic. Nederlandstalig.
 
