@@ -28,3 +28,6 @@ button { background: #1db954; color: #000; font-weight: 700; cursor: pointer; }
 button:hover { background: #1ed760; }
 #melding { min-height: 1.5em; color: #f88; }
 h1 .sub-titel { display: block; font-size: 1.4rem; letter-spacing: .2em; text-transform: uppercase; color: #1db954; }
+.kleuren { list-style: none; padding: 0; margin: 1rem auto; display: grid; gap: .4rem; text-align: left; width: max-content; }
+.kleuren span { display: inline-block; width: .9rem; height: .9rem; border-radius: 50%; margin-right: .5rem; vertical-align: -.1rem; }
+.kleuren b { display: inline-block; width: 3.5rem; }
