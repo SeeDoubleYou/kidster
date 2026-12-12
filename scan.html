@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kidster Flying Mic – kaartje scannen</title>
+  <link rel="stylesheet" href="style.css?v=7">
+  <style>
+    .terug { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-bottom: .5rem; }
+    .terug a { background: var(--creme); color: var(--inkt); text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
+    h1.klein { font-size: clamp(1.7rem, 7vw, 2.2rem); letter-spacing: .04em; }
+    .scherm[hidden] { display: none; }
+    button.knop { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
+    .knop-geel { background: var(--geel); color: var(--inkt); box-shadow: 0 4px 0 #c9a100; }
+    .uitleg { color: #555; line-height: 1.45; margin: 0 0 1.2rem; }
+    .grote-kaart { width: 11rem; height: 11rem; margin: 0 auto 1.2rem; border-radius: 26px; padding: 10px; background: var(--rand); }
+    .grote-kaart div { width: 100%; height: 100%; border-radius: 18px; background: #fff; display: grid; place-items: center; font-size: 4.5rem; }
+    .camera { position: relative; width: 100%; max-width: 22rem; aspect-ratio: 1; margin: 0 auto 1rem; border-radius: 22px; overflow: hidden; background: #222; }
+    .camera video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .camera .vizier { position: absolute; inset: 18%; border: 4px solid rgba(255,255,255,.85); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0,0,0,.25); }
+    .fout { color: #b3261e; font-weight: 700; margin: 0 0 1rem; }
+    .fout:empty { display: none; }
+    .link-knop { font: inherit; background: none; border: 0; color: #666; text-decoration: underline; cursor: pointer; margin-top: 1rem; }
+    .koppel { margin-top: 1.4rem; color: #555; font-size: .95rem; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <main class="kaart-groot">
+    <div class="binnen">
+      <nav class="terug"><a href="./">🎤 Start</a><a href="regels.html">📖 Spelregels</a></nav>
+
+      <!-- 1. Klaar om te scannen -->
+      <section class="scherm" id="begin">
+        <h1 class="klein">📷 Kaartje scannen</h1>
+        <p class="intro">Pak een kaartje, houd de QR-code voor de camera en luister. Niet naar de achterkant kijken!</p>
+        <p class="fout" id="fout"></p>
+        <button class="knop knop-groen" id="scan">📷 Scan kaartje</button>
+        <p class="koppel" id="koppel"></p>
+      </section>
+
+      <!-- 2. Camera -->
+      <section class="scherm" id="camera" hidden>
+        <div class="camera"><video id="video" playsinline muted></video><div class="vizier"></div></div>
+        <p class="uitleg">Houd de QR-code in het vierkant.</p>
+        <button class="link-knop" id="stop">Annuleren</button>
+      </section>
+
+      <!-- 3. Gevonden (zonder Spotify-koppeling) -->
+      <section class="scherm" id="gevonden" hidden>
+        <div class="grote-kaart"><div>🎵</div></div>
+        <p class="uitleg">Gevonden! Druk op de knop en draai je telefoon om. Dan gaat Spotify open, zonder dat iemand de titel ziet.</p>
+        <button class="knop knop-groen" id="speel">🎵 Speel liedje</button>
+      </section>
+
+      <!-- 4. Speelt -->
+      <section class="scherm" id="speelt" hidden>
+        <div class="grote-kaart"><div>🤔</div></div>
+        <p class="uitleg">Weet iedereen het? Doe de opdracht van de kleur en draai dan het kaartje om.</p>
+        <button class="knop knop-geel" id="nogeens">🔁 Nog eens</button>
+        <div style="height:.6rem"></div>
+        <button class="knop knop-groen" id="volgende">📷 Volgend kaartje</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="spotify.js?v=3"></script>
+  <script src="speler.js?v=4"></script>
+  <script src="vendor/jsQR.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const SP = window.kidsterSpotify;
+    let stroom = null, bezig = false, nummer = null;
+
+    function toon(id) {
+      ['begin', 'camera', 'gevonden', 'speelt'].forEach((s) => { $(s).hidden = s !== id; });
+      window.scrollTo(0, 0);
+    }
+
+    // Haal het Spotify-nummer uit de QR-code (open.spotify.com/track/… of spotify:track:…).
+    function trackId(tekst) {
+      const m = /(?:open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/|spotify:track:)([A-Za-z0-9]{22})/.exec(tekst || '');
+      return m && m[1];
+    }
+
+    function stopCamera() {
+      bezig = false;
+      if (stroom) stroom.getTracks().forEach((t) => t.stop());
+      stroom = null;
+      $('video').srcObject = null;
+    }
+
+    async function startCamera() {
+      $('fout').textContent = '';
+      try {
+        stroom = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      } catch (_) {
+        $('fout').textContent = 'De camera mag niet open. Geef deze site toestemming voor de camera en probeer opnieuw.';
+        toon('begin');
+        return;
+      }
+      const video = $('video');
+      video.srcObject = stroom;
+      await video.play();
+      toon('camera');
+      bezig = true;
+      zoek();
+    }
+
+    // Gebruik de ingebouwde QR-lezer als de browser die heeft, anders jsQR.
+    const detector = ('BarcodeDetector' in window) ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
+    const doek = document.createElement('canvas');
+    const ctx = doek.getContext('2d', { willReadFrequently: true });
+
+    async function lees(video) {
+      if (detector) {
+        try { const r = await detector.detect(video); return r.map((x) => x.rawValue); } catch (_) { /* val terug op jsQR */ }
+      }
+      const w = video.videoWidth, h = video.videoHeight;
+      if (!w || !h) return [];
+      const schaal = Math.min(1, 640 / Math.max(w, h));
+      doek.width = Math.round(w * schaal); doek.height = Math.round(h * schaal);
+      ctx.drawImage(video, 0, 0, doek.width, doek.height);
+      const r = jsQR(ctx.getImageData(0, 0, doek.width, doek.height).data, doek.width, doek.height, { inversionAttempts: 'dontInvert' });
+      return r ? [r.data] : [];
+    }
+
+    async function zoek() {
+      if (!bezig) return;
+      const video = $('video');
+      if (video.readyState >= 2) {
+        for (const tekst of await lees(video)) {
+          const id = trackId(tekst);
+          if (id) { gevonden(id); return; }
+        }
+      }
+      if (bezig) setTimeout(zoek, 150);
+    }
+
+    function gevonden(id) {
+      stopCamera();
+      nummer = id;
+      if (navigator.vibrate) navigator.vibrate(80);
+      if (SP && SP.gekoppeld()) speel(); // met koppeling: meteen afspelen, de site blijft in beeld
+      else toon('gevonden');             // zonder: eerst een tik nodig om Spotify te mogen openen
+    }
+
+    function speel() {
+      kidsterSpeel({ spotify: nummer }, { terug: () => toon('speelt') });
+    }
+
+    $('scan').addEventListener('click', startCamera);
+    $('volgende').addEventListener('click', () => { if (SP && SP.gekoppeld()) SP.pauze(); startCamera(); });
+    $('stop').addEventListener('click', () => { stopCamera(); toon('begin'); });
+    $('speel').addEventListener('click', speel);
+    $('nogeens').addEventListener('click', speel);
+
+    if (SP && SP.beschikbaar()) {
+      $('koppel').innerHTML = SP.gekoppeld()
+        ? '✅ Spotify is gekoppeld: het liedje speelt meteen na het scannen.'
+        : 'Heb je Spotify Premium? <a href="speel.html">Koppel Spotify</a> op de speelpagina, dan speelt het liedje meteen na het scannen.';
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      $('fout').textContent = 'Deze browser kan de camera niet gebruiken.';
+      $('scan').disabled = true;
+    }
+    // Terug uit Spotify zonder koppeling: laat het "speelt"-scherm staan.
+    toon('begin');
+  </script>
+</body>
+</html>

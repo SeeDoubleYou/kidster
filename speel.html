@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kidster Flying Mic – spelen zonder kaartjes</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <style>
     .terug { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-bottom: .5rem; }
     .terug a { background: var(--creme); color: var(--inkt); text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
@@ -203,17 +203,10 @@
     });
     kidsterSpotify.verwerkTerugkomst().then(toonKoppeling);
 
+    // Start begint altijd opnieuw met alle gekozen liedjes, opnieuw geschud.
+    // (Herladen van de pagina tijdens een spel gaat wel verder waar je was.)
     $('start').addEventListener('click', () => {
-      const opgeslagen = laad();
-      const zelfdeFilter = JSON.stringify(opgeslagen.filters) === JSON.stringify(gekozenLeeftijden());
-      const geldig = new Set(kaartenVoorFilter().map((k) => k.nr));
-      if (zelfdeFilter && Array.isArray(opgeslagen.stapel) && (opgeslagen.stapel.length || opgeslagen.huidig)) {
-        stapel = opgeslagen.stapel.filter((n) => geldig.has(n));
-        // Was het laatste liedje nog niet gespeeld? Dan komt het nog een keer. Anders niet: geen herhaling.
-        if (opgeslagen.huidig && geldig.has(opgeslagen.huidig) && (opgeslagen.fase === 'klaar' || !opgeslagen.fase)) stapel.unshift(opgeslagen.huidig);
-      } else {
-        stapel = schud([...geldig]);
-      }
+      stapel = schud(kaartenVoorFilter().map((k) => k.nr));
       volgende();
     });
     $('opnieuw').addEventListener('click', () => { stapel = schud(kaartenVoorFilter().map((k) => k.nr)); volgende(); });

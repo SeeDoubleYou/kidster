@@ -82,3 +82,6 @@ button { background: var(--groen); border-color: var(--groen); color: #fff; font
 .draai-sub { color: #555; margin: 0 0 1rem; }
 .draai-tel { font-weight: 900; font-size: 4.5rem; min-height: 1.2em; color: var(--blauw); }
 .draai-stop { margin-top: 1.5rem; font: inherit; color: var(--inkt); font-weight: 700; background: #fff; border: 3px solid #e6dfd2; border-radius: 999px; padding: .5rem 1.2rem; cursor: pointer; }
+.knop-geel-link { background: var(--geel); color: var(--inkt); box-shadow: 0 4px 0 #c9a100; }
+.knop-geel-link:hover { box-shadow: 0 6px 0 #c9a100; }
+.knop-geel-link:active { box-shadow: 0 2px 0 #c9a100; }
