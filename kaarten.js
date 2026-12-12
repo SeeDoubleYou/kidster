@@ -52,5 +52,5 @@ const KAARTEN = [
   { nr: 47, titel: 'Diep in de zee', artiest: 'Freddy Gumbs (Sebastiaan)', jaar: 1989, bron: 'De kleine zeemeermin', groep: false, leeftijd: 5, spotify: '35MkkHw3cwsopx66xdVLGT' },
   { nr: 48, titel: 'Mag ik dan bij jou', artiest: 'Claudia de Breij', jaar: 2011, groep: false, leeftijd: 8, spotify: '6jXoII9HpQpBvs4mxA7EGT' },
   { nr: 49, titel: 'In de maneschijn', artiest: 'Juf Roos', jaar: 2015, groep: false, leeftijd: 3, spotify: '686CeHyFm4tnwJnaaFps6m' },
-  { nr: 50, titel: 'Land van de regenboog', artiest: 'K3', jaar: 2019, groep: true, leeftijd: 3, spotify: '2jQmRXk1oZrGxo1b1QLKN0' },
+  { nr: 50, titel: 'Waterval', artiest: 'K3', jaar: 2021, groep: true, leeftijd: 3, spotify: '6Y3VGa2XlHkuJnSRCuyCIr' },
 ];
