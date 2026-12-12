@@ -7,29 +7,42 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Kidster<br><span class="sub-titel">Flying Mic</span></h1>
-    <p>50 muziekquizkaarten voor kinderen van 3 tot 10 jaar, om mee te spelen met Hitster Flying Mic. Raad het liedje, vang de microfoon en doe de opdracht van de kleur:</p>
-    <ul class="kleuren">
-      <li><span style="background:#ff4fa0"></span><b>Roze</b> hoe heet het liedje?</li>
-      <li><span style="background:#2d7ff9"></span><b>Blauw</b> wie zingt het?</li>
-      <li><span style="background:#2fb344"></span><b>Groen</b> één zanger of meer?</li>
-      <li><span style="background:#f5c400"></span><b>Geel</b> zing, neurie of dans!</li>
-    </ul>
-    <nav class="menu">
-      <a class="knop" href="kaarten.html">🖨️ Kaarten printen</a>
-      <a class="knop knop-licht" href="regels.html">📖 Spelregels</a>
-    </nav>
-    <details>
-      <summary>Een Spotify-link testen</summary>
-      <form id="spotify-form">
-        <label for="spotify-url">Spotify-link</label>
-        <input id="spotify-url" type="text" inputmode="url" autocomplete="off"
-               placeholder="https://open.spotify.com/track/..." required>
-        <button type="submit">Open in Spotify</button>
-        <p id="melding" role="status"></p>
-      </form>
-    </details>
+  <div class="zweef" aria-hidden="true">
+    <span style="left:6%;top:12%">🦈</span><span style="left:86%;top:8%">❄️</span>
+    <span style="left:4%;top:62%">⛄</span><span style="left:90%;top:55%">🎤</span>
+    <span style="left:12%;top:88%">🌈</span><span style="left:80%;top:90%">💦</span>
+  </div>
+  <main class="kaart-groot">
+    <div class="binnen">
+      <div class="mic" aria-hidden="true">🎤</div>
+      <h1>KIDSTER<span>FLYING MIC</span></h1>
+      <p class="intro">50 muziekkaarten voor kinderen van 3 tot 10 jaar. Raad het liedje, vang de microfoon en doe de opdracht van de kleur!</p>
+
+      <ul class="tegels">
+        <li class="roze"><b>🩷 Roze</b>Hoe heet het liedje?</li>
+        <li class="blauw"><b>💙 Blauw</b>Wie zingt het?</li>
+        <li class="groen"><b>💚 Groen</b>Eén zanger of meer?</li>
+        <li class="geel"><b>💛 Geel</b>Zing, neurie of dans!</li>
+      </ul>
+
+      <p class="leeftijden"><span>🐣 vanaf 3</span><span>⭐ vanaf 5</span><span>⭐⭐ vanaf 8</span></p>
+
+      <nav class="menu">
+        <a class="knop" href="kaarten.html">🖨️ Kaarten printen</a>
+        <a class="knop knop-licht" href="regels.html">📖 Spelregels</a>
+      </nav>
+
+      <details>
+        <summary>Een Spotify-link testen</summary>
+        <form id="spotify-form">
+          <label for="spotify-url">Spotify-link</label>
+          <input id="spotify-url" type="text" inputmode="url" autocomplete="off"
+                 placeholder="https://open.spotify.com/track/..." required>
+          <button type="submit">Open in Spotify</button>
+          <p id="melding" role="status"></p>
+        </form>
+      </details>
+    </div>
   </main>
   <script src="app.js"></script>
 </body>
