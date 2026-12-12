@@ -10,6 +10,11 @@
     .terug a { background: var(--creme); color: var(--inkt); text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
     h1.klein { font-size: clamp(1.7rem, 7vw, 2.2rem); letter-spacing: .04em; }
     .scherm[hidden] { display: none; }
+    .koppel { margin-top: 1.4rem; color: #555; font-size: .95rem; line-height: 1.4; }
+    .koppel p { margin: 0; }
+    .koppel .link-knop { margin-top: .3rem; }
+    .draai-open { width: auto; margin-top: 1rem; padding-left: 1.4rem; padding-right: 1.4rem; }
+    .draai-open[hidden] { display: none; }
     .link-knop { font: inherit; background: none; border: 0; color: #666; text-decoration: underline; cursor: pointer; margin-top: 1rem; }
 
     .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1rem 0 .5rem; }
@@ -52,6 +57,10 @@
         </div>
         <p class="aantal" id="aantal"></p>
         <button class="knop knop-groen" id="start">▶ Start</button>
+        <div class="koppel" id="koppel" hidden>
+          <p id="koppel-tekst"></p>
+          <button class="link-knop" id="koppel-knop"></button>
+        </div>
       </section>
 
       <!-- 2. Klaar om te spelen -->
@@ -92,7 +101,8 @@
   </main>
 
   <script src="kaarten.js"></script>
-  <script src="speler.js?v=2"></script>
+  <script src="spotify.js?v=1"></script>
+  <script src="speler.js?v=3"></script>
   <script>
     const LEEFTIJD = { 3: '🐣', 5: '⭐', 8: '⭐⭐' };
     const OPSLAG = 'kidster-speel';
@@ -173,7 +183,22 @@
       toon('antwoord');
     }
     $('onthul').addEventListener('click', onthul);
-    $('volgende').addEventListener('click', volgende);
+    $('volgende').addEventListener('click', () => { if (kidsterSpotify.gekoppeld()) kidsterSpotify.pauze(); volgende(); });
+
+    function toonKoppeling() {
+      if (!kidsterSpotify.beschikbaar()) return;
+      const aan = kidsterSpotify.gekoppeld();
+      $('koppel').hidden = false;
+      $('koppel-tekst').textContent = aan
+        ? '✅ Spotify is gekoppeld: liedjes spelen af terwijl deze pagina in beeld blijft.'
+        : 'Heb je Spotify Premium? Koppel het, dan blijft deze pagina in beeld terwijl het liedje speelt.';
+      $('koppel-knop').textContent = aan ? 'Ontkoppelen' : '🎧 Spotify koppelen';
+    }
+    $('koppel-knop').addEventListener('click', () => {
+      if (kidsterSpotify.gekoppeld()) { kidsterSpotify.ontkoppel(); toonKoppeling(); }
+      else kidsterSpotify.koppel();
+    });
+    kidsterSpotify.verwerkTerugkomst().then(toonKoppeling);
 
     $('start').addEventListener('click', () => {
       const opgeslagen = laad();

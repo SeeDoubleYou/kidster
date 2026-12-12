@@ -30,6 +30,7 @@
         <p class="draai-tekst">Draai je telefoon om!</p>
         <p class="draai-sub">Leg hem met het scherm naar beneden.</p>
         <div class="draai-tel" aria-live="polite"></div>
+        <button class="draai-open knop knop-groen" type="button" hidden>🎵 Open Spotify</button>
         <button class="draai-stop" type="button">Annuleren</button>
       </div>`;
     document.body.append(s);
@@ -51,6 +52,26 @@
   //   de browser kan de pagina vergeten terwijl Spotify speelt).
   // opties.terug: wordt aangeroepen als je terugkomt uit Spotify.
   window.kidsterSpeel = function (kaart, opties = {}) {
+    const SP = window.kidsterSpotify;
+    const gekoppeld = SP && SP.gekoppeld();
+    if (!MOBIEL && gekoppeld) {
+      // Computer met Spotify-koppeling: speel af via Spotify Connect, de site blijft zichtbaar.
+      if (opties.gestart) opties.gestart();
+      if (opties.terug) opties.terug();
+      SP.speel(kaart.spotify).then((ok) => {
+        if (ok) return;
+        const scherm = maakScherm();
+        scherm.querySelector('.draai-tekst').textContent = 'Spotify speelt niet';
+        scherm.querySelector('.draai-sub').textContent = 'Open Spotify op deze computer en probeer opnieuw, of open het liedje in een nieuw tabblad.';
+        scherm.querySelector('.draai-tel').textContent = '';
+        const knop = scherm.querySelector('.draai-open');
+        knop.hidden = false;
+        knop.onclick = () => { window.open(`https://open.spotify.com/track/${kaart.spotify}?go=1`, '_blank'); scherm.classList.remove('aan'); };
+        scherm.querySelector('.draai-stop').onclick = () => scherm.classList.remove('aan');
+        scherm.classList.add('aan');
+      });
+      return;
+    }
     if (!MOBIEL) {
       // Computer: meteen in een nieuw tabblad openen, binnen de klik, anders blokkeert de browser het.
       // ?go=1 vraagt Spotify om meteen af te spelen (werkt niet altijd, dan even op play drukken).
@@ -63,6 +84,9 @@
     const scherm = maakScherm();
     const tel = scherm.querySelector('.draai-tel');
     const sub = scherm.querySelector('.draai-sub');
+    const openKnop = scherm.querySelector('.draai-open');
+    scherm.querySelector('.draai-tekst').textContent = 'Draai je telefoon om!';
+    openKnop.hidden = true;
     let klaar = false, timers = [], gemeten = false;
 
     function opruimen() {
@@ -71,6 +95,25 @@
     }
     function open() {
       if (klaar) return; klaar = true; opruimen();
+      tel.textContent = '🎵';
+      if (gekoppeld) {
+        // Met Spotify-koppeling: de site blijft in beeld en Spotify speelt op de achtergrond.
+        if (opties.gestart) opties.gestart();
+        SP.speel(kaart.spotify).then((ok) => {
+          if (ok) { scherm.classList.remove('aan'); if (opties.terug) opties.terug(); return; }
+          // Lukt niet (meestal staat de Spotify-app nog niet open): laat de link openen met een tik.
+          scherm.querySelector('.draai-tekst').textContent = 'Spotify speelt niet';
+          sub.textContent = 'Open eerst de Spotify-app één keer, of tik hieronder.';
+          tel.textContent = '';
+          openKnop.hidden = false;
+          openKnop.onclick = () => { openKnop.hidden = true; klaar = false; gaNaarSpotify(); };
+        });
+        return;
+      }
+      gaNaarSpotify();
+    }
+    function gaNaarSpotify() {
+      klaar = true;
       tel.textContent = '🎵';
       const terug = () => {
         if (document.visibilityState !== 'visible') return;
