@@ -44,10 +44,11 @@
     /* Achterkant */
     .achter { color: #222; }
     .achter { background: #fbf7ef; }
-    .achter .artiest { font-weight: 700; font-size: calc(var(--maat) * .075); line-height: 1.15; }
-    .achter .jaar { font-weight: 900; font-size: calc(var(--maat) * .24); line-height: 1; margin: 3% 0; }
-    .achter .titel { font-style: italic; font-size: calc(var(--maat) * .075); line-height: 1.15; }
-    .achter .bron { font-size: calc(var(--maat) * .055); color: #555; margin-top: 3%; }
+    .achter .plaatje { font-size: calc(var(--maat) * .28); line-height: 1; margin-bottom: 4%; }
+    .achter .titel { font-weight: 800; font-size: calc(var(--maat) * .08); line-height: 1.15; }
+    .achter .artiest { font-size: calc(var(--maat) * .065); line-height: 1.15; margin-top: 2%; }
+    .achter .bron { font-size: calc(var(--maat) * .05); color: #666; margin-top: 2%; }
+    .achter .jaar { position: absolute; left: 7%; bottom: 5%; font-weight: 800; font-size: calc(var(--maat) * .07); }
     .achter .hoek { position: absolute; top: 5%; font-size: calc(var(--maat) * .07); }
     .achter .links { left: 7%; }
     .achter .rechts { right: 7%; }
@@ -112,8 +113,9 @@
       const d = el('div', `kaart achter lft${k.leeftijd}`);
       d.append(el('div', 'hoek links', LEEFTIJD[k.leeftijd]));
       if (k.groep) d.append(el('div', 'hoek rechts', '👥'));
-      d.append(el('div', 'artiest', k.artiest), el('div', 'jaar', k.jaar), el('div', 'titel', k.titel));
+      d.append(el('div', 'plaatje', k.plaatje), el('div', 'titel', k.titel), el('div', 'artiest', k.artiest));
       if (k.bron) d.append(el('div', 'bron', k.bron));
+      d.append(el('div', 'jaar', k.jaar));
       d.append(el('div', 'nr', k.nr));
       return d;
     }
