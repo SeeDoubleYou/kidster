@@ -9,14 +9,21 @@
 <body>
   <main>
     <h1>Kidster</h1>
-    <p>Het spel komt hier binnenkort. Test alvast een Spotify-link:</p>
-    <form id="spotify-form">
-      <label for="spotify-url">Spotify-link</label>
-      <input id="spotify-url" type="text" inputmode="url" autocomplete="off"
-             placeholder="https://open.spotify.com/track/..." required>
-      <button type="submit">Open in Spotify</button>
-      <p id="melding" role="status"></p>
-    </form>
+    <p>Muziekquizkaarten voor kinderen, te spelen met Hitster Flying Mic.</p>
+    <nav class="menu">
+      <a class="knop" href="kaarten.html">🖨️ Kaarten printen</a>
+      <a class="knop knop-licht" href="regels.html">📖 Spelregels</a>
+    </nav>
+    <details>
+      <summary>Een Spotify-link testen</summary>
+      <form id="spotify-form">
+        <label for="spotify-url">Spotify-link</label>
+        <input id="spotify-url" type="text" inputmode="url" autocomplete="off"
+               placeholder="https://open.spotify.com/track/..." required>
+        <button type="submit">Open in Spotify</button>
+        <p id="melding" role="status"></p>
+      </form>
+    </details>
   </main>
   <script src="app.js"></script>
 </body>

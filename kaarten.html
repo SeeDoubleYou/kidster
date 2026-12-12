@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kidster – kaarten printen</title>
+  <style>
+    :root { --maat: 6.5cm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #eee; color: #222; }
+    .bediening { max-width: 52rem; margin: 0 auto; padding: 1.25rem; }
+    .bediening h1 { margin: 0 0 .5rem; }
+    .bediening label { margin-right: 1rem; white-space: nowrap; }
+    .bediening input[type=number] { width: 4.5rem; font: inherit; }
+    .bediening button { font: inherit; font-weight: 700; padding: .6rem 1.2rem; border: 0; border-radius: 999px; background: #1db954; cursor: pointer; }
+    .bediening p { line-height: 1.5; }
+    .bediening a { color: #2d7ff9; }
+
+    .vel {
+      width: 21cm; height: 29.7cm; margin: 1rem auto; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 10px #0003; page-break-after: always; break-after: page;
+    }
+    .raster { display: grid; grid-template-columns: repeat(var(--kolommen), var(--maat)); grid-auto-rows: var(--maat); }
+    .kaart {
+      width: var(--maat); height: var(--maat); position: relative; overflow: hidden;
+      outline: 0.2mm dashed #bbb; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6%;
+    }
+    .leeg { outline: none; }
+
+    /* Voorkant */
+    .voor { background: #fff; }
+    .voor .rand { position: absolute; inset: 4%; border-radius: 10%;
+      background: conic-gradient(#ff4fa0 0 25%, #2d7ff9 0 50%, #2fb344 0 75%, #f5c400 0); }
+    .voor .binnen { position: absolute; inset: 9%; border-radius: 7%; background: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .voor svg { width: 66%; height: 66%; }
+    .voor .merk { font-weight: 900; letter-spacing: .12em; font-size: calc(var(--maat) * .075); margin-top: 2%; }
+    .voor .nr { position: absolute; right: 13%; bottom: 11%; font-size: calc(var(--maat) * .06); color: #888; }
+    .voor .lft { position: absolute; left: 12%; bottom: 10%; font-size: calc(var(--maat) * .08); }
+
+    /* Achterkant */
+    .achter { color: #222; }
+    .achter { background: #fbf7ef; }
+    .achter .artiest { font-weight: 700; font-size: calc(var(--maat) * .075); line-height: 1.15; }
+    .achter .jaar { font-weight: 900; font-size: calc(var(--maat) * .24); line-height: 1; margin: 3% 0; }
+    .achter .titel { font-style: italic; font-size: calc(var(--maat) * .075); line-height: 1.15; }
+    .achter .bron { font-size: calc(var(--maat) * .055); color: #555; margin-top: 3%; }
+    .achter .hoek { position: absolute; top: 5%; font-size: calc(var(--maat) * .07); }
+    .achter .links { left: 7%; }
+    .achter .rechts { right: 7%; }
+    .achter .nr { position: absolute; right: 7%; bottom: 5%; font-size: calc(var(--maat) * .055); color: #777; }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .bediening { display: none; }
+      .vel { margin: 0; box-shadow: none; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <section class="bediening">
+    <p><a href="./">← Kidster</a> · <a href="regels.html">Spelregels</a></p>
+    <h1>🖨️ Kidster-kaarten printen</h1>
+    <p>Print op A4, <b>dubbelzijdig, omslaan langs de lange kant</b>, op 100% (niet “passend maken”). Gebruik het liefst dik papier (200 gram of meer). Knip daarna langs de stippellijntjes.</p>
+    <p>
+      <label>Kaartmaat <input id="maat" type="number" min="4" max="9" step="0.1" value="6.5"> cm</label>
+      <label><input id="welke-voor" type="checkbox" checked> voorkanten</label>
+      <label><input id="welke-achter" type="checkbox" checked> achterkanten</label>
+      <button onclick="window.print()">Printen</button>
+    </p>
+    <p>Meet een gewone Hitster-kaart op en vul die maat in, zodat de kaarten in de onthullingshoesjes passen. Geen dubbelzijdige printer? Vink eerst alleen de voorkanten aan en print, leg de stapel terug in de printer en print daarna alleen de achterkanten.</p>
+  </section>
+  <div id="vellen"></div>
+
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="kaarten.js"></script>
+  <script>
+    const BASIS = 'https://open.spotify.com/track/';
+    const LEEFTIJD = { 3: '🐣', 5: '⭐', 8: '🚀' };
+    const MARGE_CM = 0.6; // printers hebben een rand nodig
+
+    function qrSvg(tekst) {
+      const qr = qrcode(0, 'M');
+      qr.addData(tekst);
+      qr.make();
+      return qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    }
+
+    function el(tag, cls, tekst) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (tekst != null) e.textContent = tekst;
+      return e;
+    }
+
+    function voorkant(k) {
+      const d = el('div', 'kaart voor');
+      d.append(el('div', 'rand'));
+      const b = el('div', 'binnen');
+      b.innerHTML = qrSvg(BASIS + k.spotify);
+      b.append(el('div', 'merk', 'KIDSTER'));
+      d.append(b, el('div', 'lft', LEEFTIJD[k.leeftijd]), el('div', 'nr', k.nr));
+      return d;
+    }
+
+    function achterkant(k) {
+      const d = el('div', `kaart achter lft${k.leeftijd}`);
+      d.append(el('div', 'hoek links', LEEFTIJD[k.leeftijd]));
+      if (k.groep) d.append(el('div', 'hoek rechts', '👥'));
+      d.append(el('div', 'artiest', k.artiest), el('div', 'jaar', k.jaar), el('div', 'titel', k.titel));
+      if (k.bron) d.append(el('div', 'bron', k.bron));
+      d.append(el('div', 'nr', k.nr));
+      return d;
+    }
+
+    function vel(kaarten, kolommen, maker, spiegel) {
+      const v = el('div', 'vel');
+      const r = el('div', 'raster');
+      r.style.setProperty('--kolommen', kolommen);
+      for (let i = 0; i < kaarten.length; i += kolommen) {
+        const rij = kaarten.slice(i, i + kolommen);
+        while (rij.length < kolommen) rij.push(null);
+        if (spiegel) rij.reverse(); // achterkant: kolommen gespiegeld voor omslaan langs de lange kant
+        rij.forEach((k) => r.append(k ? maker(k) : el('div', 'kaart leeg')));
+      }
+      v.append(r);
+      return v;
+    }
+
+    function teken() {
+      const maat = Math.min(9, Math.max(4, parseFloat(document.getElementById('maat').value) || 6.5));
+      document.documentElement.style.setProperty('--maat', maat + 'cm');
+      const kolommen = Math.floor((21 - 2 * MARGE_CM) / maat);
+      const rijen = Math.floor((29.7 - 2 * MARGE_CM) / maat);
+      const perVel = kolommen * rijen;
+      const voor = document.getElementById('welke-voor').checked;
+      const achter = document.getElementById('welke-achter').checked;
+      const doel = document.getElementById('vellen');
+      doel.innerHTML = '';
+      for (let i = 0; i < KAARTEN.length; i += perVel) {
+        const groep = KAARTEN.slice(i, i + perVel);
+        if (voor) doel.append(vel(groep, kolommen, voorkant, false));
+        if (achter) doel.append(vel(groep, kolommen, achterkant, true));
+      }
+    }
+
+    ['maat', 'welke-voor', 'welke-achter'].forEach((id) => document.getElementById(id).addEventListener('input', teken));
+    teken();
+  </script>
+</body>
+</html>

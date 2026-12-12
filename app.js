@@ -16,9 +16,12 @@ function openSpotify(invoer) {
   return url;
 }
 
-document.getElementById('spotify-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const melding = document.getElementById('melding');
-  const ok = openSpotify(document.getElementById('spotify-url').value);
-  melding.textContent = ok ? '' : 'Dat is geen geldige Spotify-link.';
-});
+const form = document.getElementById('spotify-form');
+if (form) {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const melding = document.getElementById('melding');
+    const ok = openSpotify(document.getElementById('spotify-url').value);
+    melding.textContent = ok ? '' : 'Dat is geen geldige Spotify-link.';
+  });
+}

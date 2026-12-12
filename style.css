@@ -10,7 +10,17 @@ body {
 }
 main { width: min(28rem, 90vw); text-align: center; }
 h1 { font-size: 3rem; margin-bottom: 0.5rem; }
-form { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+.menu { display: grid; gap: 0.75rem; margin: 1.5rem 0; }
+.knop {
+  display: inline-block; padding: 0.8rem 1rem; border-radius: 999px;
+  background: #1db954; color: #000; font-weight: 700; text-decoration: none;
+}
+.knop:hover { background: #1ed760; }
+.knop-licht { background: #2a2a2a; color: #fff; }
+.knop-licht:hover { background: #3a3a3a; }
+details { margin-top: 2rem; color: #aaa; }
+summary { cursor: pointer; }
+form { display: grid; gap: 0.75rem; margin-top: 1rem; }
 label { position: absolute; left: -9999px; }
 input, button { font: inherit; padding: 0.8rem 1rem; border-radius: 999px; border: none; }
 input { background: #2a2a2a; color: #fff; }
