@@ -7,7 +7,7 @@
   const MAX_WACHT = 4500;   // ms: daarna toch openen (binnen de 5 seconden van de tik)
 
   function spotifyLink(id) {
-    const web = `https://open.spotify.com/track/${id}`;
+    const web = `https://open.spotify.com/track/${id}?autoplay=true`;
     if (/Android/i.test(navigator.userAgent)) {
       // Opent direct de Spotify-app; zonder app valt hij terug op de website.
       return `intent://track/${id}#Intent;scheme=spotify;package=com.spotify.music;S.browser_fallback_url=${encodeURIComponent(web)};end`;
@@ -63,7 +63,9 @@
         if (opties.terug) opties.terug();
       };
       document.addEventListener('visibilitychange', terug);
-      location.href = spotifyLink(kaart.spotify);
+      const link = spotifyLink(kaart.spotify);
+      if (link.startsWith('intent:')) location.href = link;           // Android: Spotify-app
+      else if (!window.open(link, '_blank')) location.href = link;  // anders nieuw tabblad, zodat het spel blijft staan
       // Ging Spotify niet open (pagina bleef zichtbaar)? Dan na even toch terug naar het spel.
       setTimeout(() => { if (document.visibilityState === 'visible' && scherm.classList.contains('aan')) {
         sub.textContent = 'Ging Spotify niet open? Tik hieronder op Annuleren en probeer opnieuw.';

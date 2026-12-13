@@ -38,7 +38,7 @@
 <body>
   <main class="kaart-groot">
     <div class="binnen">
-      <nav class="terug"><a href="./">🎤 Start</a><a href="regels.html">📖 Spelregels</a></nav>
+      <nav class="terug"><a href="./">🎤 Start</a><a href="regels.html">📖 Spelregels</a><a href="#" id="nieuw">🔀 Nieuw spel</a></nav>
 
       <!-- 1. Kiezen -->
       <section class="scherm" id="kies">
@@ -90,13 +90,14 @@
   </main>
 
   <script src="kaarten.js"></script>
-  <script src="speler.js?v=1"></script>
+  <script src="speler.js?v=2"></script>
   <script>
     const LEEFTIJD = { 3: '🐣', 5: '⭐', 8: '⭐⭐' };
     const OPSLAG = 'kidster-speel';
     const $ = (id) => document.getElementById(id);
     let stapel = [];   // kaartnummers die nog moeten
     let huidig = null;
+    let fase = null;   // welk scherm hoort bij het huidige liedje (om na Spotify verder te gaan)
 
     function gekozenLeeftijden() {
       return [...document.querySelectorAll('.filter')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => +b.dataset.lft);
@@ -106,7 +107,7 @@
       return KAARTEN.filter((k) => l.includes(k.leeftijd));
     }
     function bewaar() {
-      localStorage.setItem(OPSLAG, JSON.stringify({ filters: gekozenLeeftijden(), stapel, huidig: huidig && huidig.nr }));
+      localStorage.setItem(OPSLAG, JSON.stringify({ filters: gekozenLeeftijden(), stapel, huidig: huidig && huidig.nr, fase }));
     }
     function laad() {
       try { return JSON.parse(localStorage.getItem(OPSLAG)) || {}; } catch (_) { return {}; }
@@ -140,19 +141,23 @@
       if (!stapel.length) { huidig = null; bewaar(); toon('op'); return; }
       const nr = stapel.shift();
       huidig = KAARTEN.find((k) => k.nr === nr);
+      fase = 'klaarzetten';
       bewaar();
       teller();
       toon('klaarzetten');
     }
 
     function speelHuidig() {
-      kidsterSpeel(huidig, { terug: () => toon('geraden') });
+      // Eerst opslaan: als de telefoon de pagina herlaadt na Spotify, gaan we hier verder.
+      fase = 'geraden'; bewaar();
+      kidsterSpeel(huidig, { terug: () => toon('geraden'), annuleer: () => { fase = 'klaarzetten'; bewaar(); } });
     }
     $('speel').addEventListener('click', speelHuidig);
     $('nogeens').addEventListener('click', speelHuidig);
 
     function el(tag, cls, tekst) { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; }
-    $('onthul').addEventListener('click', () => {
+    $('onthul').addEventListener('click', () => { fase = 'antwoord'; bewaar(); toonAntwoord(); });
+    function toonAntwoord() {
       const k = huidig, kaart = $('kaart');
       kaart.innerHTML = '';
       kaart.append(el('div', 'hoek links', LEEFTIJD[k.leeftijd]));
@@ -161,7 +166,7 @@
       if (k.bron) kaart.append(el('div', 'bron', k.bron));
       kaart.append(el('div', 'jaar', k.jaar));
       toon('antwoord');
-    });
+    }
     $('volgende').addEventListener('click', volgende);
 
     $('start').addEventListener('click', () => {
@@ -170,12 +175,12 @@
       const geldig = new Set(kaartenVoorFilter().map((k) => k.nr));
       if (zelfdeFilter && Array.isArray(opgeslagen.stapel) && (opgeslagen.stapel.length || opgeslagen.huidig)) {
         stapel = opgeslagen.stapel.filter((n) => geldig.has(n));
-        if (opgeslagen.huidig && geldig.has(opgeslagen.huidig)) stapel.unshift(opgeslagen.huidig); // laatste liedje was nog niet af
       } else {
         stapel = schud([...geldig]);
       }
       volgende();
     });
+    $('nieuw').addEventListener('click', (e) => { e.preventDefault(); localStorage.removeItem(OPSLAG); stapel = []; huidig = null; fase = null; toon('kies'); });
     $('opnieuw').addEventListener('click', () => { stapel = schud(kaartenVoorFilter().map((k) => k.nr)); volgende(); });
 
     const vorige = laad();
@@ -183,7 +188,15 @@
       document.querySelectorAll('.filter').forEach((b) => b.setAttribute('aria-pressed', vorige.filters.includes(+b.dataset.lft) ? 'true' : 'false'));
     }
     toonAantal();
-    toon('kies');
+    // Terug van Spotify (pagina herladen)? Dan verder bij hetzelfde liedje.
+    const terugKaart = vorige.huidig && KAARTEN.find((k) => k.nr === vorige.huidig);
+    if (terugKaart && Array.isArray(vorige.stapel) && ['klaarzetten', 'geraden', 'antwoord'].includes(vorige.fase)) {
+      huidig = terugKaart; stapel = vorige.stapel; fase = vorige.fase;
+      teller();
+      if (fase === 'antwoord') toonAntwoord(); else toon(fase);
+    } else {
+      toon('kies');
+    }
   </script>
 </body>
 </html>
