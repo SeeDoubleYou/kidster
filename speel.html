@@ -39,6 +39,8 @@
     .modes { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1.2rem 0 .4rem; }
     .mode { font: inherit; font-weight: 700; border: 3px solid #e6dfd2; background: #fff; color: var(--ink); border-radius: 18px; padding: .6rem .5rem; cursor: pointer; }
     .mode[aria-pressed="true"] { background: var(--yellow); border-color: #d9ad00; }
+    .modes-game { margin: 1.4rem 0 0; font-size: .9rem; }
+    .modes-game[hidden] { display: none; }
     .mode-hint { color: #666; font-size: .95rem; line-height: 1.4; margin: .2rem 0 1rem; }
     .mode-label { font-weight: 800; margin: 1.2rem 0 0; }
 
@@ -133,6 +135,12 @@
         <p class="intro" data-i18n="play.doneIntro">Goed geluisterd. Nog een keer?</p>
         <button class="btn btn-green" id="reshuffle" data-i18n="play.reshuffle">🔀 Opnieuw schudden</button>
       </section>
+
+      <!-- Switch between whole song and clip during the game -->
+      <div class="modes modes-game" id="game-modes" hidden>
+        <button class="mode" data-mode="full" aria-pressed="true" data-i18n="play.modeFull">🎧 Hele liedje</button>
+        <button class="mode" data-mode="preview" aria-pressed="false" data-i18n="play.modePreview">⏱️ Stukje (30 sec)</button>
+      </div>
     </div>
   </main>
 
@@ -168,12 +176,17 @@
       phase = screen;
       if (screen !== 'choose') save();
       SCREENS.forEach((s) => { $(s).hidden = s !== screen; });
-      const clip = isPreview() && (screen === 'ready' || screen === 'played');
+      $('game-modes').hidden = !['ready', 'played', 'answer'].includes(screen);
       if (screen !== 'played') $('preview-progress').style.width = '0';
+      showClip();
+      window.scrollTo(0, 0);
+    }
+    // The clip player is visible on the ready and played screens in clip mode.
+    function showClip() {
+      const clip = isPreview() && (phase === 'ready' || phase === 'played');
       $('preview-box').hidden = !clip;
       if (!clip) { $('preview-tap').hidden = true; kidsterPreview.pause(); }
       if (clip && current) kidsterPreview.load(current.spotify);
-      window.scrollTo(0, 0);
     }
 
     // How songs play: 'full' (the whole song in Spotify) or 'preview' (a 30-second clip on this page).
@@ -185,6 +198,9 @@
       document.body.classList.toggle('preview-mode', isPreview());
       $('mode-hint').textContent = t(isPreview() ? 'play.modePreviewHint' : 'play.modeFullHint');
       showLink();
+      // Switched during the game: whole song stops the clip, clip mode stops Spotify.
+      if (!isPreview() && kidsterSpotify.isLinked() && phase === 'played') kidsterSpotify.pause();
+      showClip();
     }
     document.querySelectorAll('.mode').forEach((b) => b.addEventListener('click', () => {
       mode = b.dataset.mode;
