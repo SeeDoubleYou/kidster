@@ -81,7 +81,7 @@
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
-  <script src="i18n.js?v=4"></script>
+  <script src="i18n.js?v=5"></script>
 </head>
 <body>
   <section class="controls">
@@ -108,7 +108,7 @@
       <label><input id="show-fronts" type="checkbox" checked> <span data-i18n="print.fronts">voorkanten</span></label>
       <label><input id="show-backs" type="checkbox" checked> <span data-i18n="print.backs">achterkanten</span></label>
     </div>
-    <p class="note" id="pdf-all" data-i18n="print.pdfAll" hidden>De PDF bevat altijd alle 50 kaarten. Wil je er minder? Kies dan Printen en sla daar op als PDF.</p>
+    <p class="note" id="pdf-hint" data-i18n="print.pdfHint" hidden>Je hebt niet alle kaarten gekozen. Download PDF opent daarom het printvenster: kies daar bij de printer <b>Opslaan als PDF</b>.</p>
     <p class="note" data-i18n="print.tip">Speel je Grab the Mic met Hitster Flying Mic? Meet dan een gewone Hitster-kaart op en vul die maat in, zodat de kaarten in de hoesjes passen. Geen dubbelzijdige printer? Print eerst alleen de voorkanten, leg de stapel terug en print dan alleen de achterkanten.</p>
   </section>
   <p class="preview-label" data-i18n="print.preview">Zo zien de vellen eruit 👇</p>
@@ -181,7 +181,7 @@
       const backs = document.getElementById('show-backs').checked;
       const cards = kidsterFilters.cards();
       document.getElementById('count').textContent = cards.length ? kidsterI18n.t('print.count', { n: cards.length }) : kidsterI18n.t('print.none');
-      document.getElementById('pdf-all').hidden = cards.length === CARDS.length;
+      document.getElementById('pdf-hint').hidden = cards.length === CARDS.length;
       const target = document.getElementById('sheets');
       target.innerHTML = '';
       for (let i = 0; i < cards.length; i += perSheet) {
@@ -205,6 +205,13 @@
     ['size', 'show-fronts', 'show-backs'].forEach((id) => document.getElementById(id).addEventListener('input', redraw));
     kidsterFilters.init(redraw);
     window.addEventListener('resize', fitSheets);
+    // The ready-made PDFs hold all 50 cards. With a filter on, the browser makes the PDF
+    // of exactly the chosen cards (print dialog, "Save as PDF").
+    document.getElementById('pdf').addEventListener('click', (e) => {
+      if (kidsterFilters.cards().length === CARDS.length) return;
+      e.preventDefault();
+      window.print();
+    });
     window.addEventListener('kidster-language', () => { redraw(); pdfLink(); });
     redraw();
     pdfLink();

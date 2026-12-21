@@ -150,7 +150,7 @@
     'print.backs': 'backs',
     'print.tip': 'Playing Grab the Mic with Hitster Flying Mic? Measure a regular Hitster card and enter that size, so the cards fit the sleeves. No double-sided printer? Print only the fronts first, put the stack back in and then print only the backs.',
     'print.filters': 'Which cards do you want to print?',
-    'print.pdfAll': 'The PDF always has all 50 cards. Want fewer? Use Print and save as PDF there.',
+    'print.pdfHint': 'You haven’t picked all cards, so Download PDF opens the print dialog: choose <b>Save as PDF</b> as the printer there.',
     'print.preview': 'This is what the sheets look like 👇',
 
     // Rules page
