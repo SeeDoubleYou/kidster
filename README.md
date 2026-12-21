@@ -30,7 +30,7 @@ Er zijn drie manieren om de liedjes te spelen:
 
 <img src="docs/screenshots/kaarten-printen.png" width="560" alt="Printpagina">
 
-`kaarten.html` maakt de vellen: QR-code op de voorkant, plaatje, titel, artiest en jaartal op de achterkant. Print dubbelzijdig (omslaan langs de lange kant) op 100%. Je kunt kiezen welke kaarten je print (leeftijd en taal; dezelfde filters als bij spelen zonder kaartjes). De kaartmaat is in te stellen, zodat de kaartjes ook in de hoesjes van Hitster passen. Er is ook een kant-en-klare [PDF](kidster-kaarten.pdf).
+`kaarten.html` maakt de vellen: QR-code op de voorkant, plaatje, titel, artiest en jaartal op de achterkant. Print dubbelzijdig (omslaan langs de lange kant) op 100%. Je kunt kiezen welke kaarten je print (leeftijd en taal; dezelfde filters als bij spelen zonder kaartjes). De kaartmaat is in te stellen, zodat de kaartjes ook in de hoesjes van Hitster passen.
 
 ## Bestanden
 
@@ -42,7 +42,7 @@ Alle code (namen en commentaar) is in het Engels. De paginanamen (`speel.html`, 
 - `regels.html`: spelregels, met het basisspel, de speelopties en de variant Grab the Mic.
 - `cards.js`: de 50 liedjes. Elke `spotify`-id is gecontroleerd op open.spotify.com.
 - `filters.js`: filters op leeftijd en taal, gedeeld door `speel.html` en `kaarten.html` (keuze bewaard in localStorage `kidster-filters`).
-- `kaarten.html`: printpagina. `kidster-kaarten.pdf` en `kidster-cards-en.pdf` zijn daar afdrukken van (Nederlands en Engels).
+- `kaarten.html`: printpagina.
 - `speel.html`: spelen zonder kaartjes.
 - `scan.html`: kaartje scannen. Gebruikt de ingebouwde `BarcodeDetector` als de browser die heeft, anders `vendor/jsQR.js`.
 - `player.js`: het omdraai-scherm, het openen van Spotify en de kleurendobbelsteen.

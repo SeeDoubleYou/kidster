@@ -18,8 +18,8 @@
     .settings { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
     .settings label { background: #fbf7ef; border-radius: 999px; padding: .4rem .9rem; white-space: nowrap; }
     .settings input[type=number] { width: 4rem; font: inherit; border: 2px solid #e6dfd2; border-radius: 999px; padding: .1rem .5rem; }
-    .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 1rem 0; }
-    @media (max-width: 30rem) { .buttons { grid-template-columns: 1fr; } }
+    .buttons { margin: 1rem 0; }
+    .buttons .btn { width: 100%; }
     .btn { display: block; text-align: center; font: inherit; font-weight: 800; font-size: 1.05rem; padding: .8rem 1rem; border: 0; border-radius: 999px;
       color: #fff; text-decoration: none; cursor: pointer; background: #2d7ff9; box-shadow: 0 4px 0 #1b5fc4; }
     .btn-pink { background: #ff4fa0; box-shadow: 0 4px 0 #c9337a; }
@@ -81,7 +81,7 @@
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
-  <script src="i18n.js?v=6"></script>
+  <script src="i18n.js?v=7"></script>
 </head>
 <body>
   <section class="controls">
@@ -90,7 +90,6 @@
     <p data-i18n="print.instructions">Print op A4, <b>dubbelzijdig, omslaan langs de lange kant</b>, op 100% (niet “passend maken”). Gebruik dik papier (200 gram of meer) en knip langs de stippellijntjes.</p>
     <div class="buttons">
       <button class="btn" onclick="window.print()" data-i18n="print.print">🖨️ Printen</button>
-      <a class="btn btn-pink" id="pdf" href="kidster-kaarten.pdf" download data-i18n="print.pdf">⬇️ Download PDF</a>
     </div>
     <p class="filters-title" data-i18n="print.filters">Welke kaarten wil je printen?</p>
     <div class="filters">
@@ -196,23 +195,12 @@
       document.querySelectorAll('.sheet').forEach((s) => { s.style.zoom = scale; });
     }
 
-    // PDF in the selected language.
-    function pdfLink() { document.getElementById('pdf').href = kidsterI18n.language === 'en' ? 'kidster-cards-en.pdf' : 'kidster-kaarten.pdf'; }
-
     function redraw() { draw(); fitSheets(); }
     ['size', 'show-fronts', 'show-backs'].forEach((id) => document.getElementById(id).addEventListener('input', redraw));
     kidsterFilters.init(redraw);
     window.addEventListener('resize', fitSheets);
-    // The ready-made PDFs hold all 50 cards. With a filter on, the browser makes the PDF
-    // of exactly the chosen cards (print dialog, "Save as PDF").
-    document.getElementById('pdf').addEventListener('click', (e) => {
-      if (kidsterFilters.cards().length === CARDS.length) return;
-      e.preventDefault();
-      window.print();
-    });
-    window.addEventListener('kidster-language', () => { redraw(); pdfLink(); });
+    window.addEventListener('kidster-language', redraw);
     redraw();
-    pdfLink();
   </script>
 </body>
 </html>

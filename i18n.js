@@ -144,7 +144,6 @@
     'print.title': '🖨️ Print cards',
     'print.instructions': 'Print on A4, <b>double-sided, flip on the long edge</b>, at 100% (not “fit to page”). Use thick paper (200 gsm or more) and cut along the dotted lines.',
     'print.print': '🖨️ Print',
-    'print.pdf': '⬇️ Download PDF',
     'print.size': 'Card size',
     'print.fronts': 'fronts',
     'print.backs': 'backs',
