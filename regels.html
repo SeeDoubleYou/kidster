@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kidster – spelregels</title>
+  <title data-i18n="regels.titelTab">Kidster – spelregels</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, sans-serif; color: #222; line-height: 1.5; padding: 1.5rem .75rem 3rem;
@@ -31,10 +31,12 @@
     @media (max-width: 40rem) { body { padding: .75rem .5rem 2rem; } main { padding: 1.2rem 1rem 1.5rem; border-width: 8px; } h1 { font-size: 1.7rem; } }
     @media print { nav { display: none; } body { background: #fff; padding: 0; } main { box-shadow: none; } }
   </style>
+  <script src="taal.js?v=1"></script>
 </head>
 <body>
 <main>
-  <nav><a href="./">🎤 Start</a><a href="speel.html">🎲 Spelen</a><a href="scan.html">📷 Scannen</a><a href="kaarten.html">🖨️ Kaarten printen</a></nav>
+  <nav><a href="./" data-i18n="nav.start">🎤 Start</a><a href="speel.html" data-i18n="nav.spelen">🎲 Spelen</a><a href="scan.html" data-i18n="nav.scannen">📷 Scannen</a><a href="kaarten.html" data-i18n="nav.printen">🖨️ Kaarten printen</a></nav>
+<div data-i18n="regels.inhoud">
   <h1>📖 Spelregels</h1>
   <p class="sub"><b>Kidster</b>: een muziekquiz met 50 kinderliedjes, voor kinderen van 3 tot 10 jaar samen met de grote mensen. Je hebt alleen een telefoon met Spotify nodig. Heb je Hitster Flying Mic? Dan kun je ook de variant <b>Grab the Mic</b> spelen, met de vliegende microfoon.</p>
 
@@ -122,6 +124,7 @@
   </ul>
 
   <p class="tip">Tip voor de DJ: houd de telefoon zo dat de kinderen het scherm niet zien, want Spotify laat de titel zien. Print eerst één vel en scan een kaartje als test.</p>
+</div>
 </main>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kidster – kaarten printen</title>
+  <title data-i18n="kaarten.titelTab">Kidster – kaarten printen</title>
   <style>
     :root { --maat: 6.5cm; }
     * { box-sizing: border-box; }
@@ -77,24 +77,25 @@
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
+  <script src="taal.js?v=1"></script>
 </head>
 <body>
   <section class="bediening">
-    <nav class="terug"><a href="./">🎤 Start</a><a href="regels.html">📖 Spelregels</a></nav>
-    <h1>🖨️ Kaarten printen</h1>
-    <p>Print op A4, <b>dubbelzijdig, omslaan langs de lange kant</b>, op 100% (niet “passend maken”). Gebruik dik papier (200 gram of meer) en knip langs de stippellijntjes.</p>
+    <nav class="terug"><a href="./" data-i18n="nav.start">🎤 Start</a><a href="regels.html" data-i18n="nav.regels">📖 Spelregels</a></nav>
+    <h1 data-i18n="kaarten.titel">🖨️ Kaarten printen</h1>
+    <p data-i18n="kaarten.uitleg">Print op A4, <b>dubbelzijdig, omslaan langs de lange kant</b>, op 100% (niet “passend maken”). Gebruik dik papier (200 gram of meer) en knip langs de stippellijntjes.</p>
     <div class="knoppen">
-      <button class="knop" onclick="window.print()">🖨️ Printen</button>
-      <a class="knop knop-roze" href="kidster-kaarten.pdf" download>⬇️ Download PDF</a>
+      <button class="knop" onclick="window.print()" data-i18n="kaarten.print">🖨️ Printen</button>
+      <a class="knop knop-roze" href="kidster-kaarten.pdf" download data-i18n="kaarten.pdf">⬇️ Download PDF</a>
     </div>
     <div class="instellingen">
-      <label>Kaartmaat <input id="maat" type="number" min="4" max="9" step="0.1" value="6.5"> cm</label>
-      <label><input id="welke-voor" type="checkbox" checked> voorkanten</label>
-      <label><input id="welke-achter" type="checkbox" checked> achterkanten</label>
+      <label><span data-i18n="kaarten.maat">Kaartmaat</span> <input id="maat" type="number" min="4" max="9" step="0.1" value="6.5"> cm</label>
+      <label><input id="welke-voor" type="checkbox" checked> <span data-i18n="kaarten.voor">voorkanten</span></label>
+      <label><input id="welke-achter" type="checkbox" checked> <span data-i18n="kaarten.achter">achterkanten</span></label>
     </div>
-    <p class="uitleg">Speel je Grab the Mic met Hitster Flying Mic? Meet dan een gewone Hitster-kaart op en vul die maat in, zodat de kaarten in de hoesjes passen. Geen dubbelzijdige printer? Print eerst alleen de voorkanten, leg de stapel terug en print dan alleen de achterkanten.</p>
+    <p class="uitleg" data-i18n="kaarten.tip">Speel je Grab the Mic met Hitster Flying Mic? Meet dan een gewone Hitster-kaart op en vul die maat in, zodat de kaarten in de hoesjes passen. Geen dubbelzijdige printer? Print eerst alleen de voorkanten, leg de stapel terug en print dan alleen de achterkanten.</p>
   </section>
-  <p class="voorbeeld">Zo zien de vellen eruit 👇</p>
+  <p class="voorbeeld" data-i18n="kaarten.voorbeeld">Zo zien de vellen eruit 👇</p>
   <div id="vellen"></div>
 
   <script src="vendor/qrcode.min.js"></script>
@@ -123,7 +124,7 @@
       d.append(el('div', 'rand'));
       const b = el('div', 'binnen');
       b.innerHTML = qrSvg(BASIS + k.spotify);
-      b.append(el('div', 'merk', 'KIDSTER'), el('div', 'merk2', 'MUZIEKQUIZ'));
+      b.append(el('div', 'merk', 'KIDSTER'), el('div', 'merk2', kidsterTaal.t('kaart.merk2')));
       d.append(b, el('div', 'lft', LEEFTIJD[k.leeftijd]), el('div', 'nr', k.nr));
       return d;
     }
@@ -133,7 +134,7 @@
       d.append(el('div', 'hoek links', LEEFTIJD[k.leeftijd]));
       if (k.groep) d.append(el('div', 'hoek rechts', '👥'));
       d.append(el('div', 'plaatje', k.plaatje), el('div', 'titel', k.titel), el('div', 'artiest', k.artiest));
-      if (k.bron) d.append(el('div', 'bron', k.bron));
+      if (k.bron) d.append(el('div', 'bron', kidsterTaal.bron(k.bron)));
       d.append(el('div', 'jaar', k.jaar));
       d.append(el('div', 'nr', k.nr));
       return d;
@@ -179,8 +180,12 @@
 
     ['maat', 'welke-voor', 'welke-achter'].forEach((id) => document.getElementById(id).addEventListener('input', () => { teken(); pasVellenAan(); }));
     window.addEventListener('resize', pasVellenAan);
+    // PDF in de gekozen taal.
+    function pdfLink() { document.querySelector('a[download]').href = kidsterTaal.taal === 'en' ? 'kidster-cards-en.pdf' : 'kidster-kaarten.pdf'; }
+    window.addEventListener('kidster-taal', () => { teken(); pasVellenAan(); pdfLink(); });
     teken();
     pasVellenAan();
+    pdfLink();
   </script>
 </body>
 </html>

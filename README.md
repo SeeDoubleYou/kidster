@@ -4,6 +4,8 @@ Een muziekquiz met 50 Nederlandstalige kinderliedjes, voor kinderen van 3 tot 10
 
 Live: https://seedoubleyou.dev/kidster/
 
+*English:* the site is available in Dutch and English. It opens in the browser's language (English if that is neither), and the NL/EN switch in the top right corner remembers your choice. Most songs are Dutch children's songs.
+
 <p>
   <img src="docs/screenshots/start.png" width="220" alt="Startpagina">
   <img src="docs/screenshots/speel-kleur.png" width="220" alt="Liedje geraden, kleur gekozen">
@@ -33,9 +35,10 @@ Er zijn drie manieren om de liedjes te spelen:
 ## Bestanden
 
 - `index.html`, `app.js`, `style.css`: startpagina en gedeelde stijl.
+- `taal.js`: Nederlands en Engels. Opent in de taal van de browser (anders Engels); de NL/EN-knop rechtsboven bewaart de keuze in `localStorage` (`kidster-taal`). HTML-teksten hebben `data-i18n`: de Nederlandse tekst staat in de pagina, de Engelse in `taal.js`. Teksten uit JavaScript gaan via `kidsterTaal.t()`.
 - `regels.html`: spelregels, met het basisspel, de speelopties en de variant Grab the Mic.
 - `kaarten.js`: de 50 liedjes. Elke `spotify`-id is gecontroleerd op open.spotify.com.
-- `kaarten.html`: printpagina. `kidster-kaarten.pdf` is daar een afdruk van.
+- `kaarten.html`: printpagina. `kidster-kaarten.pdf` en `kidster-cards-en.pdf` zijn daar afdrukken van (Nederlands en Engels).
 - `speel.html`: spelen zonder kaartjes.
 - `scan.html`: kaartje scannen. Gebruikt de ingebouwde `BarcodeDetector` als de browser die heeft, anders `vendor/jsQR.js`.
 - `speler.js`: het omdraai-scherm, het openen van Spotify en de kleurendobbelsteen.

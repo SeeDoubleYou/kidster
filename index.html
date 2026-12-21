@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kidster</title>
   <link rel="stylesheet" href="style.css?v=8">
+  <script src="taal.js?v=1"></script>
 </head>
 <body>
   <div class="zweef" aria-hidden="true">
@@ -15,38 +16,38 @@
   <main class="kaart-groot">
     <div class="binnen">
       <div class="mic" aria-hidden="true">🎤</div>
-      <h1>KIDSTER<span>MUZIEKQUIZ</span></h1>
-      <p class="intro">50 kinderliedjes voor kinderen van 3 tot 10 jaar. Raad het liedje en doe de opdracht van de kleur!</p>
-      <p class="intro klein-intro">Speel met geprinte kaartjes of zonder, gewoon met je telefoon. Heb je Hitster Flying Mic? Speel dan <b>Grab the Mic</b> en vang de vliegende microfoon.</p>
+      <h1>KIDSTER<span data-i18n="start.sub">MUZIEKQUIZ</span></h1>
+      <p class="intro" data-i18n="start.intro">50 kinderliedjes voor kinderen van 3 tot 10 jaar. Raad het liedje en doe de opdracht van de kleur!</p>
+      <p class="intro klein-intro" data-i18n="start.intro2">Speel met geprinte kaartjes of zonder, gewoon met je telefoon. Heb je Hitster Flying Mic? Speel dan <b>Grab the Mic</b> en vang de vliegende microfoon.</p>
 
       <ul class="tegels">
-        <li class="roze"><b>🩷 Roze</b>Hoe heet het liedje?</li>
-        <li class="blauw"><b>💙 Blauw</b>Wie zingt het?</li>
-        <li class="groen"><b>💚 Groen</b>Eén zanger of meer?</li>
-        <li class="geel"><b>💛 Geel</b>Zing, neurie of dans!</li>
+        <li class="roze" data-i18n="start.roze"><b>🩷 Roze</b>Hoe heet het liedje?</li>
+        <li class="blauw" data-i18n="start.blauw"><b>💙 Blauw</b>Wie zingt het?</li>
+        <li class="groen" data-i18n="start.groen"><b>💚 Groen</b>Eén zanger of meer?</li>
+        <li class="geel" data-i18n="start.geel"><b>💛 Geel</b>Zing, neurie of dans!</li>
       </ul>
 
-      <p class="leeftijden"><span>🐣 vanaf 3</span><span>⭐ vanaf 5</span><span>⭐⭐ vanaf 8</span></p>
+      <p class="leeftijden"><span data-i18n="lft.3">🐣 vanaf 3</span><span data-i18n="lft.5">⭐ vanaf 5</span><span data-i18n="lft.8">⭐⭐ vanaf 8</span></p>
 
       <nav class="menu">
-        <a class="knop knop-groen" href="speel.html">🎲 Spelen zonder kaartjes</a>
-        <a class="knop knop-geel-link" href="scan.html">📷 Kaartje scannen</a>
-        <a class="knop" href="kaarten.html">🖨️ Kaarten printen</a>
-        <a class="knop knop-licht" href="regels.html">📖 Spelregels</a>
+        <a class="knop knop-groen" href="speel.html" data-i18n="start.spelen">🎲 Spelen zonder kaartjes</a>
+        <a class="knop knop-geel-link" href="scan.html" data-i18n="start.scannen">📷 Kaartje scannen</a>
+        <a class="knop" href="kaarten.html" data-i18n="start.printen">🖨️ Kaarten printen</a>
+        <a class="knop knop-licht" href="regels.html" data-i18n="start.regels">📖 Spelregels</a>
       </nav>
 
       <details>
-        <summary>Een Spotify-link testen</summary>
+        <summary data-i18n="start.test">Een Spotify-link testen</summary>
         <form id="spotify-form">
-          <label for="spotify-url">Spotify-link</label>
+          <label for="spotify-url" data-i18n="start.testLabel">Spotify-link</label>
           <input id="spotify-url" type="text" inputmode="url" autocomplete="off"
                  placeholder="https://open.spotify.com/track/..." required>
-          <button type="submit">Open in Spotify</button>
+          <button type="submit" data-i18n="start.testKnop">Open in Spotify</button>
           <p id="melding" role="status"></p>
         </form>
       </details>
     </div>
   </main>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

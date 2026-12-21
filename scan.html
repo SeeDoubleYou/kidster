@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kidster – kaartje scannen</title>
+  <title data-i18n="scan.titelTab">Kidster – kaartje scannen</title>
   <link rel="stylesheet" href="style.css?v=8">
   <style>
     .terug { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-bottom: .5rem; }
@@ -23,50 +23,51 @@
     .link-knop { font: inherit; background: none; border: 0; color: #666; text-decoration: underline; cursor: pointer; margin-top: 1rem; }
     .koppel { margin-top: 1.4rem; color: #555; font-size: .95rem; line-height: 1.4; }
   </style>
+  <script src="taal.js?v=1"></script>
 </head>
 <body>
   <main class="kaart-groot">
     <div class="binnen">
-      <nav class="terug"><a href="./">🎤 Start</a><a href="regels.html">📖 Spelregels</a></nav>
+      <nav class="terug"><a href="./" data-i18n="nav.start">🎤 Start</a><a href="regels.html" data-i18n="nav.regels">📖 Spelregels</a></nav>
 
       <!-- 1. Klaar om te scannen -->
       <section class="scherm" id="begin">
-        <h1 class="klein">📷 Kaartje scannen</h1>
-        <p class="intro">Pak een kaartje, houd de QR-code voor de camera en luister. Niet naar de achterkant kijken!</p>
+        <h1 class="klein" data-i18n="scan.titel">📷 Kaartje scannen</h1>
+        <p class="intro" data-i18n="scan.intro">Pak een kaartje, houd de QR-code voor de camera en luister. Niet naar de achterkant kijken!</p>
         <p class="fout" id="fout"></p>
-        <button class="knop knop-groen" id="scan">📷 Scan kaartje</button>
+        <button class="knop knop-groen" id="scan" data-i18n="scan.scan">📷 Scan kaartje</button>
         <p class="koppel" id="koppel"></p>
       </section>
 
       <!-- 2. Camera -->
       <section class="scherm" id="camera" hidden>
         <div class="camera"><video id="video" playsinline muted></video><div class="vizier"></div></div>
-        <p class="uitleg">Houd de QR-code in het vierkant.</p>
-        <button class="link-knop" id="stop">Annuleren</button>
+        <p class="uitleg" data-i18n="scan.vierkant">Houd de QR-code in het vierkant.</p>
+        <button class="link-knop" id="stop" data-i18n="scan.stop">Annuleren</button>
       </section>
 
       <!-- 3. Gevonden (zonder Spotify-koppeling) -->
       <section class="scherm" id="gevonden" hidden>
         <div class="grote-kaart"><div>🎵</div></div>
-        <p class="uitleg">Gevonden! Druk op de knop en draai je telefoon om. Dan gaat Spotify open, zonder dat iemand de titel ziet.</p>
-        <button class="knop knop-groen" id="speel">🎵 Speel liedje</button>
+        <p class="uitleg" data-i18n="scan.gevonden">Gevonden! Druk op de knop en draai je telefoon om. Dan gaat Spotify open, zonder dat iemand de titel ziet.</p>
+        <button class="knop knop-groen" id="speel" data-i18n="scan.speel">🎵 Speel liedje</button>
       </section>
 
       <!-- 4. Speelt -->
       <section class="scherm" id="speelt" hidden>
         <div class="grote-kaart"><div>🤔</div></div>
-        <p class="uitleg">Weet iedereen het? Doe de opdracht van de kleur en draai dan het kaartje om.</p>
-        <button class="kleur-knop" id="kleur-knop" type="button">🎲 Kies een kleur</button>
+        <p class="uitleg" data-i18n="scan.speelt">Weet iedereen het? Doe de opdracht van de kleur en draai dan het kaartje om.</p>
+        <button class="kleur-knop" id="kleur-knop" type="button" data-i18n="speel.kiesKleur">🎲 Kies een kleur</button>
         <div class="kleur-uitkomst" id="kleur" hidden></div>
-        <button class="knop knop-geel" id="nogeens">🔁 Nog eens</button>
+        <button class="knop knop-geel" id="nogeens" data-i18n="speel.nogeens">🔁 Nog eens</button>
         <div style="height:.6rem"></div>
-        <button class="knop knop-groen" id="volgende">📷 Volgend kaartje</button>
+        <button class="knop knop-groen" id="volgende" data-i18n="scan.volgende">📷 Volgend kaartje</button>
       </section>
     </div>
   </main>
 
   <script src="spotify.js?v=3"></script>
-  <script src="speler.js?v=5"></script>
+  <script src="speler.js?v=6"></script>
   <script src="vendor/jsQR.js"></script>
   <script>
     const $ = (id) => document.getElementById(id);
@@ -96,7 +97,7 @@
       try {
         stroom = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
       } catch (_) {
-        $('fout').textContent = 'De camera mag niet open. Geef deze site toestemming voor de camera en probeer opnieuw.';
+        $('fout').textContent = kidsterTaal.t('scan.geenCamera');
         toon('begin');
         return;
       }
@@ -158,15 +159,15 @@
     $('speel').addEventListener('click', speel);
     $('nogeens').addEventListener('click', speel);
 
-    if (SP && SP.beschikbaar()) {
-      $('koppel').innerHTML = SP.gekoppeld()
-        ? '✅ Spotify is gekoppeld: het liedje speelt meteen na het scannen.'
-        : 'Heb je Spotify Premium? <a href="speel.html">Koppel Spotify</a> op de speelpagina, dan speelt het liedje meteen na het scannen.';
+    const geenCamera = !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia;
+    function teksten() {
+      if (SP && SP.beschikbaar()) $('koppel').innerHTML = kidsterTaal.t(SP.gekoppeld() ? 'scan.gekoppeld' : 'scan.koppelUitleg');
+      if (geenCamera) $('fout').textContent = kidsterTaal.t('scan.kanNiet');
+      else if ($('fout').textContent) $('fout').textContent = kidsterTaal.t('scan.geenCamera');
     }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      $('fout').textContent = 'Deze browser kan de camera niet gebruiken.';
-      $('scan').disabled = true;
-    }
+    if (geenCamera) $('scan').disabled = true;
+    teksten();
+    window.addEventListener('kidster-taal', teksten);
     // Terug uit Spotify zonder koppeling: laat het "speelt"-scherm staan.
     toon('begin');
   </script>

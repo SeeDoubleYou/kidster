@@ -3,6 +3,7 @@
 // 3 seconden voorbij (als de telefoon niet kan voelen dat hij is omgedraaid), dan gaat Spotify open.
 // Dit moet binnen ongeveer 5 seconden na de tik gebeuren, anders staat de telefoon het openen niet toe.
 (function () {
+  const T = (s) => window.kidsterTaal.t(s);
   const AFTEL = 3;          // seconden aftellen als omdraaien niet te meten is
   const MAX_WACHT = 4500;   // ms: daarna toch openen (binnen de 5 seconden van de tik)
 
@@ -21,20 +22,25 @@
 
   function maakScherm() {
     let s = document.getElementById('draai-scherm');
-    if (s) return s;
+    if (s) { zetKnopTeksten(s); return s; }
     s = document.createElement('div');
     s.id = 'draai-scherm';
     s.innerHTML = `
       <div class="draai-binnen">
         <div class="draai-telefoon" aria-hidden="true">📱</div>
-        <p class="draai-tekst">Draai je telefoon om!</p>
-        <p class="draai-sub">Leg hem met het scherm naar beneden.</p>
+        <p class="draai-tekst"></p>
+        <p class="draai-sub"></p>
         <div class="draai-tel" aria-live="polite"></div>
-        <button class="draai-open knop knop-groen" type="button" hidden>🎵 Open Spotify</button>
-        <button class="draai-stop" type="button">Annuleren</button>
+        <button class="draai-open knop knop-groen" type="button" hidden></button>
+        <button class="draai-stop" type="button"></button>
       </div>`;
     document.body.append(s);
+    zetKnopTeksten(s);
     return s;
+  }
+  function zetKnopTeksten(s) {
+    s.querySelector('.draai-open').textContent = T('draai.open');
+    s.querySelector('.draai-stop').textContent = T('draai.stop');
   }
 
   // Vraag (op iPhone) toestemming voor de bewegingssensor. Moet in een tik gebeuren.
@@ -62,10 +68,8 @@
       SP.speel(kaart.spotify).then((ok) => {
         if (ok) return;
         const scherm = maakScherm();
-        scherm.querySelector('.draai-tekst').textContent = 'Spotify speelt niet';
-        scherm.querySelector('.draai-sub').textContent = MOBIEL
-          ? 'Open de Spotify-app één keer en probeer opnieuw, of tik hieronder (dan zie je wel de titel).'
-          : 'Open Spotify op deze computer en probeer opnieuw, of open het liedje in een nieuw tabblad.';
+        scherm.querySelector('.draai-tekst').textContent = T('draai.speeltNiet');
+        scherm.querySelector('.draai-sub').textContent = T(MOBIEL ? 'draai.speeltNietMobiel' : 'draai.speeltNietComputer');
         scherm.querySelector('.draai-tel').textContent = '';
         const knop = scherm.querySelector('.draai-open');
         knop.hidden = false;
@@ -92,7 +96,7 @@
     const tel = scherm.querySelector('.draai-tel');
     const sub = scherm.querySelector('.draai-sub');
     const openKnop = scherm.querySelector('.draai-open');
-    scherm.querySelector('.draai-tekst').textContent = 'Draai je telefoon om!';
+    scherm.querySelector('.draai-tekst').textContent = T('draai.tekst');
     openKnop.hidden = true;
     let klaar = false, timers = [], gemeten = false;
 
@@ -109,8 +113,8 @@
         SP.speel(kaart.spotify).then((ok) => {
           if (ok) { scherm.classList.remove('aan'); if (opties.terug) opties.terug(); return; }
           // Lukt niet (meestal staat de Spotify-app nog niet open): laat de link openen met een tik.
-          scherm.querySelector('.draai-tekst').textContent = 'Spotify speelt niet';
-          sub.textContent = 'Open eerst de Spotify-app één keer, of tik hieronder.';
+          scherm.querySelector('.draai-tekst').textContent = T('draai.speeltNiet');
+          sub.textContent = T('draai.speeltNietMobiel');
           tel.textContent = '';
           openKnop.hidden = false;
           openKnop.onclick = () => { openKnop.hidden = true; klaar = false; gaNaarSpotify(); };
@@ -133,7 +137,7 @@
       location.href = spotifyLink(kaart.spotify);
       // Ging Spotify niet open (pagina bleef zichtbaar)? Dan na even toch terug naar het spel.
       setTimeout(() => { if (document.visibilityState === 'visible' && scherm.classList.contains('aan')) {
-        sub.textContent = 'Ging Spotify niet open? Tik hieronder op Annuleren en probeer opnieuw.';
+        sub.textContent = T('draai.nietOpen');
       } }, 4000);
     }
     function opOrientatie(e) {
@@ -149,7 +153,7 @@
     }
 
     scherm.querySelector('.draai-stop').onclick = () => { klaar = true; opruimen(); scherm.classList.remove('aan'); if (opties.annuleer) opties.annuleer(); };
-    sub.textContent = 'Leg hem met het scherm naar beneden.';
+    sub.textContent = T('draai.sub');
     tel.textContent = '';
     scherm.classList.add('aan');
 
@@ -158,29 +162,30 @@
       if (mag) window.addEventListener('deviceorientation', opOrientatie);
       // Geeft de sensor na een halve seconde niets door? Dan gewoon aftellen.
       timers.push(setTimeout(() => {
-        if (!gemeten) { sub.textContent = 'Spotify gaat zo open…'; aftellen(AFTEL); }
+        if (!gemeten) { sub.textContent = T('draai.zo'); aftellen(AFTEL); }
         else aftellen(Math.floor((MAX_WACHT - 500) / 1000)); // gaat eerder open zodra hij omgedraaid is
       }, 500));
     });
   };
 
   // Dobbelsteen voor de kleur (als je zonder vliegende microfoon speelt).
-  const KLEUREN = [
-    ['roze', '🩷 Roze', 'Hoe heet het liedje?'],
-    ['blauw', '💙 Blauw', 'Wie zingt het?'],
-    ['groen', '💚 Groen', 'Eén zanger of meer?'],
-    ['geel', '💛 Geel', 'Zing, neurie of dans!'],
-  ];
+  // Worp 1-4 = een kleur, 5 en 6 = kies zelf.
+  const KLEUREN = ['roze', 'blauw', 'groen', 'geel', 'zelf', 'zelf'];
+  function toonKleur(uitkomst) {
+    const cls = uitkomst.dataset.kleur;
+    if (!cls) return;
+    uitkomst.className = 'kleur-uitkomst ' + cls;
+    uitkomst.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = T('kleur.' + cls);
+    uitkomst.append(b, document.createTextNode(T('kleur.' + cls + '.vraag')));
+  }
   window.kidsterKleurKnop = function (knop, uitkomst) {
     knop.addEventListener('click', () => {
-      const worp = 1 + Math.floor(Math.random() * 6);
-      const [cls, naam, opdracht] = worp <= 4 ? KLEUREN[worp - 1] : ['zelf', '🌈 Kies zelf', 'Kies zelf een kleur!'];
-      uitkomst.className = 'kleur-uitkomst ' + cls;
-      uitkomst.innerHTML = '';
-      const b = document.createElement('b'); b.textContent = naam;
-      uitkomst.append(b, document.createTextNode(opdracht));
+      uitkomst.dataset.kleur = KLEUREN[Math.floor(Math.random() * 6)];
+      toonKleur(uitkomst);
       uitkomst.hidden = false;
     });
+    window.addEventListener('kidster-taal', () => toonKleur(uitkomst));
   };
   window.kidsterKleurWis = function (uitkomst) { uitkomst.hidden = true; };
 })();

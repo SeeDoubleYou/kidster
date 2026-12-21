@@ -22,6 +22,6 @@ if (form) {
     e.preventDefault();
     const melding = document.getElementById('melding');
     const ok = openSpotify(document.getElementById('spotify-url').value);
-    melding.textContent = ok ? '' : 'Dat is geen geldige Spotify-link.';
+    melding.textContent = ok ? '' : kidsterTaal.t('app.foutLink');
   });
 }

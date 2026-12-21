@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kidster – spelen zonder kaartjes</title>
+  <title data-i18n="speel.titelTab">Kidster – spelen zonder kaartjes</title>
   <link rel="stylesheet" href="style.css?v=8">
   <style>
     .terug { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-bottom: .5rem; }
@@ -40,23 +40,24 @@
     .achterkant .links { left: 1rem; } .achterkant .rechts { right: 1rem; }
     .achterkant .jaar { font-weight: 800; color: #666; margin-top: .3rem; }
   </style>
+  <script src="taal.js?v=1"></script>
 </head>
 <body>
   <main class="kaart-groot">
     <div class="binnen">
-      <nav class="terug"><a href="./">🎤 Start</a><a href="regels.html">📖 Spelregels</a></nav>
+      <nav class="terug"><a href="./" data-i18n="nav.start">🎤 Start</a><a href="regels.html" data-i18n="nav.regels">📖 Spelregels</a></nav>
 
       <!-- 1. Kiezen -->
       <section class="scherm" id="kies">
-        <h1 class="klein">🎲 Spelen zonder kaartjes</h1>
-        <p class="intro">De telefoon kiest steeds een ander liedje. Kies welke liedjes meedoen:</p>
+        <h1 class="klein" data-i18n="speel.titel">🎲 Spelen zonder kaartjes</h1>
+        <p class="intro" data-i18n="speel.intro">De telefoon kiest steeds een ander liedje. Kies welke liedjes meedoen:</p>
         <div class="filters">
-          <button class="filter" data-lft="3" aria-pressed="true">🐣 vanaf 3</button>
-          <button class="filter" data-lft="5" aria-pressed="true">⭐ vanaf 5</button>
-          <button class="filter" data-lft="8" aria-pressed="true">⭐⭐ vanaf 8</button>
+          <button class="filter" data-lft="3" aria-pressed="true" data-i18n="lft.3">🐣 vanaf 3</button>
+          <button class="filter" data-lft="5" aria-pressed="true" data-i18n="lft.5">⭐ vanaf 5</button>
+          <button class="filter" data-lft="8" aria-pressed="true" data-i18n="lft.8">⭐⭐ vanaf 8</button>
         </div>
         <p class="aantal" id="aantal"></p>
-        <button class="knop knop-groen" id="start">▶ Start</button>
+        <button class="knop knop-groen" id="start" data-i18n="speel.start">▶ Start</button>
         <div class="koppel" id="koppel" hidden>
           <p id="koppel-tekst"></p>
           <button class="link-knop" id="koppel-knop"></button>
@@ -67,20 +68,20 @@
       <section class="scherm" id="klaarzetten" hidden>
         <p class="teller" id="teller"></p>
         <div class="grote-kaart"><div>🎵</div></div>
-        <p class="uitleg" id="uitleg-speel">Druk op de knop en draai je telefoon om. Dan gaat Spotify open, zonder dat iemand de titel ziet.</p>
-        <button class="knop knop-groen" id="speel">🎵 Speel liedje</button>
+        <p class="uitleg" id="uitleg-speel"></p>
+        <button class="knop knop-groen" id="speel" data-i18n="speel.speel">🎵 Speel liedje</button>
       </section>
 
       <!-- 3. Terug uit Spotify -->
       <section class="scherm" id="geraden" hidden>
         <p class="teller" id="teller2"></p>
         <div class="grote-kaart"><div>🤔</div></div>
-        <p class="uitleg">Weet iedereen het? Doe de opdracht van de kleur en onthul dan het antwoord.</p>
-        <button class="kleur-knop" id="kleur-knop" type="button">🎲 Kies een kleur</button>
+        <p class="uitleg" data-i18n="speel.geraden">Weet iedereen het? Doe de opdracht van de kleur en onthul dan het antwoord.</p>
+        <button class="kleur-knop" id="kleur-knop" type="button" data-i18n="speel.kiesKleur">🎲 Kies een kleur</button>
         <div class="kleur-uitkomst" id="kleur" hidden></div>
         <div class="rij">
-          <button class="knop knop-geel" id="nogeens">🔁 Nog eens</button>
-          <button class="knop knop-roze" id="onthul">👀 Onthul</button>
+          <button class="knop knop-geel" id="nogeens" data-i18n="speel.nogeens">🔁 Nog eens</button>
+          <button class="knop knop-roze" id="onthul" data-i18n="speel.onthul">👀 Onthul</button>
         </div>
       </section>
 
@@ -88,23 +89,23 @@
       <section class="scherm" id="antwoord" hidden>
         <p class="teller" id="teller3"></p>
         <div class="achterkant" id="kaart"></div>
-        <button class="knop knop-groen" id="volgende">⏭ Volgend liedje</button>
-        <button class="link-knop" id="andere">🎲 Andere liedjes kiezen</button>
+        <button class="knop knop-groen" id="volgende" data-i18n="speel.volgende">⏭ Volgend liedje</button>
+        <button class="link-knop" id="andere" data-i18n="speel.andere">🎲 Andere liedjes kiezen</button>
       </section>
 
       <!-- 5. Alles gehad -->
       <section class="scherm" id="op" hidden>
         <div class="mic">🎉</div>
-        <h1 class="klein">Alle liedjes gehad!</h1>
-        <p class="intro">Goed geluisterd. Nog een keer?</p>
-        <button class="knop knop-groen" id="opnieuw">🔀 Opnieuw schudden</button>
+        <h1 class="klein" data-i18n="speel.op">Alle liedjes gehad!</h1>
+        <p class="intro" data-i18n="speel.opIntro">Goed geluisterd. Nog een keer?</p>
+        <button class="knop knop-groen" id="opnieuw" data-i18n="speel.opnieuw">🔀 Opnieuw schudden</button>
       </section>
     </div>
   </main>
 
   <script src="kaarten.js"></script>
   <script src="spotify.js?v=3"></script>
-  <script src="speler.js?v=5"></script>
+  <script src="speler.js?v=6"></script>
   <script>
     const LEEFTIJD = { 3: '🐣', 5: '⭐', 8: '⭐⭐' };
     const OPSLAG = 'kidster-speel';
@@ -140,13 +141,13 @@
     }
     function teller() {
       const totaal = kaartenVoorFilter().length;
-      const t = `Liedje ${totaal - stapel.length} van ${totaal}`;
+      const t = kidsterTaal.t('speel.teller', { nu: totaal - stapel.length, totaal });
       ['teller', 'teller2', 'teller3'].forEach((id) => { $(id).textContent = t; });
     }
 
     function toonAantal() {
       const n = kaartenVoorFilter().length;
-      $('aantal').textContent = n ? `${n} liedjes doen mee` : 'Kies minstens één groep';
+      $('aantal').textContent = n ? kidsterTaal.t('speel.aantal', { n }) : kidsterTaal.t('speel.geenGroep');
       $('start').disabled = n === 0;
     }
     document.querySelectorAll('.filter').forEach((b) => b.addEventListener('click', () => {
@@ -182,7 +183,7 @@
       kaart.append(el('div', 'hoek links', LEEFTIJD[k.leeftijd]));
       if (k.groep) kaart.append(el('div', 'hoek rechts', '👥'));
       kaart.append(el('div', 'plaatje', k.plaatje), el('div', 'titel', k.titel), el('div', 'artiest', k.artiest));
-      if (k.bron) kaart.append(el('div', 'bron', k.bron));
+      if (k.bron) kaart.append(el('div', 'bron', kidsterTaal.bron(k.bron)));
       kaart.append(el('div', 'jaar', k.jaar));
       toon('antwoord');
     }
@@ -192,20 +193,26 @@
     function toonKoppeling() {
       if (!kidsterSpotify.beschikbaar()) return;
       const aan = kidsterSpotify.gekoppeld();
-      $('uitleg-speel').textContent = aan
-        ? 'Druk op de knop. Het liedje speelt via Spotify, de titel blijft geheim.'
-        : 'Druk op de knop en draai je telefoon om. Dan gaat Spotify open, zonder dat iemand de titel ziet.';
+      $('uitleg-speel').textContent = kidsterTaal.t(aan ? 'speel.uitlegGekoppeld' : 'speel.uitlegOmdraaien');
       $('koppel').hidden = false;
-      $('koppel-tekst').textContent = aan
-        ? '✅ Spotify is gekoppeld: liedjes spelen af terwijl deze pagina in beeld blijft.'
-        : 'Heb je Spotify Premium? Koppel het, dan blijft deze pagina in beeld terwijl het liedje speelt.';
-      $('koppel-knop').textContent = aan ? 'Ontkoppelen' : '🎧 Spotify koppelen';
+      $('koppel-tekst').textContent = kidsterTaal.t(aan ? 'speel.gekoppeld' : 'speel.koppelUitleg');
+      $('koppel-knop').textContent = kidsterTaal.t(aan ? 'speel.ontkoppel' : 'speel.koppel');
     }
     $('koppel-knop').addEventListener('click', () => {
       if (kidsterSpotify.gekoppeld()) { kidsterSpotify.ontkoppel(); toonKoppeling(); }
       else kidsterSpotify.koppel();
     });
+    function toonUitleg() {
+      $('uitleg-speel').textContent = kidsterTaal.t(kidsterSpotify.gekoppeld() ? 'speel.uitlegGekoppeld' : 'speel.uitlegOmdraaien');
+    }
+    toonUitleg();
     kidsterSpotify.verwerkTerugkomst().then(toonKoppeling);
+    // Andere taal gekozen: de teksten die hier gemaakt worden opnieuw tekenen.
+    window.addEventListener('kidster-taal', () => {
+      toonUitleg(); toonKoppeling(); toonAantal();
+      if (huidig) teller();
+      if (fase === 'antwoord' && huidig) onthul();
+    });
 
     // Start begint altijd opnieuw met alle gekozen liedjes, opnieuw geschud.
     // (Herladen van de pagina tijdens een spel gaat wel verder waar je was.)
