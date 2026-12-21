@@ -125,7 +125,7 @@
     'play.modeLabel': 'How should the song play?',
     'play.modeFull': '🎧 Whole song',
     'play.modePreview': '⏱️ Clip (30 sec)',
-    'play.previewTap': 'Can’t hear anything? Tap ▶ on the right.',
+    'play.previewTap': 'Can’t hear anything? Press 🔁 Again. Still nothing? Pick ⚙️ and 🎧 Whole song.',
     'play.play': '🎵 Play song',
     'play.guessed': 'Does everyone know it? Do the task for the colour, then reveal the answer.',
     'play.pickColor': '🎲 Pick a colour',

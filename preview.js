@@ -3,9 +3,9 @@
 // login the embed plays Spotify's own 30-second preview. If someone is logged in to Spotify in
 // this browser the embed may play the whole song, so we stop it ourselves after 30 seconds.
 //
-// The embedded player shows the cover and the title, so a cover lies over it. Only Spotify's
-// own play button on the right stays uncovered, as a fallback for browsers (Safari) that don't
-// let the page start the player by itself.
+// The embedded player shows the cover art and the title, so our own cover lies over all of it
+// and the page starts the player itself. Browsers that don't allow that (some Safari versions)
+// can play the whole song instead.
 (function () {
   const CLIP_MS = 30000;
   const API_URL = 'https://open.spotify.com/embed/iframe-api/v1';
@@ -25,6 +25,12 @@
         const target = box.querySelector('.preview-embed');
         IFrameAPI.createController(target, { width: '100%', height: 80, uri: 'spotify:track:' + loadedId }, (c) => {
           controller = c;
+          // The page starts the player itself, so the iframe needs permission to autoplay.
+          const frame = box.querySelector('iframe');
+          if (frame && !/autoplay/.test(frame.allow || '')) {
+            frame.allow = ((frame.allow ? frame.allow + '; ' : '') + 'autoplay').trim();
+            frame.src = frame.src; // the permission only applies after reloading the frame
+          }
           c.addListener('playback_started', () => { started = true; onState({ playing: true }); });
           c.addListener('playback_update', (e) => {
             const d = e.data || {};

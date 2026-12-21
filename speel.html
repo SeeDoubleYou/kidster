@@ -42,11 +42,11 @@
     .mode-hint { color: #666; font-size: .95rem; line-height: 1.4; margin: .2rem 0 1rem; }
     .mode-label { font-weight: 800; margin: 1.2rem 0 0; }
 
-    /* The clip player: Spotify's embed with a cover over everything but its play button. */
-    #preview-box { position: relative; height: 80px; border-radius: 14px; overflow: hidden; margin: 0 0 1rem; background: var(--border); }
+    /* The clip player: Spotify's embed lies completely under a cover, so nothing of it shows. */
+    #preview-box { position: relative; height: 80px; border-radius: 14px; overflow: hidden; margin: 0 0 1rem; background: var(--cream); }
     #preview-box[hidden] { display: none; }
-    #preview-box iframe { display: block; border: 0; }
-    .preview-cover { position: absolute; inset: 0 64px 0 0; background: var(--cream); border-radius: 14px 0 0 14px;
+    #preview-box iframe { display: block; border: 0; pointer-events: none; }
+    .preview-cover { position: absolute; inset: 0; z-index: 1; background: var(--cream); border-radius: 14px;
       display: flex; align-items: center; gap: .7rem; padding: 0 1rem; text-align: left; font-weight: 800; }
     .preview-cover .note { font-size: 2rem; }
     .preview-cover .bar { flex: 1; height: 10px; border-radius: 99px; background: #e6dfd2; overflow: hidden; }
@@ -54,7 +54,7 @@
     .preview-tap { color: #555; font-weight: 700; margin: -.4rem 0 1rem; }
     body.preview-mode .card-icon { display: none; }
   </style>
-  <script src="i18n.js?v=9"></script>
+  <script src="i18n.js?v=10"></script>
 </head>
 <body>
   <main class="big-card">
@@ -93,7 +93,7 @@
         <div class="preview-embed"></div>
         <div class="preview-cover" aria-hidden="true"><span class="note">🎵</span><div class="bar"><div id="preview-progress"></div></div></div>
       </div>
-      <p class="preview-tap" id="preview-tap" hidden data-i18n="play.previewTap">Hoor je niks? Tik rechts op ▶.</p>
+      <p class="preview-tap" id="preview-tap" hidden data-i18n="play.previewTap">Hoor je niks? Druk op 🔁 Nog eens. Lukt het dan nog niet, kies dan ⚙️ en 🎧 Hele liedje.</p>
 
       <!-- 2. Ready to play -->
       <section class="screen" id="ready" hidden>
@@ -140,7 +140,7 @@
   <script src="filters.js?v=1"></script>
   <script src="spotify.js?v=4"></script>
   <script src="player.js?v=1"></script>
-  <script src="preview.js?v=1"></script>
+  <script src="preview.js?v=2"></script>
   <script>
     const AGE_ICON = { 3: '🐣', 5: '⭐', 8: '⭐⭐' };
     const STORAGE_KEY = 'kidster-play';
