@@ -169,6 +169,7 @@
       if (screen !== 'choose') save();
       SCREENS.forEach((s) => { $(s).hidden = s !== screen; });
       const clip = isPreview() && (screen === 'ready' || screen === 'played');
+      if (screen !== 'played') $('preview-progress').style.width = '0';
       $('preview-box').hidden = !clip;
       if (!clip) { $('preview-tap').hidden = true; kidsterPreview.pause(); }
       if (clip && current) kidsterPreview.load(current.spotify);
@@ -191,7 +192,8 @@
       showMode();
     }));
     kidsterPreview.init($('preview-box'), ({ progress }) => {
-      if (progress != null) $('preview-progress').style.width = (progress * 100) + '%';
+      // Only while the song is playing: updates from the previous song must not show on the next one.
+      if (progress != null && phase === 'played') $('preview-progress').style.width = (progress * 100) + '%';
       $('preview-tap').hidden = true;
     });
     function showCounter() {
