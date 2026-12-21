@@ -276,7 +276,13 @@
     // De <title> van het tabblad.
     const titel = document.querySelector('title[data-i18n]');
     if (titel) document.title = titel.textContent;
-    document.querySelectorAll('.taal-keuze button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.taal === taal ? 'true' : 'false'));
+    document.querySelectorAll('.taal-knop').forEach((b) => {
+      const ander = taal === 'nl' ? 'en' : 'nl';
+      b.lang = ander;
+      b.textContent = ander === 'en' ? '🌐 EN' : '🌐 NL';
+      b.title = ander === 'en' ? 'English' : 'Nederlands';
+      b.setAttribute('aria-label', ander === 'en' ? 'Switch to English' : 'Schakel naar Nederlands');
+    });
   }
 
   function zet(nieuw) {
@@ -288,32 +294,23 @@
     window.dispatchEvent(new CustomEvent('kidster-taal', { detail: taal }));
   }
 
+  // De taalknop is een pilletje in de menubalk van de pagina (zelfde stijl als Start en Spelregels).
+  // Hij toont de taal waar je naartoe wisselt: "🌐 EN" of "🌐 NL".
   function maakKnop() {
     const stijl = document.createElement('style');
     stijl.textContent = `
-      .taal-keuze { position: absolute; top: .6rem; right: .6rem; z-index: 40; display: flex; background: #fff;
-        border: 2px solid #e6dfd2; border-radius: 999px; padding: 2px; box-shadow: 0 2px 8px #0001; font-family: system-ui, sans-serif; }
-      .taal-keuze button { font: inherit; font-size: .85rem; font-weight: 800; color: #666; background: none; border: 0;
-        border-radius: 999px; padding: .25rem .6rem; cursor: pointer; box-shadow: none; }
-      .taal-keuze button[aria-pressed="true"] { background: #2d7ff9; color: #fff; }
-      body { padding-top: 3.2rem !important; }
-      @media print { .taal-keuze { display: none; } body { padding-top: 0 !important; } }`;
+      nav button.taal-knop { font: inherit; font-size: .95rem; font-weight: 700; color: #222; background: #fbf7ef;
+        border: 0; border-radius: 999px; padding: .35rem .9rem; cursor: pointer; box-shadow: none; line-height: inherit; }
+      nav button.taal-knop:hover { background: #f1e9da; }
+      @media print { .taal-knop { display: none; } }`;
     document.head.append(stijl);
-    const groep = document.createElement('div');
-    groep.className = 'taal-keuze';
-    groep.setAttribute('role', 'group');
-    groep.setAttribute('aria-label', 'Taal / Language');
-    [['nl', 'NL', 'Nederlands'], ['en', 'EN', 'English']].forEach(([code, label, naam]) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.dataset.taal = code;
-      b.lang = code;
-      b.textContent = label;
-      b.title = naam;
-      b.addEventListener('click', () => zet(code));
-      groep.append(b);
-    });
-    document.body.prepend(groep);
+    const nav = document.querySelector('nav');
+    if (!nav) return;
+    const knop = document.createElement('button');
+    knop.type = 'button';
+    knop.className = 'taal-knop';
+    knop.addEventListener('click', () => zet(taal === 'nl' ? 'en' : 'nl'));
+    nav.append(knop);
   }
 
   window.kidsterTaal = {

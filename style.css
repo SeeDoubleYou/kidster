@@ -94,3 +94,7 @@ button { background: var(--groen); border-color: var(--groen); color: #fff; font
 .kleur-uitkomst.roze { background: #ffd1e6; } .kleur-uitkomst.blauw { background: #d4e8ff; }
 .kleur-uitkomst.groen { background: #d6f5d6; } .kleur-uitkomst.geel { background: #fff2b3; }
 .kleur-uitkomst.zelf { background: #f1e9da; }
+
+/* Menubalk met pilletjes bovenin de kaart (ook de taalknop) */
+.terug { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-bottom: .5rem; }
+.terug a { background: var(--creme); color: var(--inkt); text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
