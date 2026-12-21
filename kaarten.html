@@ -3,188 +3,188 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="kaarten.titelTab">Kidster – kaarten printen</title>
+  <title data-i18n="print.tabTitle">Kidster – kaarten printen</title>
   <style>
-    :root { --maat: 6.5cm; }
+    :root { --size: 6.5cm; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, sans-serif; color: #222;
       background: #fbf7ef radial-gradient(#e9e1d2 1.2px, transparent 1.2px) 0 0 / 22px 22px; }
-    .bediening { max-width: 40rem; margin: 1.5rem auto 0; padding: 1.5rem 1.25rem; border-radius: 30px; border: 12px solid transparent;
+    .controls { max-width: 40rem; margin: 1.5rem auto 0; padding: 1.5rem 1.25rem; border-radius: 30px; border: 12px solid transparent;
       background: linear-gradient(#fff, #fff) padding-box, conic-gradient(#ff4fa0 0 25%, #2d7ff9 0 50%, #2fb344 0 75%, #f5c400 0) border-box;
       box-shadow: 0 18px 40px #0002; }
-    @media (max-width: 40rem) { .bediening { margin: .75rem; } }
-    .bediening h1 { margin: .8rem 0 .5rem; font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 900; letter-spacing: .04em; line-height: 1.15; }
-    .bediening p { line-height: 1.5; }
-    .instellingen { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
-    .instellingen label { background: #fbf7ef; border-radius: 999px; padding: .4rem .9rem; white-space: nowrap; }
-    .instellingen input[type=number] { width: 4rem; font: inherit; border: 2px solid #e6dfd2; border-radius: 999px; padding: .1rem .5rem; }
-    .knoppen { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 1rem 0; }
-    @media (max-width: 30rem) { .knoppen { grid-template-columns: 1fr; } }
-    .knop { display: block; text-align: center; font: inherit; font-weight: 800; font-size: 1.05rem; padding: .8rem 1rem; border: 0; border-radius: 999px;
+    @media (max-width: 40rem) { .controls { margin: .75rem; } }
+    .controls h1 { margin: .8rem 0 .5rem; font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 900; letter-spacing: .04em; line-height: 1.15; }
+    .controls p { line-height: 1.5; }
+    .settings { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+    .settings label { background: #fbf7ef; border-radius: 999px; padding: .4rem .9rem; white-space: nowrap; }
+    .settings input[type=number] { width: 4rem; font: inherit; border: 2px solid #e6dfd2; border-radius: 999px; padding: .1rem .5rem; }
+    .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 1rem 0; }
+    @media (max-width: 30rem) { .buttons { grid-template-columns: 1fr; } }
+    .btn { display: block; text-align: center; font: inherit; font-weight: 800; font-size: 1.05rem; padding: .8rem 1rem; border: 0; border-radius: 999px;
       color: #fff; text-decoration: none; cursor: pointer; background: #2d7ff9; box-shadow: 0 4px 0 #1b5fc4; }
-    .knop-roze { background: #ff4fa0; box-shadow: 0 4px 0 #c9337a; }
-    .knop:active { transform: translateY(2px); }
-    .terug { display: flex; flex-wrap: wrap; gap: .4rem; }
-    .terug a { background: #fbf7ef; color: #222; text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
-    .terug a:hover { background: #f1e9da; }
-    .uitleg { font-size: .9rem; color: #666; }
-    .voorbeeld { text-align: center; font-weight: 800; color: #666; margin: 1.5rem 0 0; }
+    .btn-pink { background: #ff4fa0; box-shadow: 0 4px 0 #c9337a; }
+    .btn:active { transform: translateY(2px); }
+    .pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .pills a { background: #fbf7ef; color: #222; text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
+    .pills a:hover { background: #f1e9da; }
+    .note { font-size: .9rem; color: #666; }
+    .preview-label { text-align: center; font-weight: 800; color: #666; margin: 1.5rem 0 0; }
 
-    .vel {
+    .sheet {
       width: 21cm; height: 29.7cm; margin: 1rem auto; background: #fff;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 2px 10px #0003; page-break-after: always; break-after: page;
     }
-    .raster { display: grid; grid-template-columns: repeat(var(--kolommen), var(--maat)); grid-auto-rows: var(--maat); }
-    .kaart {
-      width: var(--maat); height: var(--maat); position: relative; overflow: hidden;
+    .grid { display: grid; grid-template-columns: repeat(var(--columns), var(--size)); grid-auto-rows: var(--size); }
+    .card {
+      width: var(--size); height: var(--size); position: relative; overflow: hidden;
       outline: 0.2mm dashed #bbb; display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 6%;
     }
-    .leeg { outline: none; }
+    .empty { outline: none; }
 
-    /* Voorkant */
-    .voor { background: #fff; }
-    .voor .rand { position: absolute; inset: 4%; border-radius: 10%;
+    /* Front */
+    .front { background: #fff; }
+    .front .ring { position: absolute; inset: 4%; border-radius: 10%;
       background: conic-gradient(#ff4fa0 0 25%, #2d7ff9 0 50%, #2fb344 0 75%, #f5c400 0); }
-    .voor .binnen { position: absolute; inset: 9%; border-radius: 7%; background: #fff;
+    .front .inner { position: absolute; inset: 9%; border-radius: 7%; background: #fff;
       display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .voor svg { width: 60%; height: 60%; }
-    .voor .merk2 { font-weight: 700; letter-spacing: .18em; font-size: calc(var(--maat) * .045); color: #555; }
-    .voor .merk { font-weight: 900; letter-spacing: .12em; font-size: calc(var(--maat) * .07); margin-top: 2%; line-height: 1.1; }
-    .voor .nr { position: absolute; right: 13%; bottom: 11%; font-size: calc(var(--maat) * .06); color: #888; }
-    .voor .lft { position: absolute; left: 12%; bottom: 10%; font-size: calc(var(--maat) * .08); }
+    .front svg { width: 60%; height: 60%; }
+    .front .subtitle { font-weight: 700; letter-spacing: .18em; font-size: calc(var(--size) * .045); color: #555; }
+    .front .brand { font-weight: 900; letter-spacing: .12em; font-size: calc(var(--size) * .07); margin-top: 2%; line-height: 1.1; }
+    .front .number { position: absolute; right: 13%; bottom: 11%; font-size: calc(var(--size) * .06); color: #888; }
+    .front .age { position: absolute; left: 12%; bottom: 10%; font-size: calc(var(--size) * .08); }
 
-    /* Achterkant */
-    .achter { color: #222; }
-    .achter { background: #fbf7ef; }
-    .achter .plaatje { font-size: calc(var(--maat) * .28); line-height: 1; margin-bottom: 4%; }
-    .achter .titel { font-weight: 800; font-size: calc(var(--maat) * .08); line-height: 1.15; }
-    .achter .artiest { font-size: calc(var(--maat) * .065); line-height: 1.15; margin-top: 2%; }
-    .achter .bron { font-size: calc(var(--maat) * .05); color: #666; margin-top: 2%; }
-    .achter .jaar { position: absolute; left: 7%; bottom: 5%; font-weight: 800; font-size: calc(var(--maat) * .07); }
-    .achter .hoek { position: absolute; top: 5%; font-size: calc(var(--maat) * .07); }
-    .achter .links { left: 7%; }
-    .achter .rechts { right: 7%; }
-    .achter .nr { position: absolute; right: 7%; bottom: 5%; font-size: calc(var(--maat) * .055); color: #777; }
+    /* Back */
+    .back { color: #222; background: #fbf7ef; }
+    .back .emoji { font-size: calc(var(--size) * .28); line-height: 1; margin-bottom: 4%; }
+    .back .title { font-weight: 800; font-size: calc(var(--size) * .08); line-height: 1.15; }
+    .back .artist { font-size: calc(var(--size) * .065); line-height: 1.15; margin-top: 2%; }
+    .back .source { font-size: calc(var(--size) * .05); color: #666; margin-top: 2%; }
+    .back .year { position: absolute; left: 7%; bottom: 5%; font-weight: 800; font-size: calc(var(--size) * .07); }
+    .back .corner { position: absolute; top: 5%; font-size: calc(var(--size) * .07); }
+    .back .left { left: 7%; }
+    .back .right { right: 7%; }
+    .back .number { position: absolute; right: 7%; bottom: 5%; font-size: calc(var(--size) * .055); color: #777; }
 
     @page { size: A4 portrait; margin: 0; }
     @media print {
       body { background: #fff; }
-      .bediening, .voorbeeld { display: none; }
-      .vel { zoom: 1 !important; }
-      .vel { margin: 0; box-shadow: none; }
+      .controls, .preview-label { display: none; }
+      .sheet { zoom: 1 !important; }
+      .sheet { margin: 0; box-shadow: none; }
       * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
-  <script src="taal.js?v=2"></script>
+  <script src="i18n.js?v=3"></script>
 </head>
 <body>
-  <section class="bediening">
-    <nav class="terug"><a href="./" data-i18n="nav.start">🎤 Start</a><a href="regels.html" data-i18n="nav.regels">📖 Spelregels</a></nav>
-    <h1 data-i18n="kaarten.titel">🖨️ Kaarten printen</h1>
-    <p data-i18n="kaarten.uitleg">Print op A4, <b>dubbelzijdig, omslaan langs de lange kant</b>, op 100% (niet “passend maken”). Gebruik dik papier (200 gram of meer) en knip langs de stippellijntjes.</p>
-    <div class="knoppen">
-      <button class="knop" onclick="window.print()" data-i18n="kaarten.print">🖨️ Printen</button>
-      <a class="knop knop-roze" href="kidster-kaarten.pdf" download data-i18n="kaarten.pdf">⬇️ Download PDF</a>
+  <section class="controls">
+    <nav class="pills"><a href="./" data-i18n="nav.home">🎤 Start</a><a href="regels.html" data-i18n="nav.rules">📖 Spelregels</a></nav>
+    <h1 data-i18n="print.title">🖨️ Kaarten printen</h1>
+    <p data-i18n="print.instructions">Print op A4, <b>dubbelzijdig, omslaan langs de lange kant</b>, op 100% (niet “passend maken”). Gebruik dik papier (200 gram of meer) en knip langs de stippellijntjes.</p>
+    <div class="buttons">
+      <button class="btn" onclick="window.print()" data-i18n="print.print">🖨️ Printen</button>
+      <a class="btn btn-pink" id="pdf" href="kidster-kaarten.pdf" download data-i18n="print.pdf">⬇️ Download PDF</a>
     </div>
-    <div class="instellingen">
-      <label><span data-i18n="kaarten.maat">Kaartmaat</span> <input id="maat" type="number" min="4" max="9" step="0.1" value="6.5"> cm</label>
-      <label><input id="welke-voor" type="checkbox" checked> <span data-i18n="kaarten.voor">voorkanten</span></label>
-      <label><input id="welke-achter" type="checkbox" checked> <span data-i18n="kaarten.achter">achterkanten</span></label>
+    <div class="settings">
+      <label><span data-i18n="print.size">Kaartmaat</span> <input id="size" type="number" min="4" max="9" step="0.1" value="6.5"> cm</label>
+      <label><input id="show-fronts" type="checkbox" checked> <span data-i18n="print.fronts">voorkanten</span></label>
+      <label><input id="show-backs" type="checkbox" checked> <span data-i18n="print.backs">achterkanten</span></label>
     </div>
-    <p class="uitleg" data-i18n="kaarten.tip">Speel je Grab the Mic met Hitster Flying Mic? Meet dan een gewone Hitster-kaart op en vul die maat in, zodat de kaarten in de hoesjes passen. Geen dubbelzijdige printer? Print eerst alleen de voorkanten, leg de stapel terug en print dan alleen de achterkanten.</p>
+    <p class="note" data-i18n="print.tip">Speel je Grab the Mic met Hitster Flying Mic? Meet dan een gewone Hitster-kaart op en vul die maat in, zodat de kaarten in de hoesjes passen. Geen dubbelzijdige printer? Print eerst alleen de voorkanten, leg de stapel terug en print dan alleen de achterkanten.</p>
   </section>
-  <p class="voorbeeld" data-i18n="kaarten.voorbeeld">Zo zien de vellen eruit 👇</p>
-  <div id="vellen"></div>
+  <p class="preview-label" data-i18n="print.preview">Zo zien de vellen eruit 👇</p>
+  <div id="sheets"></div>
 
   <script src="vendor/qrcode.min.js"></script>
-  <script src="kaarten.js"></script>
+  <script src="cards.js?v=2"></script>
   <script>
-    const BASIS = 'https://open.spotify.com/track/';
-    const LEEFTIJD = { 3: '🐣', 5: '⭐', 8: '⭐⭐' };
-    const MARGE_CM = 0.6; // printers hebben een rand nodig
+    const BASE_URL = 'https://open.spotify.com/track/';
+    const AGE_ICON = { 3: '🐣', 5: '⭐', 8: '⭐⭐' };
+    const MARGIN_CM = 0.6; // printers need a margin
 
-    function qrSvg(tekst) {
+    function qrSvg(text) {
       const qr = qrcode(0, 'M');
-      qr.addData(tekst);
+      qr.addData(text);
       qr.make();
       return qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
     }
 
-    function el(tag, cls, tekst) {
+    function el(tag, cls, text) {
       const e = document.createElement(tag);
       if (cls) e.className = cls;
-      if (tekst != null) e.textContent = tekst;
+      if (text != null) e.textContent = text;
       return e;
     }
 
-    function voorkant(k) {
-      const d = el('div', 'kaart voor');
-      d.append(el('div', 'rand'));
-      const b = el('div', 'binnen');
-      b.innerHTML = qrSvg(BASIS + k.spotify);
-      b.append(el('div', 'merk', 'KIDSTER'), el('div', 'merk2', kidsterTaal.t('kaart.merk2')));
-      d.append(b, el('div', 'lft', LEEFTIJD[k.leeftijd]), el('div', 'nr', k.nr));
+    function front(c) {
+      const d = el('div', 'card front');
+      d.append(el('div', 'ring'));
+      const inner = el('div', 'inner');
+      inner.innerHTML = qrSvg(BASE_URL + c.spotify);
+      inner.append(el('div', 'brand', 'KIDSTER'), el('div', 'subtitle', kidsterI18n.t('card.subtitle')));
+      d.append(inner, el('div', 'age', AGE_ICON[c.age]), el('div', 'number', c.number));
       return d;
     }
 
-    function achterkant(k) {
-      const d = el('div', `kaart achter lft${k.leeftijd}`);
-      d.append(el('div', 'hoek links', LEEFTIJD[k.leeftijd]));
-      if (k.groep) d.append(el('div', 'hoek rechts', '👥'));
-      d.append(el('div', 'plaatje', k.plaatje), el('div', 'titel', k.titel), el('div', 'artiest', k.artiest));
-      if (k.bron) d.append(el('div', 'bron', kidsterTaal.bron(k.bron)));
-      d.append(el('div', 'jaar', k.jaar));
-      d.append(el('div', 'nr', k.nr));
+    function back(c) {
+      const d = el('div', 'card back');
+      d.append(el('div', 'corner left', AGE_ICON[c.age]));
+      if (c.group) d.append(el('div', 'corner right', '👥'));
+      d.append(el('div', 'emoji', c.emoji), el('div', 'title', c.title), el('div', 'artist', c.artist));
+      if (c.source) d.append(el('div', 'source', kidsterI18n.source(c.source)));
+      d.append(el('div', 'year', c.year));
+      d.append(el('div', 'number', c.number));
       return d;
     }
 
-    function vel(kaarten, kolommen, maker, spiegel) {
-      const v = el('div', 'vel');
-      const r = el('div', 'raster');
-      r.style.setProperty('--kolommen', kolommen);
-      for (let i = 0; i < kaarten.length; i += kolommen) {
-        const rij = kaarten.slice(i, i + kolommen);
-        while (rij.length < kolommen) rij.push(null);
-        if (spiegel) rij.reverse(); // achterkant: kolommen gespiegeld voor omslaan langs de lange kant
-        rij.forEach((k) => r.append(k ? maker(k) : el('div', 'kaart leeg')));
+    function sheet(cards, columns, make, mirror) {
+      const s = el('div', 'sheet');
+      const grid = el('div', 'grid');
+      grid.style.setProperty('--columns', columns);
+      for (let i = 0; i < cards.length; i += columns) {
+        const row = cards.slice(i, i + columns);
+        while (row.length < columns) row.push(null);
+        if (mirror) row.reverse(); // back: columns mirrored for flipping on the long edge
+        row.forEach((c) => grid.append(c ? make(c) : el('div', 'card empty')));
       }
-      v.append(r);
-      return v;
+      s.append(grid);
+      return s;
     }
 
-    function teken() {
-      const maat = Math.min(9, Math.max(4, parseFloat(document.getElementById('maat').value) || 6.5));
-      document.documentElement.style.setProperty('--maat', maat + 'cm');
-      const kolommen = Math.floor((21 - 2 * MARGE_CM) / maat);
-      const rijen = Math.floor((29.7 - 2 * MARGE_CM) / maat);
-      const perVel = kolommen * rijen;
-      const voor = document.getElementById('welke-voor').checked;
-      const achter = document.getElementById('welke-achter').checked;
-      const doel = document.getElementById('vellen');
-      doel.innerHTML = '';
-      for (let i = 0; i < KAARTEN.length; i += perVel) {
-        const groep = KAARTEN.slice(i, i + perVel);
-        if (voor) doel.append(vel(groep, kolommen, voorkant, false));
-        if (achter) doel.append(vel(groep, kolommen, achterkant, true));
+    function draw() {
+      const size = Math.min(9, Math.max(4, parseFloat(document.getElementById('size').value) || 6.5));
+      document.documentElement.style.setProperty('--size', size + 'cm');
+      const columns = Math.floor((21 - 2 * MARGIN_CM) / size);
+      const rows = Math.floor((29.7 - 2 * MARGIN_CM) / size);
+      const perSheet = columns * rows;
+      const fronts = document.getElementById('show-fronts').checked;
+      const backs = document.getElementById('show-backs').checked;
+      const target = document.getElementById('sheets');
+      target.innerHTML = '';
+      for (let i = 0; i < CARDS.length; i += perSheet) {
+        const group = CARDS.slice(i, i + perSheet);
+        if (fronts) target.append(sheet(group, columns, front, false));
+        if (backs) target.append(sheet(group, columns, back, true));
       }
     }
 
-    // Op een smal scherm (telefoon) de A4-vellen verkleind tonen. Bij het printen blijft alles op ware grootte.
-    function pasVellenAan() {
+    // On a narrow screen (phone) show the A4 sheets scaled down. Printing stays at real size.
+    function fitSheets() {
       const a4px = 21 / 2.54 * 96;
-      const schaal = Math.min(1, (document.documentElement.clientWidth - 24) / a4px);
-      document.querySelectorAll('.vel').forEach((v) => { v.style.zoom = schaal; });
+      const scale = Math.min(1, (document.documentElement.clientWidth - 24) / a4px);
+      document.querySelectorAll('.sheet').forEach((s) => { s.style.zoom = scale; });
     }
 
-    ['maat', 'welke-voor', 'welke-achter'].forEach((id) => document.getElementById(id).addEventListener('input', () => { teken(); pasVellenAan(); }));
-    window.addEventListener('resize', pasVellenAan);
-    // PDF in de gekozen taal.
-    function pdfLink() { document.querySelector('a[download]').href = kidsterTaal.taal === 'en' ? 'kidster-cards-en.pdf' : 'kidster-kaarten.pdf'; }
-    window.addEventListener('kidster-taal', () => { teken(); pasVellenAan(); pdfLink(); });
-    teken();
-    pasVellenAan();
+    // PDF in the selected language.
+    function pdfLink() { document.getElementById('pdf').href = kidsterI18n.language === 'en' ? 'kidster-cards-en.pdf' : 'kidster-kaarten.pdf'; }
+
+    function redraw() { draw(); fitSheets(); }
+    ['size', 'show-fronts', 'show-backs'].forEach((id) => document.getElementById(id).addEventListener('input', redraw));
+    window.addEventListener('resize', fitSheets);
+    window.addEventListener('kidster-language', () => { redraw(); pdfLink(); });
+    redraw();
     pdfLink();
   </script>
 </body>

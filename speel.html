@@ -3,246 +3,242 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="speel.titelTab">Kidster – spelen zonder kaartjes</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <title data-i18n="play.tabTitle">Kidster – spelen zonder kaartjes</title>
+  <link rel="stylesheet" href="style.css?v=10">
   <style>
-    .terug { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-bottom: .5rem; }
-    .terug a { background: var(--creme); color: var(--inkt); text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
-    h1.klein { font-size: clamp(1.7rem, 7vw, 2.2rem); letter-spacing: .04em; }
-    .scherm[hidden] { display: none; }
-    .koppel { margin-top: 1.4rem; color: #555; font-size: .95rem; line-height: 1.4; }
-    .koppel p { margin: 0; }
-    .koppel .link-knop { margin-top: .3rem; }
-    .draai-open { width: auto; margin-top: 1rem; padding-left: 1.4rem; padding-right: 1.4rem; }
-    .draai-open[hidden] { display: none; }
-    .link-knop { font: inherit; background: none; border: 0; color: #666; text-decoration: underline; cursor: pointer; margin-top: 1rem; }
+    h1.small { font-size: clamp(1.7rem, 7vw, 2.2rem); letter-spacing: .04em; }
+    .screen[hidden] { display: none; }
+    .link-box { margin-top: 1.4rem; color: #555; font-size: .95rem; line-height: 1.4; }
+    .link-box p { margin: 0; }
+    .link-box .link-btn { margin-top: .3rem; }
+    .link-btn { font: inherit; background: none; border: 0; color: #666; text-decoration: underline; cursor: pointer; margin-top: 1rem; }
 
     .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1rem 0 .5rem; }
-    .filter { font: inherit; font-weight: 700; border: 3px solid #e6dfd2; background: #fff; color: var(--inkt); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; }
-    .filter[aria-pressed="true"] { background: var(--geel); border-color: #d9ad00; }
-    .aantal { color: #666; margin: .3rem 0 1.2rem; }
-    button.knop { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
-    .knop:disabled { opacity: .45; cursor: default; transform: none; }
-    .knop-geel { background: var(--geel); color: var(--inkt); box-shadow: 0 4px 0 #c9a100; }
+    .filter { font: inherit; font-weight: 700; border: 3px solid #e6dfd2; background: #fff; color: var(--ink); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; }
+    .filter[aria-pressed="true"] { background: var(--yellow); border-color: #d9ad00; }
+    .count { color: #666; margin: .3rem 0 1.2rem; }
+    button.btn { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
+    .btn:disabled { opacity: .45; cursor: default; transform: none; }
 
-    .teller { font-weight: 800; color: #666; margin: 0 0 .8rem; }
-    .grote-kaart { width: 11rem; height: 11rem; margin: 0 auto 1.2rem; border-radius: 26px; padding: 10px; background: var(--rand); }
-    .grote-kaart div { width: 100%; height: 100%; border-radius: 18px; background: #fff; display: grid; place-items: center; font-size: 4.5rem; }
-    .uitleg { color: #555; line-height: 1.45; margin: 0 0 1.2rem; }
-    .rij { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: .6rem; }
+    .counter { font-weight: 800; color: #666; margin: 0 0 .8rem; }
+    .card-icon { width: 11rem; height: 11rem; margin: 0 auto 1.2rem; border-radius: 26px; padding: 10px; background: var(--border); }
+    .card-icon div { width: 100%; height: 100%; border-radius: 18px; background: #fff; display: grid; place-items: center; font-size: 4.5rem; }
+    .hint { color: #555; line-height: 1.45; margin: 0 0 1.2rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: .6rem; }
 
-    .achterkant { background: var(--creme); border-radius: 20px; padding: 1.2rem 1rem; margin-bottom: 1rem; position: relative; }
-    .achterkant .plaatje { font-size: 5rem; line-height: 1; }
-    .achterkant .titel { font-weight: 900; font-size: 1.5rem; margin-top: .4rem; }
-    .achterkant .artiest { font-size: 1.1rem; }
-    .achterkant .bron { color: #666; font-size: .95rem; }
-    .achterkant .hoek { position: absolute; top: .8rem; font-size: 1.2rem; }
-    .achterkant .links { left: 1rem; } .achterkant .rechts { right: 1rem; }
-    .achterkant .jaar { font-weight: 800; color: #666; margin-top: .3rem; }
+    .card-back { background: var(--cream); border-radius: 20px; padding: 1.2rem 1rem; margin-bottom: 1rem; position: relative; }
+    .card-back .emoji { font-size: 5rem; line-height: 1; }
+    .card-back .title { font-weight: 900; font-size: 1.5rem; margin-top: .4rem; }
+    .card-back .artist { font-size: 1.1rem; }
+    .card-back .source { color: #666; font-size: .95rem; }
+    .card-back .corner { position: absolute; top: .8rem; font-size: 1.2rem; }
+    .card-back .left { left: 1rem; } .card-back .right { right: 1rem; }
+    .card-back .year { font-weight: 800; color: #666; margin-top: .3rem; }
   </style>
-  <script src="taal.js?v=2"></script>
+  <script src="i18n.js?v=3"></script>
 </head>
 <body>
-  <main class="kaart-groot">
-    <div class="binnen">
-      <nav class="terug"><a href="./" data-i18n="nav.start">🎤 Start</a><a href="regels.html" data-i18n="nav.regels">📖 Spelregels</a></nav>
+  <main class="big-card">
+    <div class="inner">
+      <nav class="pills"><a href="./" data-i18n="nav.home">🎤 Start</a><a href="regels.html" data-i18n="nav.rules">📖 Spelregels</a></nav>
 
-      <!-- 1. Kiezen -->
-      <section class="scherm" id="kies">
-        <h1 class="klein" data-i18n="speel.titel">🎲 Spelen zonder kaartjes</h1>
-        <p class="intro" data-i18n="speel.intro">De telefoon kiest steeds een ander liedje. Kies welke liedjes meedoen:</p>
+      <!-- 1. Choose songs -->
+      <section class="screen" id="choose">
+        <h1 class="small" data-i18n="play.title">🎲 Spelen zonder kaartjes</h1>
+        <p class="intro" data-i18n="play.intro">De telefoon kiest steeds een ander liedje. Kies welke liedjes meedoen:</p>
         <div class="filters">
-          <button class="filter" data-lft="3" aria-pressed="true" data-i18n="lft.3">🐣 vanaf 3</button>
-          <button class="filter" data-lft="5" aria-pressed="true" data-i18n="lft.5">⭐ vanaf 5</button>
-          <button class="filter" data-lft="8" aria-pressed="true" data-i18n="lft.8">⭐⭐ vanaf 8</button>
+          <button class="filter" data-age="3" aria-pressed="true" data-i18n="age.3">🐣 vanaf 3</button>
+          <button class="filter" data-age="5" aria-pressed="true" data-i18n="age.5">⭐ vanaf 5</button>
+          <button class="filter" data-age="8" aria-pressed="true" data-i18n="age.8">⭐⭐ vanaf 8</button>
         </div>
-        <p class="aantal" id="aantal"></p>
-        <button class="knop knop-groen" id="start" data-i18n="speel.start">▶ Start</button>
-        <div class="koppel" id="koppel" hidden>
-          <p id="koppel-tekst"></p>
-          <button class="link-knop" id="koppel-knop"></button>
-        </div>
-      </section>
-
-      <!-- 2. Klaar om te spelen -->
-      <section class="scherm" id="klaarzetten" hidden>
-        <p class="teller" id="teller"></p>
-        <div class="grote-kaart"><div>🎵</div></div>
-        <p class="uitleg" id="uitleg-speel"></p>
-        <button class="knop knop-groen" id="speel" data-i18n="speel.speel">🎵 Speel liedje</button>
-      </section>
-
-      <!-- 3. Terug uit Spotify -->
-      <section class="scherm" id="geraden" hidden>
-        <p class="teller" id="teller2"></p>
-        <div class="grote-kaart"><div>🤔</div></div>
-        <p class="uitleg" data-i18n="speel.geraden">Weet iedereen het? Doe de opdracht van de kleur en onthul dan het antwoord.</p>
-        <button class="kleur-knop" id="kleur-knop" type="button" data-i18n="speel.kiesKleur">🎲 Kies een kleur</button>
-        <div class="kleur-uitkomst" id="kleur" hidden></div>
-        <div class="rij">
-          <button class="knop knop-geel" id="nogeens" data-i18n="speel.nogeens">🔁 Nog eens</button>
-          <button class="knop knop-roze" id="onthul" data-i18n="speel.onthul">👀 Onthul</button>
+        <p class="count" id="count"></p>
+        <button class="btn btn-green" id="start" data-i18n="play.start">▶ Start</button>
+        <div class="link-box" id="link-box" hidden>
+          <p id="link-text"></p>
+          <button class="link-btn" id="link-btn"></button>
         </div>
       </section>
 
-      <!-- 4. Antwoord -->
-      <section class="scherm" id="antwoord" hidden>
-        <p class="teller" id="teller3"></p>
-        <div class="achterkant" id="kaart"></div>
-        <button class="knop knop-groen" id="volgende" data-i18n="speel.volgende">⏭ Volgend liedje</button>
-        <button class="link-knop" id="andere" data-i18n="speel.andere">🎲 Andere liedjes kiezen</button>
+      <!-- 2. Ready to play -->
+      <section class="screen" id="ready" hidden>
+        <p class="counter" id="counter"></p>
+        <div class="card-icon"><div>🎵</div></div>
+        <p class="hint" id="play-hint"></p>
+        <button class="btn btn-green" id="play" data-i18n="play.play">🎵 Speel liedje</button>
       </section>
 
-      <!-- 5. Alles gehad -->
-      <section class="scherm" id="op" hidden>
+      <!-- 3. Back from Spotify -->
+      <section class="screen" id="played" hidden>
+        <p class="counter" id="counter2"></p>
+        <div class="card-icon"><div>🤔</div></div>
+        <p class="hint" data-i18n="play.guessed">Weet iedereen het? Doe de opdracht van de kleur en onthul dan het antwoord.</p>
+        <button class="color-btn" id="color-btn" type="button" data-i18n="play.pickColor">🎲 Kies een kleur</button>
+        <div class="color-result" id="color" hidden></div>
+        <div class="row">
+          <button class="btn btn-yellow" id="again" data-i18n="play.again">🔁 Nog eens</button>
+          <button class="btn btn-pink" id="reveal" data-i18n="play.reveal">👀 Onthul</button>
+        </div>
+      </section>
+
+      <!-- 4. Answer -->
+      <section class="screen" id="answer" hidden>
+        <p class="counter" id="counter3"></p>
+        <div class="card-back" id="card"></div>
+        <button class="btn btn-green" id="next" data-i18n="play.next">⏭ Volgend liedje</button>
+        <button class="link-btn" id="other" data-i18n="play.other">🎲 Andere liedjes kiezen</button>
+      </section>
+
+      <!-- 5. All songs played -->
+      <section class="screen" id="done" hidden>
         <div class="mic">🎉</div>
-        <h1 class="klein" data-i18n="speel.op">Alle liedjes gehad!</h1>
-        <p class="intro" data-i18n="speel.opIntro">Goed geluisterd. Nog een keer?</p>
-        <button class="knop knop-groen" id="opnieuw" data-i18n="speel.opnieuw">🔀 Opnieuw schudden</button>
+        <h1 class="small" data-i18n="play.done">Alle liedjes gehad!</h1>
+        <p class="intro" data-i18n="play.doneIntro">Goed geluisterd. Nog een keer?</p>
+        <button class="btn btn-green" id="reshuffle" data-i18n="play.reshuffle">🔀 Opnieuw schudden</button>
       </section>
     </div>
   </main>
 
-  <script src="kaarten.js"></script>
-  <script src="spotify.js?v=3"></script>
-  <script src="speler.js?v=6"></script>
+  <script src="cards.js?v=2"></script>
+  <script src="spotify.js?v=4"></script>
+  <script src="player.js?v=1"></script>
   <script>
-    const LEEFTIJD = { 3: '🐣', 5: '⭐', 8: '⭐⭐' };
-    const OPSLAG = 'kidster-speel';
+    const AGE_ICON = { 3: '🐣', 5: '⭐', 8: '⭐⭐' };
+    const STORAGE_KEY = 'kidster-play';
+    localStorage.removeItem('kidster-speel'); // old state, from before the code was in English
     const $ = (id) => document.getElementById(id);
-    let stapel = [];   // kaartnummers die nog moeten
-    let huidig = null;
-    let fase = 'kies'; // kies | klaar | gespeeld | antwoord | op
+    const t = (key, vars) => kidsterI18n.t(key, vars);
+    let deck = [];      // card numbers still to come
+    let current = null;
+    let phase = 'choose'; // choose | ready | played | answer | done
+    const SCREENS = ['choose', 'ready', 'played', 'answer', 'done'];
 
-    function gekozenLeeftijden() {
-      return [...document.querySelectorAll('.filter')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => +b.dataset.lft);
+    function selectedAges() {
+      return [...document.querySelectorAll('.filter')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => +b.dataset.age);
     }
-    function kaartenVoorFilter() {
-      const l = gekozenLeeftijden();
-      return KAARTEN.filter((k) => l.includes(k.leeftijd));
+    function cardsForFilter() {
+      const ages = selectedAges();
+      return CARDS.filter((c) => ages.includes(c.age));
     }
-    function bewaar() {
-      localStorage.setItem(OPSLAG, JSON.stringify({ filters: gekozenLeeftijden(), stapel, huidig: huidig && huidig.nr, fase }));
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ filters: selectedAges(), deck, current: current && current.number, phase }));
     }
-    function laad() {
-      try { return JSON.parse(localStorage.getItem(OPSLAG)) || {}; } catch (_) { return {}; }
+    function load() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (_) { return {}; }
     }
-    function schud(lijst) {
-      const a = lijst.slice();
+    function shuffle(list) {
+      const a = list.slice();
       for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
       return a;
     }
-    const FASE = { kies: 'kies', klaarzetten: 'klaar', geraden: 'gespeeld', antwoord: 'antwoord', op: 'op' };
-    function toon(id) {
-      fase = FASE[id];
-      if (id !== 'kies') bewaar();
-      ['kies', 'klaarzetten', 'geraden', 'antwoord', 'op'].forEach((s) => { $(s).hidden = s !== id; });
+    function show(screen) {
+      phase = screen;
+      if (screen !== 'choose') save();
+      SCREENS.forEach((s) => { $(s).hidden = s !== screen; });
       window.scrollTo(0, 0);
     }
-    function teller() {
-      const totaal = kaartenVoorFilter().length;
-      const t = kidsterTaal.t('speel.teller', { nu: totaal - stapel.length, totaal });
-      ['teller', 'teller2', 'teller3'].forEach((id) => { $(id).textContent = t; });
+    function showCounter() {
+      const total = cardsForFilter().length;
+      const text = t('play.counter', { current: total - deck.length, total });
+      ['counter', 'counter2', 'counter3'].forEach((id) => { $(id).textContent = text; });
     }
 
-    function toonAantal() {
-      const n = kaartenVoorFilter().length;
-      $('aantal').textContent = n ? kidsterTaal.t('speel.aantal', { n }) : kidsterTaal.t('speel.geenGroep');
+    function showCount() {
+      const n = cardsForFilter().length;
+      $('count').textContent = n ? t('play.count', { n }) : t('play.noGroup');
       $('start').disabled = n === 0;
     }
     document.querySelectorAll('.filter').forEach((b) => b.addEventListener('click', () => {
       b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-      toonAantal();
+      showCount();
     }));
 
-    kidsterKleurKnop($('kleur-knop'), $('kleur'));
-    function volgende() {
-      kidsterKleurWis($('kleur'));
-      if (!stapel.length) { huidig = null; toon('op'); return; }
-      const nr = stapel.shift();
-      huidig = KAARTEN.find((k) => k.nr === nr);
-      teller();
-      toon('klaarzetten');
+    kidsterColorDie($('color-btn'), $('color'));
+    function next() {
+      kidsterClearColor($('color'));
+      if (!deck.length) { current = null; show('done'); return; }
+      const number = deck.shift();
+      current = CARDS.find((c) => c.number === number);
+      showCounter();
+      show('ready');
     }
 
-    function speelHuidig() {
-      // Eerst bewaren dat dit liedje gespeeld is: komt de pagina na Spotify opnieuw laden,
-      // dan gaan we verder bij "Onthul" in plaats van opnieuw te beginnen.
-      kidsterSpeel(huidig, {
-        gestart: () => { fase = 'gespeeld'; bewaar(); },
-        terug: () => toon('geraden'),
+    function playCurrent() {
+      // Save first that this song was played: if the page reloads after Spotify,
+      // we continue at "Reveal" instead of starting over.
+      kidsterPlay(current, {
+        started: () => { phase = 'played'; save(); },
+        back: () => show('played'),
       });
     }
-    $('speel').addEventListener('click', speelHuidig);
-    $('nogeens').addEventListener('click', speelHuidig);
+    $('play').addEventListener('click', playCurrent);
+    $('again').addEventListener('click', playCurrent);
 
-    function el(tag, cls, tekst) { const e = document.createElement(tag); if (cls) e.className = cls; if (tekst != null) e.textContent = tekst; return e; }
-    function onthul() {
-      const k = huidig, kaart = $('kaart');
-      kaart.innerHTML = '';
-      kaart.append(el('div', 'hoek links', LEEFTIJD[k.leeftijd]));
-      if (k.groep) kaart.append(el('div', 'hoek rechts', '👥'));
-      kaart.append(el('div', 'plaatje', k.plaatje), el('div', 'titel', k.titel), el('div', 'artiest', k.artiest));
-      if (k.bron) kaart.append(el('div', 'bron', kidsterTaal.bron(k.bron)));
-      kaart.append(el('div', 'jaar', k.jaar));
-      toon('antwoord');
+    function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function reveal() {
+      const c = current, card = $('card');
+      card.innerHTML = '';
+      card.append(el('div', 'corner left', AGE_ICON[c.age]));
+      if (c.group) card.append(el('div', 'corner right', '👥'));
+      card.append(el('div', 'emoji', c.emoji), el('div', 'title', c.title), el('div', 'artist', c.artist));
+      if (c.source) card.append(el('div', 'source', kidsterI18n.source(c.source)));
+      card.append(el('div', 'year', c.year));
+      show('answer');
     }
-    $('onthul').addEventListener('click', onthul);
-    $('volgende').addEventListener('click', () => { if (kidsterSpotify.gekoppeld()) kidsterSpotify.pauze(); volgende(); });
+    $('reveal').addEventListener('click', reveal);
+    $('next').addEventListener('click', () => { if (kidsterSpotify.isLinked()) kidsterSpotify.pause(); next(); });
 
-    function toonKoppeling() {
-      if (!kidsterSpotify.beschikbaar()) return;
-      const aan = kidsterSpotify.gekoppeld();
-      $('uitleg-speel').textContent = kidsterTaal.t(aan ? 'speel.uitlegGekoppeld' : 'speel.uitlegOmdraaien');
-      $('koppel').hidden = false;
-      $('koppel-tekst').textContent = kidsterTaal.t(aan ? 'speel.gekoppeld' : 'speel.koppelUitleg');
-      $('koppel-knop').textContent = kidsterTaal.t(aan ? 'speel.ontkoppel' : 'speel.koppel');
+    function showPlayHint() {
+      $('play-hint').textContent = t(kidsterSpotify.isLinked() ? 'play.hintLinked' : 'play.hintFlip');
     }
-    $('koppel-knop').addEventListener('click', () => {
-      if (kidsterSpotify.gekoppeld()) { kidsterSpotify.ontkoppel(); toonKoppeling(); }
-      else kidsterSpotify.koppel();
+    function showLink() {
+      showPlayHint();
+      if (!kidsterSpotify.isAvailable()) return;
+      const linked = kidsterSpotify.isLinked();
+      $('link-box').hidden = false;
+      $('link-text').textContent = t(linked ? 'play.linked' : 'play.linkHint');
+      $('link-btn').textContent = t(linked ? 'play.unlink' : 'play.link');
+    }
+    $('link-btn').addEventListener('click', () => {
+      if (kidsterSpotify.isLinked()) { kidsterSpotify.unlink(); showLink(); }
+      else kidsterSpotify.link();
     });
-    function toonUitleg() {
-      $('uitleg-speel').textContent = kidsterTaal.t(kidsterSpotify.gekoppeld() ? 'speel.uitlegGekoppeld' : 'speel.uitlegOmdraaien');
-    }
-    toonUitleg();
-    kidsterSpotify.verwerkTerugkomst().then(toonKoppeling);
-    // Andere taal gekozen: de teksten die hier gemaakt worden opnieuw tekenen.
-    window.addEventListener('kidster-taal', () => {
-      toonUitleg(); toonKoppeling(); toonAantal();
-      if (huidig) teller();
-      if (fase === 'antwoord' && huidig) onthul();
+    showPlayHint();
+    kidsterSpotify.handleRedirect().then(showLink);
+
+    // Another language picked: redraw the texts made here.
+    window.addEventListener('kidster-language', () => {
+      showLink(); showCount();
+      if (current) showCounter();
+      if (phase === 'answer' && current) reveal();
     });
 
-    // Start begint altijd opnieuw met alle gekozen liedjes, opnieuw geschud.
-    // (Herladen van de pagina tijdens een spel gaat wel verder waar je was.)
-    $('start').addEventListener('click', () => {
-      stapel = schud(kaartenVoorFilter().map((k) => k.nr));
-      volgende();
-    });
-    $('opnieuw').addEventListener('click', () => { stapel = schud(kaartenVoorFilter().map((k) => k.nr)); volgende(); });
+    // Start always begins again with all selected songs, freshly shuffled.
+    // (Reloading the page during a game does continue where you were.)
+    function newDeck() { deck = shuffle(cardsForFilter().map((c) => c.number)); next(); }
+    $('start').addEventListener('click', newDeck);
+    $('reshuffle').addEventListener('click', newDeck);
 
-    const vorige = laad();
-    if (Array.isArray(vorige.filters)) {
-      document.querySelectorAll('.filter').forEach((b) => b.setAttribute('aria-pressed', vorige.filters.includes(+b.dataset.lft) ? 'true' : 'false'));
+    const previous = load();
+    if (Array.isArray(previous.filters)) {
+      document.querySelectorAll('.filter').forEach((b) => b.setAttribute('aria-pressed', previous.filters.includes(+b.dataset.age) ? 'true' : 'false'));
     }
-    toonAantal();
+    showCount();
 
-    // Verder waar we waren (bijvoorbeeld als de browser de pagina opnieuw laadt na Spotify).
-    const verder = vorige.huidig && KAARTEN.find((k) => k.nr === vorige.huidig);
-    if (verder && Array.isArray(vorige.stapel) && ['klaar', 'gespeeld', 'antwoord'].includes(vorige.fase)) {
-      stapel = vorige.stapel;
-      huidig = verder;
-      teller();
-      if (vorige.fase === 'antwoord') onthul();
-      else toon(vorige.fase === 'gespeeld' ? 'geraden' : 'klaarzetten');
+    // Continue where we were (for example when the browser reloads the page after Spotify).
+    const resume = previous.current && CARDS.find((c) => c.number === previous.current);
+    if (resume && Array.isArray(previous.deck) && ['ready', 'played', 'answer'].includes(previous.phase)) {
+      deck = previous.deck;
+      current = resume;
+      showCounter();
+      if (previous.phase === 'answer') reveal();
+      else show(previous.phase);
     } else {
-      toon('kies');
+      show('choose');
     }
-    $('andere').addEventListener('click', () => { huidig = null; fase = 'kies'; bewaar(); toon('kies'); });
-    // Terug uit Spotify via de terugknop (pagina uit het geheugen van de browser)? Dan ook naar Onthul.
+    $('other').addEventListener('click', () => { current = null; phase = 'choose'; save(); show('choose'); });
+    // Back from Spotify with the back button (page restored from the browser's cache)? Then go to Reveal too.
     window.addEventListener('pageshow', (e) => {
-      if (e.persisted && laad().fase === 'gespeeld' && huidig) { document.getElementById('draai-scherm')?.classList.remove('aan'); toon('geraden'); }
+      if (e.persisted && load().phase === 'played' && current) { document.getElementById('flip-screen')?.classList.remove('on'); show('played'); }
     });
   </script>
 </body>

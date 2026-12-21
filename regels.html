@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="regels.titelTab">Kidster – spelregels</title>
+  <title data-i18n="rules.tabTitle">Kidster – spelregels</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, sans-serif; color: #222; line-height: 1.5; padding: 1.5rem .75rem 3rem;
@@ -14,15 +14,15 @@
     h1 { font-size: 2.2rem; margin: .5rem 0 .25rem; font-weight: 900; letter-spacing: .06em; }
     h2 { display: inline-block; margin: 2rem 0 .5rem; background: #fbf7ef; border-radius: 999px; padding: .2rem 1rem; font-size: 1.25rem; }
     .sub { color: #666; margin-top: 0; }
-    .kleuren { display: grid; gap: .75rem; }
-    .kleur { border-radius: 14px; padding: .8rem 1rem; color: #222; }
-    .kleur h3 { margin: 0 0 .3rem; font-size: 1.2rem; }
-    .kleur p { margin: .2rem 0; }
-    .roze { background: #ffd1e6; border-left: 10px solid #ff4fa0; }
-    .blauw { background: #d4e8ff; border-left: 10px solid #2d7ff9; }
-    .groen { background: #d6f5d6; border-left: 10px solid #2fb344; }
-    .geel { background: #fff2b3; border-left: 10px solid #f5c400; }
-    .leeftijd { font-size: .95rem; color: #444; }
+    .colors { display: grid; gap: .75rem; }
+    .color { border-radius: 14px; padding: .8rem 1rem; color: #222; }
+    .color h3 { margin: 0 0 .3rem; font-size: 1.2rem; }
+    .color p { margin: .2rem 0; }
+    .pink { background: #ffd1e6; border-left: 10px solid #ff4fa0; }
+    .blue { background: #d4e8ff; border-left: 10px solid #2d7ff9; }
+    .green { background: #d6f5d6; border-left: 10px solid #2fb344; }
+    .yellow { background: #fff2b3; border-left: 10px solid #f5c400; }
+    .age { font-size: .95rem; color: #444; }
     ol li, ul li { margin: .35rem 0; }
     .tip { background: #eef; border-radius: 12px; padding: .8rem 1rem; }
     nav { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -31,12 +31,12 @@
     @media (max-width: 40rem) { body { padding: .75rem .5rem 2rem; } main { padding: 1.2rem 1rem 1.5rem; border-width: 8px; } h1 { font-size: 1.7rem; } }
     @media print { nav { display: none; } body { background: #fff; padding: 0; } main { box-shadow: none; } }
   </style>
-  <script src="taal.js?v=2"></script>
+  <script src="i18n.js?v=3"></script>
 </head>
 <body>
 <main>
-  <nav><a href="./" data-i18n="nav.start">🎤 Start</a><a href="speel.html" data-i18n="nav.spelen">🎲 Spelen</a><a href="scan.html" data-i18n="nav.scannen">📷 Scannen</a><a href="kaarten.html" data-i18n="nav.printen">🖨️ Kaarten printen</a></nav>
-<div data-i18n="regels.inhoud">
+  <nav><a href="./" data-i18n="nav.home">🎤 Start</a><a href="speel.html" data-i18n="nav.play">🎲 Spelen</a><a href="scan.html" data-i18n="nav.scan">📷 Scannen</a><a href="kaarten.html" data-i18n="nav.print">🖨️ Kaarten printen</a></nav>
+<div data-i18n="rules.body">
   <h1>📖 Spelregels</h1>
   <p class="sub"><b>Kidster</b>: een muziekquiz met 50 kinderliedjes, voor kinderen van 3 tot 10 jaar samen met de grote mensen. Je hebt alleen een telefoon met Spotify nodig. Heb je Hitster Flying Mic? Dan kun je ook de variant <b>Grab the Mic</b> spelen, met de vliegende microfoon.</p>
 
@@ -71,26 +71,26 @@
   </ul>
 
   <h2>De kleuren voor kinderen</h2>
-  <div class="kleuren">
-    <div class="kleur roze">
+  <div class="colors">
+    <div class="color pink">
       <h3>🩷 ROZE · Hoe heet het liedje?</h3>
       <p>Zeg de titel. Bijna goed is ook goed: de anderen stemmen.</p>
-      <p class="leeftijd">5 jaar: één woord uit het refrein mag ook. 3 jaar: roep wat er in het liedje gebeurt (“een haai!”, “een sneeuwpop!”).</p>
+      <p class="age">5 jaar: één woord uit het refrein mag ook. 3 jaar: roep wat er in het liedje gebeurt (“een haai!”, “een sneeuwpop!”).</p>
     </div>
-    <div class="kleur blauw">
+    <div class="color blue">
       <h3>💙 BLAUW · Wie zingt het?</h3>
       <p>Zeg wie het zingt. De naam van de film, de serie of het figuur is ook goed: “Elsa”, “Vaiana”, “K3”, “Kinderen voor Kinderen”.</p>
-      <p class="leeftijd">3 en 5 jaar: “een meisje”, “een jongen” of “een koor” is al goed.</p>
+      <p class="age">3 en 5 jaar: “een meisje”, “een jongen” of “een koor” is al goed.</p>
     </div>
-    <div class="kleur groen">
+    <div class="color green">
       <h3>💚 GROEN · Eén of meer?</h3>
       <p>Zingt er één persoon of zingen er meer? Steek <b>1 vinger</b> op voor één zanger, of <b>je hele hand</b> voor een groep. Op de kaart staat 👥 als het een groep is.</p>
-      <p class="leeftijd">Ideaal voor de kleintjes: iedereen kan dit.</p>
+      <p class="age">Ideaal voor de kleintjes: iedereen kan dit.</p>
     </div>
-    <div class="kleur geel">
+    <div class="color yellow">
       <h3>💛 GEEL · Zing, neurie of dans!</h3>
       <p>Zet de muziek uit. Zing een stukje mee of neurie de melodie (ongeveer 5 tellen).</p>
-      <p class="leeftijd">3 jaar: het dansje of de beweging van het liedje doen is ook goed.</p>
+      <p class="age">3 jaar: het dansje of de beweging van het liedje doen is ook goed.</p>
     </div>
   </div>
 

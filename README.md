@@ -34,14 +34,17 @@ Er zijn drie manieren om de liedjes te spelen:
 
 ## Bestanden
 
+Alle code (namen en commentaar) is in het Engels. De paginanamen (`speel.html`, `kaarten.html`, `regels.html`) zijn Nederlands gebleven, omdat het adressen zijn die al gedeeld zijn en `speel.html` de Redirect URI van de Spotify-app is.
+
+
 - `index.html`, `app.js`, `style.css`: startpagina en gedeelde stijl.
-- `taal.js`: Nederlands en Engels. Opent in de taal van de browser (anders Engels); de NL/EN-knop rechtsboven bewaart de keuze in `localStorage` (`kidster-taal`). HTML-teksten hebben `data-i18n`: de Nederlandse tekst staat in de pagina, de Engelse in `taal.js`. Teksten uit JavaScript gaan via `kidsterTaal.t()`.
+- `i18n.js`: Nederlands en Engels. Opent in de taal van de browser (anders Engels); de NL/EN-knop in de menubalk bewaart de keuze in `localStorage` (`kidster-language`). HTML-teksten hebben `data-i18n`: de Nederlandse tekst staat in de pagina, de Engelse in `i18n.js`. Teksten uit JavaScript gaan via `kidsterI18n.t()`.
 - `regels.html`: spelregels, met het basisspel, de speelopties en de variant Grab the Mic.
-- `kaarten.js`: de 50 liedjes. Elke `spotify`-id is gecontroleerd op open.spotify.com.
+- `cards.js`: de 50 liedjes. Elke `spotify`-id is gecontroleerd op open.spotify.com.
 - `kaarten.html`: printpagina. `kidster-kaarten.pdf` en `kidster-cards-en.pdf` zijn daar afdrukken van (Nederlands en Engels).
 - `speel.html`: spelen zonder kaartjes.
 - `scan.html`: kaartje scannen. Gebruikt de ingebouwde `BarcodeDetector` als de browser die heeft, anders `vendor/jsQR.js`.
-- `speler.js`: het omdraai-scherm, het openen van Spotify en de kleurendobbelsteen.
+- `player.js`: het omdraai-scherm, het openen van Spotify en de kleurendobbelsteen.
 - `spotify.js`: optionele Spotify-koppeling (OAuth met PKCE, geen server nodig). De Client ID staat bovenin. De Redirect URI in het dashboard moet `https://seedoubleyou.dev/kidster/speel.html` zijn.
 - `vendor/`: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) en [jsQR](https://github.com/cozmo/jsQR) (Apache 2.0).
 - `docs/screenshots/`: de plaatjes in deze README.

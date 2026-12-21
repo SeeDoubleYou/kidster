@@ -3,173 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="scan.titelTab">Kidster – kaartje scannen</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <title data-i18n="scan.tabTitle">Kidster – kaartje scannen</title>
+  <link rel="stylesheet" href="style.css?v=10">
   <style>
-    .terug { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; margin-bottom: .5rem; }
-    .terug a { background: var(--creme); color: var(--inkt); text-decoration: none; font-weight: 700; border-radius: 999px; padding: .35rem .9rem; font-size: .95rem; }
-    h1.klein { font-size: clamp(1.7rem, 7vw, 2.2rem); letter-spacing: .04em; }
-    .scherm[hidden] { display: none; }
-    button.knop { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
-    .knop-geel { background: var(--geel); color: var(--inkt); box-shadow: 0 4px 0 #c9a100; }
-    .uitleg { color: #555; line-height: 1.45; margin: 0 0 1.2rem; }
-    .grote-kaart { width: 11rem; height: 11rem; margin: 0 auto 1.2rem; border-radius: 26px; padding: 10px; background: var(--rand); }
-    .grote-kaart div { width: 100%; height: 100%; border-radius: 18px; background: #fff; display: grid; place-items: center; font-size: 4.5rem; }
+    h1.small { font-size: clamp(1.7rem, 7vw, 2.2rem); letter-spacing: .04em; }
+    .screen[hidden] { display: none; }
+    button.btn { width: 100%; border: 0; cursor: pointer; font-family: inherit; }
+    .hint { color: #555; line-height: 1.45; margin: 0 0 1.2rem; }
+    .card-icon { width: 11rem; height: 11rem; margin: 0 auto 1.2rem; border-radius: 26px; padding: 10px; background: var(--border); }
+    .card-icon div { width: 100%; height: 100%; border-radius: 18px; background: #fff; display: grid; place-items: center; font-size: 4.5rem; }
     .camera { position: relative; width: 100%; max-width: 22rem; aspect-ratio: 1; margin: 0 auto 1rem; border-radius: 22px; overflow: hidden; background: #222; }
     .camera video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .camera .vizier { position: absolute; inset: 18%; border: 4px solid rgba(255,255,255,.85); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0,0,0,.25); }
-    .fout { color: #b3261e; font-weight: 700; margin: 0 0 1rem; }
-    .fout:empty { display: none; }
-    .link-knop { font: inherit; background: none; border: 0; color: #666; text-decoration: underline; cursor: pointer; margin-top: 1rem; }
-    .koppel { margin-top: 1.4rem; color: #555; font-size: .95rem; line-height: 1.4; }
+    .camera .viewfinder { position: absolute; inset: 18%; border: 4px solid rgba(255,255,255,.85); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0,0,0,.25); }
+    .error { color: #b3261e; font-weight: 700; margin: 0 0 1rem; }
+    .error:empty { display: none; }
+    .link-btn { font: inherit; background: none; border: 0; color: #666; text-decoration: underline; cursor: pointer; margin-top: 1rem; }
+    .link-box { margin-top: 1.4rem; color: #555; font-size: .95rem; line-height: 1.4; }
   </style>
-  <script src="taal.js?v=2"></script>
+  <script src="i18n.js?v=3"></script>
 </head>
 <body>
-  <main class="kaart-groot">
-    <div class="binnen">
-      <nav class="terug"><a href="./" data-i18n="nav.start">🎤 Start</a><a href="regels.html" data-i18n="nav.regels">📖 Spelregels</a></nav>
+  <main class="big-card">
+    <div class="inner">
+      <nav class="pills"><a href="./" data-i18n="nav.home">🎤 Start</a><a href="regels.html" data-i18n="nav.rules">📖 Spelregels</a></nav>
 
-      <!-- 1. Klaar om te scannen -->
-      <section class="scherm" id="begin">
-        <h1 class="klein" data-i18n="scan.titel">📷 Kaartje scannen</h1>
+      <!-- 1. Ready to scan -->
+      <section class="screen" id="start">
+        <h1 class="small" data-i18n="scan.title">📷 Kaartje scannen</h1>
         <p class="intro" data-i18n="scan.intro">Pak een kaartje, houd de QR-code voor de camera en luister. Niet naar de achterkant kijken!</p>
-        <p class="fout" id="fout"></p>
-        <button class="knop knop-groen" id="scan" data-i18n="scan.scan">📷 Scan kaartje</button>
-        <p class="koppel" id="koppel"></p>
+        <p class="error" id="error"></p>
+        <button class="btn btn-green" id="scan" data-i18n="scan.scan">📷 Scan kaartje</button>
+        <p class="link-box" id="link-box"></p>
       </section>
 
       <!-- 2. Camera -->
-      <section class="scherm" id="camera" hidden>
-        <div class="camera"><video id="video" playsinline muted></video><div class="vizier"></div></div>
-        <p class="uitleg" data-i18n="scan.vierkant">Houd de QR-code in het vierkant.</p>
-        <button class="link-knop" id="stop" data-i18n="scan.stop">Annuleren</button>
+      <section class="screen" id="camera" hidden>
+        <div class="camera"><video id="video" playsinline muted></video><div class="viewfinder"></div></div>
+        <p class="hint" data-i18n="scan.square">Houd de QR-code in het vierkant.</p>
+        <button class="link-btn" id="cancel" data-i18n="scan.cancel">Annuleren</button>
       </section>
 
-      <!-- 3. Gevonden (zonder Spotify-koppeling) -->
-      <section class="scherm" id="gevonden" hidden>
-        <div class="grote-kaart"><div>🎵</div></div>
-        <p class="uitleg" data-i18n="scan.gevonden">Gevonden! Druk op de knop en draai je telefoon om. Dan gaat Spotify open, zonder dat iemand de titel ziet.</p>
-        <button class="knop knop-groen" id="speel" data-i18n="scan.speel">🎵 Speel liedje</button>
+      <!-- 3. Found (without a Spotify link) -->
+      <section class="screen" id="found" hidden>
+        <div class="card-icon"><div>🎵</div></div>
+        <p class="hint" data-i18n="scan.found">Gevonden! Druk op de knop en draai je telefoon om. Dan gaat Spotify open, zonder dat iemand de titel ziet.</p>
+        <button class="btn btn-green" id="play" data-i18n="scan.play">🎵 Speel liedje</button>
       </section>
 
-      <!-- 4. Speelt -->
-      <section class="scherm" id="speelt" hidden>
-        <div class="grote-kaart"><div>🤔</div></div>
-        <p class="uitleg" data-i18n="scan.speelt">Weet iedereen het? Doe de opdracht van de kleur en draai dan het kaartje om.</p>
-        <button class="kleur-knop" id="kleur-knop" type="button" data-i18n="speel.kiesKleur">🎲 Kies een kleur</button>
-        <div class="kleur-uitkomst" id="kleur" hidden></div>
-        <button class="knop knop-geel" id="nogeens" data-i18n="speel.nogeens">🔁 Nog eens</button>
+      <!-- 4. Playing -->
+      <section class="screen" id="playing" hidden>
+        <div class="card-icon"><div>🤔</div></div>
+        <p class="hint" data-i18n="scan.playing">Weet iedereen het? Doe de opdracht van de kleur en draai dan het kaartje om.</p>
+        <button class="color-btn" id="color-btn" type="button" data-i18n="play.pickColor">🎲 Kies een kleur</button>
+        <div class="color-result" id="color" hidden></div>
+        <button class="btn btn-yellow" id="again" data-i18n="play.again">🔁 Nog eens</button>
         <div style="height:.6rem"></div>
-        <button class="knop knop-groen" id="volgende" data-i18n="scan.volgende">📷 Volgend kaartje</button>
+        <button class="btn btn-green" id="next" data-i18n="scan.next">📷 Volgend kaartje</button>
       </section>
     </div>
   </main>
 
-  <script src="spotify.js?v=3"></script>
-  <script src="speler.js?v=6"></script>
+  <script src="spotify.js?v=4"></script>
+  <script src="player.js?v=1"></script>
   <script src="vendor/jsQR.js"></script>
   <script>
     const $ = (id) => document.getElementById(id);
+    const t = (key) => kidsterI18n.t(key);
     const SP = window.kidsterSpotify;
-    let stroom = null, bezig = false, nummer = null;
+    let stream = null, scanning = false, track = null, cameraDenied = false;
 
-    function toon(id) {
-      ['begin', 'camera', 'gevonden', 'speelt'].forEach((s) => { $(s).hidden = s !== id; });
+    function show(screen) {
+      ['start', 'camera', 'found', 'playing'].forEach((s) => { $(s).hidden = s !== screen; });
       window.scrollTo(0, 0);
     }
 
-    // Haal het Spotify-nummer uit de QR-code (open.spotify.com/track/… of spotify:track:…).
-    function trackId(tekst) {
-      const m = /(?:open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/|spotify:track:)([A-Za-z0-9]{22})/.exec(tekst || '');
+    // Get the Spotify track id from the QR code (open.spotify.com/track/… or spotify:track:…).
+    function trackId(text) {
+      const m = /(?:open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/|spotify:track:)([A-Za-z0-9]{22})/.exec(text || '');
       return m && m[1];
     }
 
     function stopCamera() {
-      bezig = false;
-      if (stroom) stroom.getTracks().forEach((t) => t.stop());
-      stroom = null;
+      scanning = false;
+      if (stream) stream.getTracks().forEach((tr) => tr.stop());
+      stream = null;
       $('video').srcObject = null;
     }
 
     async function startCamera() {
-      $('fout').textContent = '';
+      cameraDenied = false;
+      $('error').textContent = '';
       try {
-        stroom = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
       } catch (_) {
-        $('fout').textContent = kidsterTaal.t('scan.geenCamera');
-        toon('begin');
+        cameraDenied = true;
+        showTexts();
+        show('start');
         return;
       }
       const video = $('video');
-      video.srcObject = stroom;
+      video.srcObject = stream;
       await video.play();
-      toon('camera');
-      bezig = true;
-      zoek();
+      show('camera');
+      scanning = true;
+      look();
     }
 
-    // Gebruik de ingebouwde QR-lezer als de browser die heeft, anders jsQR.
+    // Use the browser's built-in QR reader when it has one, otherwise jsQR.
     const detector = ('BarcodeDetector' in window) ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
-    const doek = document.createElement('canvas');
-    const ctx = doek.getContext('2d', { willReadFrequently: true });
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
-    async function lees(video) {
+    async function read(video) {
       if (detector) {
-        try { const r = await detector.detect(video); return r.map((x) => x.rawValue); } catch (_) { /* val terug op jsQR */ }
+        try { const r = await detector.detect(video); return r.map((x) => x.rawValue); } catch (_) { /* fall back to jsQR */ }
       }
       const w = video.videoWidth, h = video.videoHeight;
       if (!w || !h) return [];
-      const schaal = Math.min(1, 640 / Math.max(w, h));
-      doek.width = Math.round(w * schaal); doek.height = Math.round(h * schaal);
-      ctx.drawImage(video, 0, 0, doek.width, doek.height);
-      const r = jsQR(ctx.getImageData(0, 0, doek.width, doek.height).data, doek.width, doek.height, { inversionAttempts: 'dontInvert' });
+      const scale = Math.min(1, 640 / Math.max(w, h));
+      canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const r = jsQR(ctx.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height, { inversionAttempts: 'dontInvert' });
       return r ? [r.data] : [];
     }
 
-    async function zoek() {
-      if (!bezig) return;
+    async function look() {
+      if (!scanning) return;
       const video = $('video');
       if (video.readyState >= 2) {
-        for (const tekst of await lees(video)) {
-          const id = trackId(tekst);
-          if (id) { gevonden(id); return; }
+        for (const text of await read(video)) {
+          const id = trackId(text);
+          if (id) { onFound(id); return; }
         }
       }
-      if (bezig) setTimeout(zoek, 150);
+      if (scanning) setTimeout(look, 150);
     }
 
-    kidsterKleurKnop($('kleur-knop'), $('kleur'));
-    function gevonden(id) {
-      kidsterKleurWis($('kleur'));
+    kidsterColorDie($('color-btn'), $('color'));
+    function onFound(id) {
+      kidsterClearColor($('color'));
       stopCamera();
-      nummer = id;
+      track = id;
       if (navigator.vibrate) navigator.vibrate(80);
-      if (SP && SP.gekoppeld()) speel(); // met koppeling: meteen afspelen, de site blijft in beeld
-      else toon('gevonden');             // zonder: eerst een tik nodig om Spotify te mogen openen
+      if (SP && SP.isLinked()) play(); // linked: play right away, the site stays on screen
+      else show('found');              // not linked: opening Spotify needs a tap first
     }
 
-    function speel() {
-      kidsterSpeel({ spotify: nummer }, { terug: () => toon('speelt') });
+    function play() {
+      kidsterPlay({ spotify: track }, { back: () => show('playing') });
     }
 
     $('scan').addEventListener('click', startCamera);
-    $('volgende').addEventListener('click', () => { if (SP && SP.gekoppeld()) SP.pauze(); startCamera(); });
-    $('stop').addEventListener('click', () => { stopCamera(); toon('begin'); });
-    $('speel').addEventListener('click', speel);
-    $('nogeens').addEventListener('click', speel);
+    $('next').addEventListener('click', () => { if (SP && SP.isLinked()) SP.pause(); startCamera(); });
+    $('cancel').addEventListener('click', () => { stopCamera(); show('start'); });
+    $('play').addEventListener('click', play);
+    $('again').addEventListener('click', play);
 
-    const geenCamera = !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia;
-    function teksten() {
-      if (SP && SP.beschikbaar()) $('koppel').innerHTML = kidsterTaal.t(SP.gekoppeld() ? 'scan.gekoppeld' : 'scan.koppelUitleg');
-      if (geenCamera) $('fout').textContent = kidsterTaal.t('scan.kanNiet');
-      else if ($('fout').textContent) $('fout').textContent = kidsterTaal.t('scan.geenCamera');
+    const noCamera = !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia;
+    function showTexts() {
+      if (SP && SP.isAvailable()) $('link-box').innerHTML = t(SP.isLinked() ? 'scan.linked' : 'scan.linkHint');
+      $('error').textContent = noCamera ? t('scan.noCamera') : cameraDenied ? t('scan.cameraDenied') : '';
     }
-    if (geenCamera) $('scan').disabled = true;
-    teksten();
-    window.addEventListener('kidster-taal', teksten);
-    // Terug uit Spotify zonder koppeling: laat het "speelt"-scherm staan.
-    toon('begin');
+    if (noCamera) $('scan').disabled = true;
+    showTexts();
+    window.addEventListener('kidster-language', showTexts);
+    show('start');
   </script>
 </body>
 </html>
