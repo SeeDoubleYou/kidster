@@ -31,7 +31,9 @@
       'flip.notPlayingDesktop': 'Open Spotify op deze computer en probeer opnieuw, of open het liedje in een nieuw tabblad.',
       'play.counter': 'Liedje {current} van {total}',
       'play.count': '{n} liedjes doen mee',
-      'play.noGroup': 'Kies minstens één groep',
+      'print.count': '{n} kaarten',
+      'print.none': 'Geen kaarten: kies minstens één leeftijd en één taal',
+      'play.noGroup': 'Kies minstens één leeftijd en één taal',
       'play.hintLinked': 'Druk op de knop. Het liedje speelt via Spotify, de titel blijft geheim.',
       'play.hintFlip': 'Druk op de knop en draai je telefoon om. Dan gaat Spotify open, zonder dat iemand de titel ziet.',
       'play.linked': '✅ Spotify is gekoppeld: liedjes spelen af terwijl deze pagina in beeld blijft.',
@@ -62,7 +64,9 @@
       'flip.notPlayingDesktop': 'Open Spotify on this computer and try again, or open the song in a new tab.',
       'play.counter': 'Song {current} of {total}',
       'play.count': '{n} songs in the game',
-      'play.noGroup': 'Pick at least one group',
+      'print.count': '{n} cards',
+      'print.none': 'No cards: pick at least one age and one language',
+      'play.noGroup': 'Pick at least one age and one language',
       'play.hintLinked': 'Press the button. The song plays through Spotify and the title stays secret.',
       'play.hintFlip': 'Press the button and turn your phone over. Spotify opens without anyone seeing the title.',
       'play.linked': '✅ Spotify is linked: songs play while this page stays on screen.',
@@ -88,6 +92,8 @@
     'age.3': '🐣 age 3+',
     'age.5': '⭐ age 5+',
     'age.8': '⭐⭐ age 8+',
+    'language.nl': '🇳🇱 Dutch',
+    'language.en': '🇬🇧 English',
 
     // Home page
     'home.subtitle': 'MUSIC QUIZ',
@@ -143,6 +149,8 @@
     'print.fronts': 'fronts',
     'print.backs': 'backs',
     'print.tip': 'Playing Grab the Mic with Hitster Flying Mic? Measure a regular Hitster card and enter that size, so the cards fit the sleeves. No double-sided printer? Print only the fronts first, put the stack back in and then print only the backs.',
+    'print.filters': 'Which cards do you want to print?',
+    'print.pdfAll': 'The PDF always has all 50 cards. Want fewer? Use Print and save as PDF there.',
     'print.preview': 'This is what the sheets look like 👇',
 
     // Rules page

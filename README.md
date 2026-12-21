@@ -21,7 +21,7 @@ Er zijn drie manieren om de liedjes te spelen:
 | | |
 |---|---|
 | <img src="docs/screenshots/scannen.png" width="200" alt="Kaartje scannen"> | **📷 Kaartje scannen** (`scan.html`). Print de kaartjes en scan de QR-code met de site. Daarna draai je de telefoon om en gaat Spotify open, zonder dat iemand de titel ziet. De QR-codes zijn gewone Spotify-links, dus de camera-app werkt ook (dan zie je wel de titel). |
-| <img src="docs/screenshots/speel-kiezen.png" width="200" alt="Spelen zonder kaartjes"> | **🎲 Spelen zonder kaartjes** (`speel.html`). De telefoon kiest steeds een ander liedje uit de gekozen leeftijden. Na het liedje kies je een kleur met 🎲 en onthul je het antwoord. De stand blijft bewaard, ook als de browser de pagina herlaadt nadat Spotify is geopend. *Start* schudt altijd opnieuw. |
+| <img src="docs/screenshots/speel-kiezen.png" width="200" alt="Spelen zonder kaartjes"> | **🎲 Spelen zonder kaartjes** (`speel.html`). De telefoon kiest steeds een ander liedje uit de gekozen leeftijden en talen (Nederlands, Engels of beide). Na het liedje kies je een kleur met 🎲 en onthul je het antwoord. De stand blijft bewaard, ook als de browser de pagina herlaadt nadat Spotify is geopend. *Start* schudt altijd opnieuw. |
 | <img src="docs/screenshots/speel-draai.png" width="200" alt="Draai je telefoon om"> | **Draai je telefoon om.** Op een telefoon gaat Spotify open zodra hij met het scherm naar beneden ligt (of na 3 seconden). Op een computer gaat Spotify open in een nieuw tabblad. |
 
 **🎧 Spotify Premium koppelen (optioneel).** Op de speelpagina kun je Spotify koppelen. Dan start de site het liedje in je Spotify-app via Spotify Connect en blijft de site zelf in beeld, zonder omdraaien. Dit werkt ook op de scanpagina. Omdat de Spotify-app in Development Mode staat, kunnen maximaal 5 mensen met Premium koppelen. Die voeg je toe in het [Spotify-dashboard](https://developer.spotify.com/dashboard) onder *User Management*. Iedereen anders gebruikt gewoon de Spotify-links.
@@ -30,7 +30,7 @@ Er zijn drie manieren om de liedjes te spelen:
 
 <img src="docs/screenshots/kaarten-printen.png" width="560" alt="Printpagina">
 
-`kaarten.html` maakt de vellen: QR-code op de voorkant, plaatje, titel, artiest en jaartal op de achterkant. Print dubbelzijdig (omslaan langs de lange kant) op 100%. De kaartmaat is in te stellen, zodat de kaartjes ook in de hoesjes van Hitster passen. Er is ook een kant-en-klare [PDF](kidster-kaarten.pdf).
+`kaarten.html` maakt de vellen: QR-code op de voorkant, plaatje, titel, artiest en jaartal op de achterkant. Print dubbelzijdig (omslaan langs de lange kant) op 100%. Je kunt kiezen welke kaarten je print (leeftijd en taal; dezelfde filters als bij spelen zonder kaartjes). De kaartmaat is in te stellen, zodat de kaartjes ook in de hoesjes van Hitster passen. Er is ook een kant-en-klare [PDF](kidster-kaarten.pdf).
 
 ## Bestanden
 
@@ -41,6 +41,7 @@ Alle code (namen en commentaar) is in het Engels. De paginanamen (`speel.html`, 
 - `i18n.js`: Nederlands en Engels. Opent in de taal van de browser (anders Engels); de NL/EN-knop in de menubalk bewaart de keuze in `localStorage` (`kidster-language`). HTML-teksten hebben `data-i18n`: de Nederlandse tekst staat in de pagina, de Engelse in `i18n.js`. Teksten uit JavaScript gaan via `kidsterI18n.t()`.
 - `regels.html`: spelregels, met het basisspel, de speelopties en de variant Grab the Mic.
 - `cards.js`: de 50 liedjes. Elke `spotify`-id is gecontroleerd op open.spotify.com.
+- `filters.js`: filters op leeftijd en taal, gedeeld door `speel.html` en `kaarten.html` (keuze bewaard in localStorage `kidster-filters`).
 - `kaarten.html`: printpagina. `kidster-kaarten.pdf` en `kidster-cards-en.pdf` zijn daar afdrukken van (Nederlands en Engels).
 - `speel.html`: spelen zonder kaartjes.
 - `scan.html`: kaartje scannen. Gebruikt de ingebouwde `BarcodeDetector` als de browser die heeft, anders `vendor/jsQR.js`.

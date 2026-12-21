@@ -14,6 +14,7 @@
     .link-btn { font: inherit; background: none; border: 0; color: #666; text-decoration: underline; cursor: pointer; margin-top: 1rem; }
 
     .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1rem 0 .5rem; }
+    .filters + .filters { margin-top: .6rem; }
     .filter { font: inherit; font-weight: 700; border: 3px solid #e6dfd2; background: #fff; color: var(--ink); border-radius: 999px; padding: .55rem 1rem; cursor: pointer; }
     .filter[aria-pressed="true"] { background: var(--yellow); border-color: #d9ad00; }
     .count { color: #666; margin: .3rem 0 1.2rem; }
@@ -35,7 +36,7 @@
     .card-back .left { left: 1rem; } .card-back .right { right: 1rem; }
     .card-back .year { font-weight: 800; color: #666; margin-top: .3rem; }
   </style>
-  <script src="i18n.js?v=3"></script>
+  <script src="i18n.js?v=4"></script>
 </head>
 <body>
   <main class="big-card">
@@ -50,6 +51,10 @@
           <button class="filter" data-age="3" aria-pressed="true" data-i18n="age.3">🐣 vanaf 3</button>
           <button class="filter" data-age="5" aria-pressed="true" data-i18n="age.5">⭐ vanaf 5</button>
           <button class="filter" data-age="8" aria-pressed="true" data-i18n="age.8">⭐⭐ vanaf 8</button>
+        </div>
+        <div class="filters">
+          <button class="filter" data-language="nl" aria-pressed="true" data-i18n="language.nl">🇳🇱 Nederlands</button>
+          <button class="filter" data-language="en" aria-pressed="true" data-i18n="language.en">🇬🇧 Engels</button>
         </div>
         <p class="count" id="count"></p>
         <button class="btn btn-green" id="start" data-i18n="play.start">▶ Start</button>
@@ -98,7 +103,8 @@
     </div>
   </main>
 
-  <script src="cards.js?v=2"></script>
+  <script src="cards.js?v=3"></script>
+  <script src="filters.js?v=1"></script>
   <script src="spotify.js?v=4"></script>
   <script src="player.js?v=1"></script>
   <script>
@@ -112,15 +118,9 @@
     let phase = 'choose'; // choose | ready | played | answer | done
     const SCREENS = ['choose', 'ready', 'played', 'answer', 'done'];
 
-    function selectedAges() {
-      return [...document.querySelectorAll('.filter')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => +b.dataset.age);
-    }
-    function cardsForFilter() {
-      const ages = selectedAges();
-      return CARDS.filter((c) => ages.includes(c.age));
-    }
+    let total = 0;      // songs in this game
     function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ filters: selectedAges(), deck, current: current && current.number, phase }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ deck, total, current: current && current.number, phase }));
     }
     function load() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (_) { return {}; }
@@ -137,20 +137,16 @@
       window.scrollTo(0, 0);
     }
     function showCounter() {
-      const total = cardsForFilter().length;
       const text = t('play.counter', { current: total - deck.length, total });
       ['counter', 'counter2', 'counter3'].forEach((id) => { $(id).textContent = text; });
     }
 
     function showCount() {
-      const n = cardsForFilter().length;
+      const n = kidsterFilters.cards().length;
       $('count').textContent = n ? t('play.count', { n }) : t('play.noGroup');
       $('start').disabled = n === 0;
     }
-    document.querySelectorAll('.filter').forEach((b) => b.addEventListener('click', () => {
-      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
-      showCount();
-    }));
+    kidsterFilters.init(showCount);
 
     kidsterColorDie($('color-btn'), $('color'));
     function next() {
@@ -214,20 +210,18 @@
 
     // Start always begins again with all selected songs, freshly shuffled.
     // (Reloading the page during a game does continue where you were.)
-    function newDeck() { deck = shuffle(cardsForFilter().map((c) => c.number)); next(); }
+    function newDeck() { deck = shuffle(kidsterFilters.cards().map((c) => c.number)); total = deck.length; next(); }
     $('start').addEventListener('click', newDeck);
     $('reshuffle').addEventListener('click', newDeck);
 
     const previous = load();
-    if (Array.isArray(previous.filters)) {
-      document.querySelectorAll('.filter').forEach((b) => b.setAttribute('aria-pressed', previous.filters.includes(+b.dataset.age) ? 'true' : 'false'));
-    }
     showCount();
 
     // Continue where we were (for example when the browser reloads the page after Spotify).
     const resume = previous.current && CARDS.find((c) => c.number === previous.current);
     if (resume && Array.isArray(previous.deck) && ['ready', 'played', 'answer'].includes(previous.phase)) {
       deck = previous.deck;
+      total = previous.total || deck.length + 1; // older saved games have no total
       current = resume;
       showCounter();
       if (previous.phase === 'answer') reveal();
