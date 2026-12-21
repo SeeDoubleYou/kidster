@@ -19,8 +19,25 @@
     .error:empty { display: none; }
     .link-btn { font: inherit; background: none; border: 0; color: #666; text-decoration: underline; cursor: pointer; margin-top: 1rem; }
     .link-box { margin-top: 1.4rem; color: #555; font-size: .95rem; line-height: 1.4; }
+
+    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1.4rem 0 0; font-size: .9rem; }
+    .modes[hidden] { display: none; }
+    .mode { font: inherit; font-weight: 700; border: 3px solid #e6dfd2; background: #fff; color: var(--ink); border-radius: 18px; padding: .6rem .5rem; cursor: pointer; }
+    .mode[aria-pressed="true"] { background: var(--yellow); border-color: #d9ad00; }
+
+    /* The clip player: Spotify's embed lies completely under a cover, so nothing of it shows. */
+    #preview-box { position: relative; height: 80px; border-radius: 14px; overflow: hidden; margin: 0 0 1rem; background: var(--cream); }
+    #preview-box[hidden] { display: none; }
+    #preview-box iframe { display: block; border: 0; pointer-events: none; }
+    .preview-cover { position: absolute; inset: 0; z-index: 1; background: var(--cream); border-radius: 14px;
+      display: flex; align-items: center; gap: .7rem; padding: 0 1rem; text-align: left; font-weight: 800; }
+    .preview-cover .note { font-size: 2rem; }
+    .preview-cover .bar { flex: 1; height: 10px; border-radius: 99px; background: #e6dfd2; overflow: hidden; }
+    .preview-cover .bar div { height: 100%; width: 0; background: var(--green, #2bb673); transition: width .25s linear; }
+    .preview-tap { color: #555; font-weight: 700; margin: -.4rem 0 1rem; }
+    body.preview-mode .card-icon { display: none; }
   </style>
-  <script src="i18n.js?v=10"></script>
+  <script src="i18n.js?v=11"></script>
 </head>
 <body>
   <main class="big-card">
@@ -43,10 +60,17 @@
         <button class="link-btn" id="cancel" data-i18n="scan.cancel">Annuleren</button>
       </section>
 
+      <!-- Clip player (clip mode only), shown on the found and playing screens -->
+      <div id="preview-box" hidden>
+        <div class="preview-embed"></div>
+        <div class="preview-cover" aria-hidden="true"><span class="note">🎵</span><div class="bar"><div id="preview-progress"></div></div></div>
+      </div>
+      <p class="preview-tap" id="preview-tap" hidden data-i18n="play.previewTap">Hoor je niks? Druk op 🔁 Nog eens, of kies hieronder 🎧 Hele liedje.</p>
+
       <!-- 3. Found (without a Spotify link) -->
       <section class="screen" id="found" hidden>
         <div class="card-icon"><div>🎵</div></div>
-        <p class="hint" data-i18n="scan.found">Gevonden! Druk op de knop en draai je telefoon om. Dan gaat Spotify open, zonder dat iemand de titel ziet.</p>
+        <p class="hint" id="found-hint"></p>
         <button class="btn btn-green" id="play" data-i18n="scan.play">🎵 Speel liedje</button>
       </section>
 
@@ -60,22 +84,61 @@
         <div style="height:.6rem"></div>
         <button class="btn btn-green" id="next" data-i18n="scan.next">📷 Volgend kaartje</button>
       </section>
+
+      <!-- Whole song or clip; can be switched at any time -->
+      <div class="modes" id="modes">
+        <button class="mode" data-mode="full" aria-pressed="true" data-i18n="play.modeFull">🎧 Hele liedje</button>
+        <button class="mode" data-mode="preview" aria-pressed="false" data-i18n="play.modePreview">⏱️ Stukje (30 sec)</button>
+      </div>
     </div>
   </main>
 
   <script src="spotify.js?v=4"></script>
   <script src="player.js?v=1"></script>
+  <script src="preview.js?v=3"></script>
   <script src="vendor/jsQR.js"></script>
   <script>
     const $ = (id) => document.getElementById(id);
     const t = (key) => kidsterI18n.t(key);
     const SP = window.kidsterSpotify;
     let stream = null, scanning = false, track = null, cameraDenied = false;
+    let phase = 'start';
 
     function show(screen) {
+      phase = screen;
       ['start', 'camera', 'found', 'playing'].forEach((s) => { $(s).hidden = s !== screen; });
+      $('modes').hidden = screen === 'camera';
+      if (screen !== 'playing') $('preview-progress').style.width = '0';
+      showClip();
       window.scrollTo(0, 0);
     }
+
+    // Whole song or 30-second clip (same choice as on the play page).
+    let mode = kidsterPreview.getMode();
+    const isPreview = () => mode === 'preview';
+    function showClip() {
+      const clip = isPreview() && !!track && (phase === 'found' || phase === 'playing');
+      $('preview-box').hidden = !clip;
+      if (!clip) { $('preview-tap').hidden = true; kidsterPreview.pause(); }
+      if (clip) kidsterPreview.load(track);
+    }
+    function showMode() {
+      document.querySelectorAll('.mode').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+      document.body.classList.toggle('preview-mode', isPreview());
+      $('found-hint').textContent = t(isPreview() ? 'scan.foundPreview' : 'scan.found');
+      showTexts();
+      if (!isPreview() && SP && SP.isLinked() && phase === 'playing') SP.pause();
+      showClip();
+    }
+    document.querySelectorAll('.mode').forEach((b) => b.addEventListener('click', () => {
+      mode = b.dataset.mode;
+      kidsterPreview.setMode(mode);
+      showMode();
+    }));
+    kidsterPreview.init($('preview-box'), ({ progress }) => {
+      if (progress != null && phase === 'playing') $('preview-progress').style.width = (progress * 100) + '%';
+      $('preview-tap').hidden = true;
+    });
 
     // Get the Spotify track id from the QR code (open.spotify.com/track/… or spotify:track:…).
     function trackId(text) {
@@ -145,28 +208,44 @@
       stopCamera();
       track = id;
       if (navigator.vibrate) navigator.vibrate(80);
-      if (SP && SP.isLinked()) play(); // linked: play right away, the site stays on screen
+      if (isPreview()) { show('found'); playClip(true); } // try right away; else a tap on Play
+      else if (SP && SP.isLinked()) play(); // linked: play right away, the site stays on screen
       else show('found');              // not linked: opening Spotify needs a tap first
     }
 
+    // Clip mode: plays on this page. After scanning (no tap) the browser may refuse; then the
+    // found screen stays with its Play button.
+    function playClip(afterScan) {
+      $('preview-progress').style.width = '0';
+      if (!afterScan) show('playing');
+      const id = track;
+      kidsterPreview.play(id).then((ok) => {
+        if (id !== track) return;
+        if (ok && phase === 'found') show('playing');
+        else if (!ok && phase === 'playing') $('preview-tap').hidden = false;
+      });
+    }
+
     function play() {
+      if (isPreview()) { playClip(false); return; }
       kidsterPlay({ spotify: track }, { back: () => show('playing') });
     }
 
     $('scan').addEventListener('click', startCamera);
     $('next').addEventListener('click', () => { if (SP && SP.isLinked()) SP.pause(); startCamera(); });
     $('cancel').addEventListener('click', () => { stopCamera(); show('start'); });
+    $('next').addEventListener('click', () => kidsterPreview.pause());
     $('play').addEventListener('click', play);
     $('again').addEventListener('click', play);
 
     const noCamera = !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia;
     function showTexts() {
-      if (SP && SP.isAvailable()) $('link-box').innerHTML = t(SP.isLinked() ? 'scan.linked' : 'scan.linkHint');
+      if (SP && SP.isAvailable()) $('link-box').innerHTML = isPreview() ? '' : t(SP.isLinked() ? 'scan.linked' : 'scan.linkHint');
       $('error').textContent = noCamera ? t('scan.noCamera') : cameraDenied ? t('scan.cameraDenied') : '';
     }
     if (noCamera) $('scan').disabled = true;
-    showTexts();
-    window.addEventListener('kidster-language', showTexts);
+    showMode();
+    window.addEventListener('kidster-language', showMode);
     show('start');
   </script>
 </body>

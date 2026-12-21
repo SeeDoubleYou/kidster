@@ -54,7 +54,14 @@
     return ready;
   }
 
+  // Whole song ('full') or clip ('preview'): one choice for the play page and the scan page.
+  const MODE_KEY = 'kidster-playback';
+  function getMode() { try { return localStorage.getItem(MODE_KEY) === 'preview' ? 'preview' : 'full'; } catch (_) { return 'full'; } }
+
   window.kidsterPreview = {
+    getMode,
+    setMode(mode) { try { localStorage.setItem(MODE_KEY, mode); } catch (_) { /* private window */ } },
+
     // container: an element with a .preview-embed child (replaced by Spotify's iframe).
     // stateCallback({ playing, progress }) is called while the clip plays.
     init(container, stateCallback) { box = container; onState = stateCallback || onState; },
