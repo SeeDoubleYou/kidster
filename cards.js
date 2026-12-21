@@ -1,8 +1,8 @@
-// The 50 Kidster cards.
+// The 100 Kidster cards.
 // spotify: track id (checked on open.spotify.com). year: release year; for Disney songs, the year of the film.
 // group: true when more than one artist sings (duets too), for the green task.
 // age: 3 = also for age 3, 5 = from age 5, 8 = from age 8.
-// language: the language that is sung, when it is not Dutch ('en' English, 'es' Spanish); see cardLanguage.
+// language: the language that is sung, when it is not Dutch ('en' English, 'es' Spanish, 'ko' Korean); see cardLanguage.
 // title, artist and source are shown as is; i18n.js translates some sources (film names) to English.
 const CARDS = [
   { number: 1, emoji: '🎤', title: 'Golden', artist: 'HUNTR/X', year: 2025, source: 'KPop Demon Hunters', group: true, age: 5, language: 'en', spotify: '5Cp75TUMrHF6c8xbhdligS' },
@@ -55,6 +55,56 @@ const CARDS = [
   { number: 48, emoji: '🏠', title: 'Mag ik dan bij jou', artist: 'Claudia de Breij', year: 2011, group: false, age: 8, spotify: '6jXoII9HpQpBvs4mxA7EGT' },
   { number: 49, emoji: '🌙', title: 'In de maneschijn', artist: 'Juf Roos', year: 2015, group: false, age: 3, spotify: '686CeHyFm4tnwJnaaFps6m' },
   { number: 50, emoji: '💦', title: 'Waterval', artist: 'K3', year: 2021, group: true, age: 3, spotify: '6Y3VGa2XlHkuJnSRCuyCIr' },
+  { number: 51, emoji: '👩‍👧', title: 'Heyah Mama', artist: 'K3', year: 1999, group: true, age: 3, spotify: '4RHsbY8e24Z52CQ4SMZzpM' },
+  { number: 52, emoji: '🍗', title: 'Steve\'s Lava Chicken', artist: 'Jack Black', year: 2025, source: 'Minecraft-film', group: false, age: 5, language: 'en', spotify: '2n5sAzeWh5LqnV9cGBjgGr' },
+  { number: 53, emoji: '🌟', title: 'Stralend', artist: 'Kenny B (Tamatoa)', year: 2016, source: 'Vaiana', group: false, age: 5, spotify: '3Ol2Mwq7bOlwIsbez2YB7c' },
+  { number: 54, emoji: '🎩', title: 'Hoedje van papier', artist: 'Juf Roos', year: 2020, group: false, age: 3, spotify: '0tLtQw855TfaVy8CjnRDZm' },
+  { number: 55, emoji: '🍎', title: 'APT.', artist: 'ROSÉ & Bruno Mars', year: 2024, group: true, age: 8, language: 'en', spotify: '5vNRhkKd0yEAg8suGBpjeY' },
+  { number: 56, emoji: '🤸', title: 'ZiggZagg', artist: 'Kinderen voor Kinderen', year: 2023, source: 'Koningsspelen', group: true, age: 5, spotify: '1wQDlVfKgSBZs4IVn1X2Fk' },
+  { number: 57, emoji: '🐻', title: 'Als je van beren leren kan', artist: 'Baloe en Mowgli', year: 1967, source: 'Jungle Boek', group: true, age: 5, spotify: '45pRhL0kqZhXlsD3bqwpuP' },
+  { number: 58, emoji: '🐊', title: 'De kleine krokodil', artist: 'Snappie', year: 2005, group: false, age: 3, spotify: '3rY7YRIa7aYF4OGATXeCEO' },
+  { number: 59, emoji: '🍑', title: 'Peaches', artist: 'Jack Black', year: 2023, source: 'Super Mario Bros. Film', group: false, age: 5, language: 'en', spotify: '4w9soAM7IrmYDhSXLp14p6' },
+  { number: 60, emoji: '💪', title: 'Sterk zijn', artist: 'Jeske van de Staak (Luisa)', year: 2021, source: 'Encanto', group: false, age: 8, spotify: '3ReXMmRArd146HpiOAAXOq' },
+  { number: 61, emoji: '🐻‍❄️', title: 'Ik zag twee beren', artist: 'K3', year: 2005, group: true, age: 3, spotify: '1QXxlq8lzHskTEEd7i2JSg' },
+  { number: 62, emoji: '🕶️', title: 'Uptown Funk', artist: 'Mark Ronson & Bruno Mars', year: 2014, group: true, age: 8, language: 'en', spotify: '32OlwWuMpZ6b0aN2RZOeMS' },
+  { number: 63, emoji: '🐒', title: 'Ik ben net als jij', artist: 'Willem Duyn (Koning Lowietje)', year: 1967, source: 'Jungle Boek', group: false, age: 5, spotify: '4iZOUiDRtq471kosN93NL6' },
+  { number: 64, emoji: '🐘', title: 'De Bumba dans', artist: 'Bumba', year: 2017, group: false, age: 3, spotify: '1unMxM7T6sm662q5MMiXa2' },
+  { number: 65, emoji: '🐕', title: 'Who Let the Dogs Out', artist: 'Baha Men', year: 2000, group: true, age: 5, language: 'en', spotify: '1H5tvpoApNDxvxDexoaAUo' },
+  { number: 66, emoji: '🦸‍♀️', title: 'Ik ben Mega Mindy', artist: 'Mega Mindy', year: 2007, source: 'tv-serie', group: false, age: 5, spotify: '5M8jyKEdA2Uox93VcgOvjV' },
+  { number: 67, emoji: '🧞', title: 'Zo\'n vriend als ik', artist: 'Pierre Bokma (Geest)', year: 1992, source: 'Aladdin', group: false, age: 5, spotify: '1L7ICGp2nqum9868UEW8SN' },
+  { number: 68, emoji: '🔴', title: 'Op een grote paddenstoel', artist: 'Juf Roos', year: 2016, group: false, age: 3, spotify: '0CWyrd9OO1bJ5L4qLwlqai' },
+  { number: 69, emoji: '🐴', title: 'Gangnam Style', artist: 'PSY', year: 2012, group: false, age: 8, language: 'ko', spotify: '03UrZgTINDqvnUMbbIMhql' },
+  { number: 70, emoji: '🌀', title: 'Pasapas', artist: 'Kinderen voor Kinderen', year: 2019, source: 'Koningsspelen', group: true, age: 5, spotify: '7G7xDVo2PIUOJVipYbe3bV' },
+  { number: 71, emoji: '🤠', title: 'Ik ben jouw beste vriend', artist: 'Huub van der Lubbe', year: 1995, source: 'Toy Story', group: false, age: 5, spotify: '3Ju5gXsgix8ycRfxmiBIep' },
+  { number: 72, emoji: '🐥', title: 'Het kuikentje Piep', artist: 'Pulcino Pio', year: 2012, group: false, age: 3, spotify: '7bFC7xKBPosrvZuB3X4soT' },
+  { number: 73, emoji: '👻', title: 'Ghostbusters', artist: 'Ray Parker Jr.', year: 1984, source: 'Ghostbusters', group: false, age: 8, language: 'en', spotify: '3m0y8qLoznUYi73SUBP8GI' },
+  { number: 74, emoji: '🥕', title: 'Als ik ouder ben', artist: 'Carlo Boszhard (Olaf)', year: 2019, source: 'Frozen 2', group: false, age: 5, spotify: '4VaioLTc8leJEkhalaltAD' },
+  { number: 75, emoji: '🧸', title: 'Kuma hé', artist: 'K3', year: 2005, group: true, age: 5, spotify: '4haYgn0RrZHjoghwVensEE' },
+  { number: 76, emoji: '⭐', title: 'Ik ben een ster', artist: 'Cast van Wish', year: 2023, source: 'Wish', group: true, age: 5, spotify: '02dVu4j7dviLk3EuyXtoJ9' },
+  { number: 77, emoji: '🙌', title: 'YMCA', artist: 'Village People', year: 1978, group: true, age: 5, language: 'en', spotify: '3PR0Y4RokWNXUOxg7qQPi1' },
+  { number: 78, emoji: '✈️', title: 'In een vliegmachine', artist: 'Nijntje', year: 2021, group: false, age: 3, spotify: '2M3fT7nC73FAEjmn8SvZZx' },
+  { number: 79, emoji: '🧥', title: 'Winterjas', artist: 'JOB', year: 2025, group: false, age: 8, spotify: '0fp3KUWXNSFSwg37hahuit' },
+  { number: 80, emoji: '🎸', title: 'Un poco loco', artist: 'Miguel en Héctor', year: 2017, source: 'Coco', group: true, age: 5, spotify: '35MHNTNYkhKoMJF4a4aQ0d' },
+  { number: 81, emoji: '🪄', title: 'Toveren', artist: 'K3', year: 2002, group: true, age: 3, spotify: '7afjd8qb3y6ksAIkVw6OZq' },
+  { number: 82, emoji: '🪩', title: 'Dancing Queen', artist: 'ABBA', year: 1976, group: true, age: 8, language: 'en', spotify: '4vSuothg7NLVAeKNY3oSw4' },
+  { number: 83, emoji: '🤝', title: 'Zij aan zij', artist: 'Kinderen voor Kinderen', year: 2021, source: 'Koningsspelen', group: true, age: 5, spotify: '5QGGDdqiTjGA8u8TS1xQRI' },
+  { number: 84, emoji: '🦵', title: 'Hokey pokey', artist: 'Juf Roos', year: 2016, group: false, age: 3, spotify: '08q4tuqqWZjpzFhmEHqTZL' },
+  { number: 85, emoji: '🧛', title: 'Your Idol', artist: 'Saja Boys', year: 2025, source: 'KPop Demon Hunters', group: true, age: 8, language: 'en', spotify: '1I37Zz2g3hk9eWxaNkj031' },
+  { number: 86, emoji: '🐧', title: 'De pinguïndans', artist: 'Schiffie & Co', year: 2009, group: false, age: 5, spotify: '3oBm6wJmgi8EY5cGy18MEY' },
+  { number: 87, emoji: '☂️', title: 'Superkwalikwanti\u00ADviaextra\u00ADquasiotisch', artist: 'Mary Poppins en Bert', year: 1964, source: 'Mary Poppins', group: true, age: 8, spotify: '2K382qNarDneDtRVJYml2p' },
+  { number: 88, emoji: '☕', title: 'Ik ben een kopje', artist: 'Minidisco', year: 2015, group: true, age: 3, spotify: '76vfW1nPKm28AKn2H5AqM3' },
+  { number: 89, emoji: '🧌', title: 'All Star', artist: 'Smash Mouth', year: 1999, source: 'Shrek', group: false, age: 8, language: 'en', spotify: '2P1ZqQq8rQtmV7BLZ0Junn' },
+  { number: 90, emoji: '👑', title: 'Wacht maar tot ik koning ben', artist: 'Simba, Nala en Zazu', year: 1994, source: 'De Leeuwenkoning', group: true, age: 5, spotify: '0gS63AnnEsEH12y5u8n1Ae' },
+  { number: 91, emoji: '⛵', title: 'Schipper mag ik overvaren', artist: 'K3', year: 2005, group: true, age: 3, spotify: '4SwLWXLsELrg9VdsXEbYfR' },
+  { number: 92, emoji: '🐵', title: 'Dance Monkey', artist: 'Tones And I', year: 2019, group: false, age: 8, language: 'en', spotify: '2N8m6CYs74qQO4mjVcXO30' },
+  { number: 93, emoji: '🤾', title: 'Hupsakee!', artist: 'Kinderen voor Kinderen', year: 2016, source: 'Koningsspelen', group: true, age: 5, spotify: '7pXiqvF1YAmAGohFzpqXbM' },
+  { number: 94, emoji: '🏋️', title: 'Ochtendgymnastiek', artist: 'Samson & Gert', year: 1997, group: true, age: 5, spotify: '2rxmKecLx6jH3INIaBOKVr' },
+  { number: 95, emoji: '🥁', title: 'We Will Rock You', artist: 'Queen', year: 1977, group: false, age: 8, language: 'en', spotify: '2ELSVi4kwWOXgxiIC592tJ' },
+  { number: 96, emoji: '🌊', title: 'Wordt het nog beter dan dit?', artist: 'Vaiana en haar vrienden', year: 2024, source: 'Vaiana 2', group: true, age: 5, spotify: '0SRPHDRa1kbskmrQH0UJDf' },
+  { number: 97, emoji: '💋', title: 'Kusjesdag', artist: 'K3', year: 2007, group: true, age: 3, spotify: '0LdP6xbXagB3No9jy9RjUY' },
+  { number: 98, emoji: '🕹️', title: 'Arcade', artist: 'Duncan Laurence', year: 2019, source: 'Songfestival', group: false, age: 8, language: 'en', spotify: '1Xi84slp6FryDSCbzq4UCD' },
+  { number: 99, emoji: '🤪', title: 'Ya ya yippee', artist: 'K3', year: 2006, group: true, age: 5, spotify: '2iaaSfRYQ3aWRR22MzoQUR' },
+  { number: 100, emoji: '👯‍♀️', title: 'Shake It Off', artist: 'Taylor Swift', year: 2014, group: false, age: 8, language: 'en', spotify: '1CiVz2WkmZRwhU3A6J2Gjz' },
 ];
 
 // Language group for the filters: 'nl' for Dutch songs, 'en' for English (and the odd other language).
