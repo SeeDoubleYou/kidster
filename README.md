@@ -1,6 +1,6 @@
 # Kidster
 
-Een muziekquiz met 100 kinderliedjes, voor kinderen van 3 tot 10 jaar samen met de grote mensen. Raad het liedje en doe de opdracht van de kleur. Je hebt alleen een telefoon met Spotify nodig. Heb je Hitster Flying Mic, dan kun je ook de variant **Grab the Mic** spelen, met de vliegende microfoon.
+Een muziekquiz met 127 kinderliedjes, voor kinderen van 3 tot 10 jaar samen met de grote mensen. Raad het liedje en doe de opdracht van de kleur. Je hebt alleen een telefoon met Spotify nodig. Heb je Hitster Flying Mic, dan kun je ook de variant **Grab the Mic** spelen, met de vliegende microfoon.
 
 Live: https://seedoubleyou.dev/kidster/
 
@@ -40,7 +40,7 @@ Alle code (namen en commentaar) is in het Engels. De paginanamen (`speel.html`, 
 - `index.html`, `app.js`, `style.css`: startpagina en gedeelde stijl.
 - `i18n.js`: Nederlands en Engels. Opent in de taal van de browser (anders Engels); de NL/EN-knop in de menubalk bewaart de keuze in `localStorage` (`kidster-language`). HTML-teksten hebben `data-i18n`: de Nederlandse tekst staat in de pagina, de Engelse in `i18n.js`. Teksten uit JavaScript gaan via `kidsterI18n.t()`.
 - `regels.html`: spelregels, met het basisspel, de speelopties en de variant Grab the Mic.
-- `cards.js`: de 100 liedjes. Elke `spotify`-id is gecontroleerd op open.spotify.com (en speelbaar in Nederland).
+- `cards.js`: alle liedjes. Elke `spotify`-id is gecontroleerd op open.spotify.com (en speelbaar in Nederland).
 - `filters.js`: filters op leeftijd en taal, gedeeld door `speel.html` en `kaarten.html` (keuze bewaard in localStorage `kidster-filters`).
 - `kaarten.html`: printpagina.
 - `speel.html`: spelen zonder kaartjes.

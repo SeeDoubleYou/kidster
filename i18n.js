@@ -97,7 +97,7 @@
 
     // Home page
     'home.subtitle': 'MUSIC QUIZ',
-    'home.intro': '100 children’s songs for kids aged 3 to 10. Guess the song and do the task for the colour!',
+    'home.intro': '127 children’s songs for kids aged 3 to 10. Guess the song and do the task for the colour!',
     'home.intro2': 'Play with printed cards or without, just with your phone. Got Hitster Flying Mic? Then play <b>Grab the Mic</b> and catch the flying microphone.',
     'home.pink': '<b>🩷 Pink</b>What is the song called?',
     'home.blue': '<b>💙 Blue</b>Who sings it?',
@@ -155,7 +155,7 @@
     'rules.tabTitle': 'Kidster – rules',
     'rules.body': `
   <h1>📖 Rules</h1>
-  <p class="sub"><b>Kidster</b>: a music quiz with 100 children’s songs, for kids aged 3 to 10 together with the grown-ups. All you need is a phone with Spotify. Got Hitster Flying Mic? Then you can also play the <b>Grab the Mic</b> variant, with the flying microphone.</p>
+  <p class="sub"><b>Kidster</b>: a music quiz with 127 children’s songs, for kids aged 3 to 10 together with the grown-ups. All you need is a phone with Spotify. Got Hitster Flying Mic? Then you can also play the <b>Grab the Mic</b> variant, with the flying microphone.</p>
   <p class="sub">Most songs are Dutch children’s songs, mixed with well-known songs from Disney films, KPop Demon Hunters and the charts.</p>
 
   <h2>What do you need?</h2>
@@ -251,7 +251,7 @@
     'tv-serie': 'TV series', 'De Leeuwenkoning': 'The Lion King', 'Verschrikkelijke Ikke 2': 'Despicable Me 2',
     'De kleine zeemeermin': 'The Little Mermaid', 'De Smurfen': 'The Smurfs',
     'Jungle Boek': 'The Jungle Book', 'Minecraft-film': 'A Minecraft Movie', 'Super Mario Bros. Film': 'The Super Mario Bros. Movie',
-    'Koningsspelen': 'King’s Games',
+    'Koningsspelen': 'King’s Games', 'Belle en het Beest': 'Beauty and the Beast', 'Assepoester': 'Cinderella',
   };
 
   function browserLanguage() {
