@@ -1,6 +1,6 @@
 # Kidster
 
-Een muziekquiz met 127 kinderliedjes, voor kinderen van 3 tot 10 jaar samen met de grote mensen. Raad het liedje en doe de opdracht van de kleur. Je hebt alleen een telefoon met Spotify nodig. Heb je Hitster Flying Mic, dan kun je ook de variant **Grab the Mic** spelen, met de vliegende microfoon.
+Een muziekquiz met 133 kinderliedjes, voor kinderen van 3 tot 10 jaar samen met de grote mensen. Raad het liedje en doe de opdracht van de kleur. Je hebt alleen een telefoon met Spotify nodig. Heb je Hitster Flying Mic, dan kun je ook de variant **Grab the Mic** spelen, met de vliegende microfoon.
 
 Live: https://seedoubleyou.dev/kidster/
 

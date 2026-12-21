@@ -132,6 +132,12 @@ const CARDS = [
   { number: 125, emoji: '🦸', title: 'Superman', artist: 'Minidisco', year: 2005, group: true, age: 3, spotify: '7Ld5KHdbo5wdNVBq3xyqeT' },
   { number: 126, emoji: '🎃', title: 'Bibbidi-bobbidi-boe', artist: 'Henny Orri (de goede fee)', year: 1950, source: 'Assepoester', group: false, age: 5, spotify: '6EKwr1NYNZuow970gnPtGw' },
   { number: 127, emoji: '🧞‍♀️', title: 'Een nieuw begin', artist: 'Aladdin en Jasmine', year: 1992, source: 'Aladdin', group: true, age: 8, spotify: '6fMGW5QdJp7sDgWugFJOQB' },
+  { number: 128, emoji: '👱‍♀️', title: 'Barbie Girl', artist: 'Aqua', year: 1997, group: true, age: 8, language: 'en', spotify: '5ZrDlcxIDZyjOzHdYW1ydr' },
+  { number: 129, emoji: '🔵', title: 'Blue (Da Ba Dee)', artist: 'Eiffel 65', year: 1998, group: false, age: 8, language: 'en', spotify: '7lMIJ4EFWRVoAIPDpeGyM3' },
+  { number: 130, emoji: '🏴‍☠️', title: 'Piet Piraat', artist: 'Piet Piraat', year: 2005, source: 'tv-serie', group: false, age: 3, spotify: '060qebbBFxbS9FCXZXvAPk' },
+  { number: 131, emoji: '🐡', title: 'Blub, ik ben een vis', artist: 'K3', year: 2001, group: true, age: 3, spotify: '4p6leLqwh6Xkt92hx3a4gv' },
+  { number: 132, emoji: '🦝', title: 'I Like to Move It', artist: 'Reel 2 Real & The Mad Stuntman', year: 1993, source: 'Madagascar', group: true, age: 5, language: 'en', spotify: '63kHIC2eyDSj068iEGe40s' },
+  { number: 133, emoji: '🐇', title: 'Try Everything', artist: 'Shakira', year: 2016, source: 'Zootropolis', group: false, age: 5, language: 'en', spotify: '67Yfu97e4fbf2jKmRzaB6I' },
 ];
 
 // Language group for the filters: 'nl' for Dutch songs, 'en' for English (and the odd other language).
