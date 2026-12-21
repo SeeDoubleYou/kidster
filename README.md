@@ -24,6 +24,8 @@ Er zijn drie manieren om de liedjes te spelen:
 | <img src="docs/screenshots/speel-kiezen.png" width="200" alt="Spelen zonder kaartjes"> | **🎲 Spelen zonder kaartjes** (`speel.html`). De telefoon kiest steeds een ander liedje uit de gekozen leeftijden en talen (Nederlands, Engels of beide). Na het liedje kies je een kleur met 🎲 en onthul je het antwoord. De stand blijft bewaard, ook als de browser de pagina herlaadt nadat Spotify is geopend. *Start* schudt altijd opnieuw. |
 | <img src="docs/screenshots/speel-draai.png" width="200" alt="Draai je telefoon om"> | **Draai je telefoon om.** Op een telefoon gaat Spotify open zodra hij met het scherm naar beneden ligt (of na 3 seconden). Op een computer gaat Spotify open in een nieuw tabblad. |
 
+**⏱️ Hele liedje of stukje.** Op de speelpagina kies je hoe het liedje klinkt. *Hele liedje* opent Spotify (of speelt via de koppeling hieronder). *Stukje (30 sec)* speelt een fragment van 30 seconden op de pagina zelf, via de officiële ingesloten Spotify-speler, zonder account of app. Een vlak ligt over de titel; alleen de afspeelknop van Spotify blijft zichtbaar, voor browsers (Safari) die de site de speler niet zelf laten starten.
+
 **🎧 Spotify Premium koppelen (optioneel).** Op de speelpagina kun je Spotify koppelen. Dan start de site het liedje in je Spotify-app via Spotify Connect en blijft de site zelf in beeld, zonder omdraaien. Dit werkt ook op de scanpagina. Omdat de Spotify-app in Development Mode staat, kunnen maximaal 5 mensen met Premium koppelen. Die voeg je toe in het [Spotify-dashboard](https://developer.spotify.com/dashboard) onder *User Management*. Iedereen anders gebruikt gewoon de Spotify-links.
 
 ## Kaarten printen
@@ -46,6 +48,7 @@ Alle code (namen en commentaar) is in het Engels. De paginanamen (`speel.html`, 
 - `speel.html`: spelen zonder kaartjes.
 - `scan.html`: kaartje scannen. Gebruikt de ingebouwde `BarcodeDetector` als de browser die heeft, anders `vendor/jsQR.js`.
 - `player.js`: het omdraai-scherm, het openen van Spotify en de kleurendobbelsteen.
+- `preview.js`: de stukje-modus (Spotify iFrame API, stopt na 30 seconden).
 - `spotify.js`: optionele Spotify-koppeling (OAuth met PKCE, geen server nodig). De Client ID staat bovenin. De Redirect URI in het dashboard moet `https://seedoubleyou.dev/kidster/speel.html` zijn.
 - `vendor/`: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) en [jsQR](https://github.com/cozmo/jsQR) (Apache 2.0).
 - `docs/screenshots/`: de plaatjes in deze README.
