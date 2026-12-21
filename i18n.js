@@ -133,6 +133,7 @@
     'play.reveal': '👀 Reveal',
     'play.next': '⏭ Next song',
     'play.other': '🎲 Choose other songs',
+    'play.settings': '⚙️ Start over or change settings',
     'play.done': 'All songs played!',
     'play.doneIntro': 'Great listening. Again?',
     'play.reshuffle': '🔀 Shuffle again',

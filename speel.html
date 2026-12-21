@@ -54,7 +54,7 @@
     .preview-tap { color: #555; font-weight: 700; margin: -.4rem 0 1rem; }
     body.preview-mode .card-icon { display: none; }
   </style>
-  <script src="i18n.js?v=8"></script>
+  <script src="i18n.js?v=9"></script>
 </head>
 <body>
   <main class="big-card">
@@ -101,6 +101,7 @@
         <div class="card-icon"><div>🎵</div></div>
         <p class="hint" id="play-hint"></p>
         <button class="btn btn-green" id="play" data-i18n="play.play">🎵 Speel liedje</button>
+        <button class="link-btn to-choose" data-i18n="play.settings">⚙️ Opnieuw beginnen of instellingen wijzigen</button>
       </section>
 
       <!-- 3. Back from Spotify -->
@@ -114,6 +115,7 @@
           <button class="btn btn-yellow" id="again" data-i18n="play.again">🔁 Nog eens</button>
           <button class="btn btn-pink" id="reveal" data-i18n="play.reveal">👀 Onthul</button>
         </div>
+        <button class="link-btn to-choose" data-i18n="play.settings">⚙️ Opnieuw beginnen of instellingen wijzigen</button>
       </section>
 
       <!-- 4. Answer -->
@@ -121,7 +123,7 @@
         <p class="counter" id="counter3"></p>
         <div class="card-back" id="card"></div>
         <button class="btn btn-green" id="next" data-i18n="play.next">⏭ Volgend liedje</button>
-        <button class="link-btn" id="other" data-i18n="play.other">🎲 Andere liedjes kiezen</button>
+        <button class="link-btn to-choose" data-i18n="play.settings">⚙️ Opnieuw beginnen of instellingen wijzigen</button>
       </section>
 
       <!-- 5. All songs played -->
@@ -292,7 +294,7 @@
     } else {
       show('choose');
     }
-    $('other').addEventListener('click', () => { current = null; phase = 'choose'; save(); show('choose'); });
+    document.querySelectorAll('.to-choose').forEach((b) => b.addEventListener('click', () => { current = null; phase = 'choose'; save(); show('choose'); }));
     // Back from Spotify with the back button (page restored from the browser's cache)? Then go to Reveal too.
     window.addEventListener('pageshow', (e) => {
       if (e.persisted && load().phase === 'played' && current) { document.getElementById('flip-screen')?.classList.remove('on'); show('played'); }
