@@ -117,6 +117,7 @@
     'home.scan': '📷 Scan a card',
     'home.print': '🖨️ Print cards',
     'home.rules': '📖 Rules',
+    'home.moreProjects': '👋 Want to see more of my projects, or get in touch? Visit <a href="https://seedoubleyou.dev/">seedoubleyou.dev</a>',
     'home.test': 'Test a Spotify link',
     'home.testLabel': 'Spotify link',
     'home.testButton': 'Open in Spotify',
